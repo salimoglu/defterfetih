@@ -1,4 +1,4 @@
-const CACHE = 'defter-fetih-1.6.3';
+const CACHE = 'defter-fetih-2.0.0';
 const ASSETS = [
   './',
   './index.html',

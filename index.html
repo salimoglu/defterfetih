@@ -13,7 +13,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Defter Fetih</title>
-  <link rel="manifest" href="manifest.webmanifest?v=1.6.1" />
+  <link rel="manifest" href="manifest.webmanifest?v=2.0.0" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -155,6 +155,55 @@
     @keyframes dice-roll { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-10deg) } 50% { transform: rotate(10deg) } 75% { transform: rotate(-5deg) } }
     .rolling { animation: dice-roll .45s ease-in-out; }
     .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    /* --- 2.0: canlı harita, anlatım, izleme --- */
+    #gw { position: relative; }
+    #s-game .prog { height: 12px; display: flex; border: 1px solid var(--gold); }
+    .prog > i { transition: width .35s ease; flex-shrink: 0; }
+    .prog > i + i { border-left: 1.5px solid var(--paper); }
+    .drow { width: 100%; justify-content: center; }
+    .rollbtn { min-width: 118px; white-space: nowrap; }
+    .rollbtn.ready { animation: ready 1.1s ease-in-out infinite; }
+    @keyframes ready { 50% { box-shadow: 0 0 0 5px rgba(200,168,75,.35); } }
+    .mvtxt { width: 108px; line-height: 1.05; color: var(--ink); }
+    .mvtxt b { font-size: 17px; }
+    .mvpips { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; min-height: 8px; }
+    .mvpips i { width: 7px; height: 7px; border-radius: 50%; }
+    .actrow { display: flex; align-items: center; gap: 8px; justify-content: center; min-height: 32px; width: 100%; white-space: nowrap; }
+    .feed { flex: 1; min-width: 0; display: flex; gap: 8px; overflow: hidden; font-size: 16px; font-weight: 600; align-items: center; }
+    .feed span { flex-shrink: 0; }
+    .feed span:first-child { animation: feedin .28s ease-out; }
+    .feed span + span { opacity: .45; }
+    @keyframes feedin { from { transform: translateY(9px); opacity: 0; } }
+    .schip { padding: 0 6px; border-radius: 10px; border: 1.5px solid transparent; font-size: 16px; }
+    .schip.on { border-color: var(--gold); background: rgba(200,168,75,.18); }
+    #s-game .legend { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+    #s-game .hud { flex-wrap: nowrap; height: 50px; }
+    .who { min-width: 0; flex: 1; }
+    .who > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #s-game .sbar { flex-wrap: nowrap; gap: 1px; }
+    #s-game .drow { height: 40px; }
+    #s-game .drow .iconbtn { min-width: 44px; min-height: 36px; font-weight: 700; }
+    @media (min-width: 700px) { #s-game .content { max-width: 1100px; } }
+    #banner {
+      position: absolute; left: 0; right: 0; top: 38%; text-align: center; pointer-events: none; opacity: 0;
+      font-family: 'Special Elite', serif; font-size: 27px; color: #fff; padding: 9px 6px 6px; background: rgba(58,42,26,.88);
+    }
+    #banner.go { animation: banner 1.25s ease both; }
+    @keyframes banner { 0% { opacity: 0; transform: translateX(-30%); } 16%, 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(30%); } }
+    #replay { display: block; margin: 0 auto; border: 2px solid var(--btn); border-radius: 4px; }
+    #chart { display: block; width: 100%; touch-action: none; cursor: ew-resize; margin-top: 8px; }
+    #chart text { font-family: 'Caveat', cursive; font-size: 13px; fill: var(--muted); }
+    .rlegend { display: flex; flex-wrap: wrap; gap: 3px 12px; justify-content: center; font-size: 16px; }
+    .rlegend .sdot { display: inline-block; margin-right: 4px; }
+    .award { font-size: 17px; padding: 2px 0; }
+    #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+    #confetti i { position: absolute; top: -20px; width: 9px; height: 13px; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translate(var(--dx), 108vh) rotate(900deg); } }
+    button:focus-visible { outline: 3px solid var(--btn); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .rollbtn.ready, .rolling, .feed span:first-child { animation: none; }
+      @keyframes banner { 0%, 100% { opacity: 0; } 16%, 80% { opacity: 1; } }
+    }
   </style>
 </head>
 <body>
@@ -205,6 +254,7 @@
         <button class="bigbtn ghost" id="soundbtn">🔊 Ses Açık</button>
       </div>
       <button class="bigbtn" id="startbtn">Oyunu Başlat →</button>
+      <button class="bigbtn ghost" id="watchbtn">🍿 Botların Savaşını İzle</button>
       <button class="bigbtn ghost" id="installbtn">Telefona / PC'ye yükle</button>
       <div class="hint" id="installhint" style="display:none;text-align:center;">iPhone: Paylaş → Ana Ekrana Ekle</div>
     </div>
@@ -213,16 +263,16 @@
   <div id="s-game" class="screen">
     <div class="content">
       <div class="hud">
-        <div>
+        <div class="who">
           <div class="cname" id="cname">—</div>
           <div style="font-size:11px;color:var(--muted);" id="turnhint">sırası · zar at</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <div class="sbar" id="sbar"></div>
-          <button class="iconbtn" id="menubtn" title="Menü">☰</button>
+          <button class="iconbtn" id="menubtn" title="Menü" aria-label="Menü">☰</button>
         </div>
       </div>
-      <div class="prog" title="Dolu kareler"><i id="pfill"></i></div>
+      <div class="prog" id="prog" title="Toprak payı"></div>
       <div class="darea">
         <div class="drow">
           <svg id="dsvg" width="52" height="52" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
@@ -231,24 +281,25 @@
           </svg>
           <div class="dnum" id="dnum">?</div>
           <button class="rollbtn" id="rollbtn">🎲 Zar At</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
           <div class="mvtxt" id="mvtxt"></div>
+          <button class="iconbtn" id="pausebtn" title="Duraklat">⏸</button>
+          <button class="iconbtn" id="speedbtn" title="Bot hızı" aria-label="Bot hızı">1×</button>
+        </div>
+        <div class="actrow">
+          <div class="feed" id="feed" aria-live="polite"></div>
           <button class="endbtn" id="endbtn" style="display:none">Sırayı Bitir ↩</button>
           <button class="skipbtn" id="skipraid" style="display:none">Gaspı Geç</button>
           <button class="skipbtn" id="castlebtn" style="display:none">🏰 Kale Kur (3)</button>
         </div>
       </div>
       <div class="legend">
-        <div class="lgit"><div class="lgsw" style="background:#ffd700;"></div>⭐ Joker (+3)</div>
-        <div class="lgit"><div class="lgsw" style="background:#ff69b4;"></div>⚔️ Gasp</div>
-        <div class="lgit"><div class="lgsw" style="background:#c4b49a;"></div>⛰ Dağ (2)</div>
-        <div class="lgit"><div class="lgsw" style="background:#e8d9a0;"></div>🏰 Kale (3 / kuşatma 2)</div>
-        <div class="lgit" style="opacity:.7;">🏰 ülke gibi büyü</div>
-        <div class="lgit" id="emptyhint"></div>
-        <div class="lgit ver" data-ver style="margin-left:auto;"></div>
+        <div class="lgit">⭐ +3 hamle</div>
+        <div class="lgit">⚔️ gasp</div>
+        <div class="lgit">⛰ 2 hak</div>
+        <div class="lgit">🏰 3 / kuşat 2</div>
+        <div class="lgit" id="emptyhint" style="margin-left:auto;font-weight:700;"></div>
       </div>
-      <div id="gw"><canvas id="gc"></canvas></div>
+      <div id="gw"><canvas id="gc"></canvas><div id="banner"></div></div>
     </div>
   </div>
 
@@ -261,6 +312,15 @@
         <div id="wname" style="font-size:30px;font-weight:700;"></div>
         <div id="fscores" style="margin-top:10px;display:flex;flex-direction:column;gap:4px;"></div>
       </div>
+      <div class="wincard">
+        <div class="clbl">🎬 Savaşın öyküsü</div>
+        <canvas id="replay"></canvas>
+        <svg id="chart" viewBox="0 0 440 130" role="img" aria-label="Turlara göre puan grafiği"></svg>
+        <div class="rlegend" id="rlegend"></div>
+        <div class="hint" style="text-align:center;">Puan grafiğinde gezin, harita o ana dönsün</div>
+        <button class="endbtn" id="replaybtn" style="display:block;margin:6px auto 0;">▶ Baştan oynat</button>
+      </div>
+      <div class="wincard" id="awards"></div>
       <button class="bigbtn" id="againbtn">Tekrar Oyna</button>
       <button class="bigbtn ghost" id="setupbtn">Ayarlara Dön</button>
     </div>
@@ -270,8 +330,10 @@
     <div class="modal">
       <div class="clbl">📜 Nasıl Oynanır</div>
       <ol class="rules">
-        <li>Her oyuncu köşesindeki 3×3 üsle başlar.</li>
-        <li>Sıran gelince zar at: <b>1–9 hamle</b> kazanırsın.</li>
+        <li>Her oyuncu bayraklı 3×3 üssüyle başlar; ilk başlayan kurayla seçilir.</li>
+        <li>Sıran gelince zar at: <b>1–9 hamle</b> kazanırsın. Zarı beğenmezsen oyun boyunca <b>2 kez</b> yeniden atabilirsin. Çok geride kalan <b>+1/+2 destek</b> alır.</li>
+        <li>Kareleri tek tek seç ya da <b>parmağını sürükleyerek</b> boya.</li>
+        <li><b>🌀 Kuşatma:</b> En fazla 6 karelik bir boşluğun çevresini tek başına kapatırsan içi (dağlar dahil) <b>bedava</b> senin olur. İçinde ⭐ veya ⚔️ varsa onu elle alırsın.</li>
         <li>Sadece kendi bölgene <b>kenardan komşu</b> ve en az <b>2 kendi kareye yaslanan</b> boş kareleri alabilirsin. Ülke gibi büyürsün: bölgene değen, üsse daha yakın alınabilir boşlar varken aşırı ileri atlayamazsın (bir önceki halkada birkaç boşluk bırakabilirsin). İnce ip/yılan uzatılamaz.</li>
         <li><b>⭐ Joker</b> +3 hamle verir.</li>
         <li><b>⚔️ Gasp</b> komşu bir rakip kareyi çalmanı sağlar; <b>kale gasp edilemez</b>.</li>
@@ -312,13 +374,17 @@
     </div>
   </div>
 
-  <div id="toast"></div>
+  <div id="confetti" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
 
   <script>
-    const VERSION = '1.6.3';
+    const VERSION = '2.0.0';
     const TARGET_CELLS = 200;
     // How many claimable holes may remain on the previous ring while pushing outward.
     const RING_SLACK = 3;
+    const POCKET_MAX = 6;  // kuşatılınca bedava dolan en büyük boşluk
+    const REROLLS = 2;     // oyuncu başına yeniden zar hakkı
+    const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const PCOLS = [
       { f: '#e05a2b', s: '#a03010', l: 'rgba(224,90,43,0.28)' },
       { f: '#2b7ae0', s: '#1050a0', l: 'rgba(43,122,224,0.28)' },
@@ -339,10 +405,14 @@
     let players = [], grid = [], specials = {};
     let COLS, ROWS, curP = 0, mvLeft = 0, rolled = false, gameActive = false, raidMode = false;
     let botFlags = [];
-    let highlighted = new Set(), raidHL = new Set(), siegeHL = new Set(), castleHL = new Set(), turnRoots = null;
+    let highlighted = new Set(), raidHL = new Set(), siegeHL = new Set(), castleHL = new Set();
     let terrain = {}, castles = {}, castleMode = false;
     let hoverCell = null, flashes = [], particles = [];
-    let cs = 12, autoEndTimer = 0, botTimer = 0, raf = 0;
+    let cs = 12, raf = 0, dirty = true;
+    let tasks = [], taskSeq = 0, autoEnd = 0, speed = 1, userPaused = false, watchMode = false;
+    let rolling = false, fresh = false, combo = 0, turnStartScore = 0;
+    let anims = new Map(), floats = [], shake = 0, lastCell = null, feedLog = [];
+    let startMap = [], events = [], snaps = [], leader = -1, leadChanges = 0, finalShown = false;
     let audioCtx = null;
 
     const $ = (id) => document.getElementById(id);
@@ -353,6 +423,7 @@
         if (p.theme) theme = p.theme;
         if (p.pc) pc = p.pc;
         if (p.difficulty) difficulty = p.difficulty;
+        if ([1, 2, 4].includes(p.speed)) speed = p.speed;
         if (typeof p.soundOn === 'boolean') soundOn = p.soundOn;
         applyTheme();
         document.querySelectorAll('.thbtn').forEach(b => b.classList.toggle('sel', b.dataset.t === theme));
@@ -362,7 +433,7 @@
       } catch (_) {}
     }
     function savePrefs() {
-      localStorage.setItem('defter-fetih', JSON.stringify({ theme, pc, difficulty, soundOn }));
+      try { localStorage.setItem('defter-fetih', JSON.stringify({ theme, pc, difficulty, soundOn, speed })); } catch (_) {}
     }
     function applyTheme() {
       document.body.className = theme === 'default' ? '' : theme;
@@ -436,7 +507,11 @@
     }
     function sfx(kind) {
       if (kind === 'roll') { beep(180, 0.08, 'triangle', 0.05); setTimeout(() => beep(240, 0.08, 'triangle', 0.05), 80); }
-      if (kind === 'paint') beep(420 + Math.random() * 80, 0.05, 'square', 0.035);
+      if (kind === 'paint') { // Aynı turda arka arkaya fetihler yükselen bir ezgi çalar
+        const n = combo++, scale = [0, 2, 4, 7, 9];
+        beep(330 * 2 ** (scale[n % 5] / 12 + Math.min(2, Math.floor(n / 5))), 0.09, 'triangle', 0.06);
+      }
+      if (kind === 'pocket') [523, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.1, 'triangle', 0.05), 60 * i));
       if (kind === 'joker') { beep(523, 0.09); setTimeout(() => beep(659, 0.09), 90); setTimeout(() => beep(784, 0.12), 180); }
       if (kind === 'raid') { beep(220, 0.12, 'sawtooth', 0.05); setTimeout(() => beep(160, 0.14, 'sawtooth', 0.04), 100); }
       if (kind === 'win') { beep(523, 0.15); setTimeout(() => beep(659, 0.15), 140); setTimeout(() => beep(784, 0.28), 280); }
@@ -449,7 +524,7 @@
     $('menubtn').addEventListener('click', () => $('menuov').classList.add('show'));
     $('mclose').addEventListener('click', () => $('menuov').classList.remove('show'));
     $('mresign').addEventListener('click', () => { $('menuov').classList.remove('show'); if (gameActive) endGame(); });
-    $('startbtn').addEventListener('click', startGame);
+    $('startbtn').addEventListener('click', () => { watchMode = false; startGame(); });
     async function promptInstall() {
       if (deferredInstall) {
         deferredInstall.prompt();
@@ -490,13 +565,12 @@
     $('againbtn').addEventListener('click', startGame);
     $('setupbtn').addEventListener('click', () => showScreen('s-setup'));
     $('rollbtn').addEventListener('click', () => { ensureAudio(); doRoll(); });
-    $('endbtn').addEventListener('click', () => { if (!players[curP]?.isBot) endTurn(); });
+    $('endbtn').addEventListener('click', () => { if (!players[curP]?.isBot && rolled) endTurn(); });
     $('skipraid').addEventListener('click', skipRaid);
     $('castlebtn').addEventListener('click', () => {
-      if (!gameActive || !rolled || players[curP]?.isBot || raidMode) return;
+      if (!gameActive || !rolled || rolling || players[curP]?.isBot || raidMode) return;
       if (castleMode) {
-        castleMode = false; castleHL = new Set();
-        updateActionButtons(); updateHUD(); drawGrid();
+        castleMode = false; hlFrontier(); updateHUD();
         return;
       }
       if (mvLeft < 3) { showToast('Kale için 3 hak gerekir'); return; }
@@ -504,51 +578,58 @@
       castleMode = true;
       hlFrontier();
       updateHUD();
-      drawGrid();
       showToast('Kaleyi kendi karene koy');
     });
 
     function bases() {
       if (pc === 3) {
-        return [[0, 0], [0, COLS - 3], [ROWS - 3, Math.floor((COLS - 3) / 2)]];
+        // Uzun eksende: iki komşu üs öne kaydırılır ki tek başına duran üs fazla alan bulmasın
+        const long = Math.max(ROWS, COLS), short = Math.min(ROWS, COLS), t = Math.round(long * 0.3);
+        const b = [[t, 0], [t, short - 3], [long - 3, Math.floor((short - 3) / 2)]];
+        return ROWS >= COLS ? b : b.map(([a, c]) => [c, a]);
       }
       return [[0, 0], [ROWS - 3, COLS - 3], [0, COLS - 3], [ROWS - 3, 0]];
     }
 
     function chooseBoard() {
-      const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-      const vw = Math.min((window.visualViewport && window.visualViewport.width) || window.innerWidth, 560) - 16;
-      const landscape = vh < 520;
-      const chrome = landscape ? 138 : 188;
-      const availH = Math.max(180, vh - chrome);
-      const availW = Math.max(220, vw);
-      const aspect = availW / availH;
-      // Exact TARGET_CELLS factor pairs (both sides large enough for 3×3 bases).
-      const pairs = [];
+      // Ekran açıkken gerçek alanı ölç; 200 karelik en uygun oranı seç.
+      const wrap = $('gw');
+      const aspect = Math.max(1, wrap.clientWidth) / Math.max(1, wrap.clientHeight);
+      let best = [10, 20], bestDiff = Infinity;
       for (let cols = 8; cols <= TARGET_CELLS / 8; cols++) {
         if (TARGET_CELLS % cols !== 0) continue;
         const rows = TARGET_CELLS / cols;
-        if (rows < 8) continue;
-        pairs.push([cols, rows]);
-      }
-      let best = pairs[0] || [10, 20], bestDiff = Infinity;
-      for (const [cols, rows] of pairs) {
-        const diff = Math.abs(cols / rows - aspect);
+        const diff = Math.abs(Math.log(cols / rows / aspect));
         if (diff < bestDiff) { bestDiff = diff; best = [cols, rows]; }
       }
-      COLS = best[0];
-      ROWS = best[1];
+      [COLS, ROWS] = best;
+    }
+
+    // Tüm oyun akışı tek zamanlayıcıdan geçer: hız, duraklatma ve yeniden başlatma güvenli olur.
+    function later(fn, ms) { const id = ++taskSeq; tasks.push({ id, t: ms, fn }); return id; }
+    function cancelTask(id) { tasks = tasks.filter(t => t.id !== id); }
+    function isPaused() { return userPaused || !!document.querySelector('.overlay.show'); }
+    function runTasks(dt) {
+      for (const t of tasks) t.t -= dt;
+      const due = tasks.filter(t => t.t <= 0);
+      tasks = tasks.filter(t => t.t > 0);
+      for (const t of due) t.fn();
     }
 
     function startGame() {
       ensureAudio();
-      clearTimeout(autoEndTimer); clearTimeout(botTimer);
+      tasks = []; stopReplay(); $('confetti').innerHTML = '';
       players = [];
       for (let i = 0; i < pc; i++) {
-        const nm = $('ni' + i)?.value.trim() || PNAMES[i];
-        players.push({ name: nm, col: PCOLS[i], score: 0, isBot: !!botFlags[i], raidPower: false, pers: i % 4 });
+        const isBot = watchMode || !!botFlags[i];
+        let nm = $('ni' + i)?.value.trim() || PNAMES[i];
+        if (isBot && nm === 'Sen') nm = 'Turuncu';
+        players.push({
+          name: nm.replace(/\s*\(.*$/, '') || PNAMES[i], col: PCOLS[i], score: 9, isBot, raidPower: false, pers: i % 4, rerolls: REROLLS,
+          stats: { raids: 0, castles: 0, jokers: 0, pockets: 0, best: 0 }
+        });
       }
-      COLS = 0; ROWS = 0;
+      showScreen('s-game');
       chooseBoard();
       grid = Array.from({ length: ROWS }, () => new Int16Array(COLS).fill(-1));
       specials = {}; terrain = {}; castles = {}; castleMode = false;
@@ -556,18 +637,17 @@
         if (p < pc) for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) grid[r0 + dr][c0 + dc] = p;
       });
       placeSpecials();
-      curP = 0; mvLeft = 0; rolled = false; gameActive = true; raidMode = false;
-      highlighted = new Set(); raidHL = new Set(); siegeHL = new Set(); castleHL = new Set(); turnRoots = null; flashes = []; particles = []; hoverCell = null;
-      showScreen('s-game');
-      updateHUD(); updateScores(); resetDice();
-      $('rollbtn').disabled = false;
-      $('endbtn').style.display = 'none';
-      $('skipraid').style.display = 'none';
-      $('castlebtn').style.display = 'none';
+      startMap = grid.flatMap(row => Array.from(row));
+      events = []; snaps = [{ ev: 0, s: players.map(() => 9) }];
+      leader = -1; leadChanges = 0; finalShown = false; combo = 0;
+      curP = Math.floor(Math.random() * pc);
+      mvLeft = 0; rolled = false; rolling = false; fresh = false; gameActive = true; raidMode = false; userPaused = false;
+      hlClear();
+      flashes = []; particles = []; floats = []; anims.clear(); shake = 0; hoverCell = null; lastCell = null; feedLog = [];
+      $('feed').innerHTML = '';
+      updateSpeedUI(); resetDice(); updateScores();
       startLoop();
-      drawGrid();
-      requestAnimationFrame(() => drawGrid());
-      if (players[curP].isBot) botTimer = setTimeout(botTurn, 700);
+      beginTurn(true);
       beep(392, 0.08);
     }
 
@@ -609,7 +689,6 @@
       }
       return false;
     }
-    function snapshotRoots(p) { turnRoots = ownedSet(p); }
 
     function distToBase(r, c, p) {
       const b = bases()[p];
@@ -685,8 +764,8 @@
     function updateActionButtons() {
       const btn = $('castlebtn');
       if (!btn) return;
-      const show = gameActive && rolled && !raidMode && mvLeft >= 3 && fortifiableCells(curP).length > 0;
-      btn.style.display = show || castleMode ? '' : 'none';
+      const show = gameActive && rolled && !rolling && !players[curP].isBot && !raidMode && mvLeft >= 3 && fortifiableCells(curP).length > 0;
+      btn.style.display = show || (castleMode && gameActive) ? '' : 'none';
       btn.textContent = castleMode ? '↩ Kale iptal' : '🏰 Kale Kur (3)';
     }
 
@@ -744,13 +823,33 @@
     }
     function hlRaid() { raidHL = new Set(getRaidTargets(curP).map(([r, c]) => r + '_' + c)); highlighted = new Set(); siegeHL = new Set(); castleHL = new Set(); }
 
+    const esc = (s) => String(s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
+
     function updateHUD() {
       const p = players[curP];
       $('cname').textContent = p.name + (p.isBot ? ' 🤖' : '');
       $('cname').style.color = p.col.f;
-      $('turnhint').textContent = rolled
-        ? (raidMode ? 'gasp hedefi seç' : castleMode ? 'kale kuracağın kareyi seç' : (mvLeft > 0 ? 'sınır kareyi seç' : 'sıra bitti'))
-        : 'sırası · zar at';
+      let hint;
+      if (p.isBot) hint = userPaused ? 'duraklatıldı' : PERS[p.pers];
+      else if (!rolled) hint = 'sıra sende · zar at';
+      else if (rolling) hint = 'zar dönüyor…';
+      else if (raidMode) hint = 'gasp hedefi seç';
+      else if (castleMode) hint = 'kale kuracağın kareyi seç';
+      else if (mvLeft <= 0) hint = 'sıra bitti';
+      else hint = highlighted.size ? 'dokun ya da sürükle' : 'kale kur ya da sırayı bitir';
+      $('turnhint').textContent = hint;
+      const b = $('rollbtn');
+      const canReroll = !p.isBot && rolled && !rolling && fresh && p.rerolls > 0;
+      b.textContent = !p.isBot && rolled ? `🔁 Yeniden (${p.rerolls})` : '🎲 Zar At';
+      b.disabled = p.isBot || rolling || (rolled && !canReroll);
+      b.classList.toggle('ready', !p.isBot && !rolled);
+      b.style.display = p.isBot ? 'none' : '';
+      $('pausebtn').style.display = watchMode ? '' : 'none';
+      $('speedbtn').style.display = p.isBot ? '' : 'none';
+      $('endbtn').style.display = !p.isBot && rolled && !rolling ? '' : 'none';
+      $('skipraid').style.display = !p.isBot && raidMode ? '' : 'none';
+      updateActionButtons();
+      dirty = true;
     }
     function countEmpty() {
       let n = 0;
@@ -758,107 +857,62 @@
       return n;
     }
     function updateScores() {
-      players.forEach(p => p.score = 0);
-      let owned = 0;
+      players.forEach(p => { p.score = 0; p.cells = 0; });
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] >= 0) {
-        const k = r + '_' + c;
-        let add = 1;
-        if (terrain[k] === 'peak') add += 1;
-        if (castles[k]) add += 2;
-        players[grid[r][c]].score += add;
-        owned++;
+        const k = r + '_' + c, p = players[grid[r][c]];
+        p.score += 1 + (terrain[k] === 'peak' ? 1 : 0) + (castles[k] ? 2 : 0);
+        p.cells++;
       }
-      $('sbar').innerHTML = players.map(p =>
-        `<div class="schip"><div class="sdot" style="background:${p.col.f}"></div><span style="font-weight:700;">${p.score}</span></div>`
+      const top = Math.max(...players.map(p => p.score));
+      const tops = players.filter(p => p.score === top);
+      if (tops.length === 1) {
+        const now = players.indexOf(tops[0]);
+        if (now !== leader) {
+          if (leader >= 0) { leadChanges++; say('👑 ' + tops[0].name + ' öne geçti!'); }
+          leader = now;
+        }
+      }
+      $('sbar').innerHTML = players.map((p, i) =>
+        `<div class="schip ${i === curP ? 'on' : ''}"><div class="sdot" style="background:${p.col.f}"></div><b>${p.score}</b>${i === leader ? '👑' : ''}</div>`
       ).join('');
+      const bar = $('prog');
+      if (bar.children.length !== pc) bar.innerHTML = '<i></i>'.repeat(pc);
+      players.forEach((p, i) => {
+        bar.children[i].style.background = p.col.f;
+        bar.children[i].style.width = p.cells / (ROWS * COLS) * 100 + '%';
+      });
       const empty = countEmpty();
-      const claimable = owned + empty;
-      $('pfill').style.width = (claimable ? (owned / claimable * 100) : 100) + '%';
       $('emptyhint').textContent = empty + ' boş';
+      if (gameActive && !finalShown && empty > 0 && empty <= 25) {
+        finalShown = true; banner('Son düzlük! ' + empty + ' kare kaldı');
+      }
     }
 
+    // Anlatım satırı: son iki olay
+    function say(msg) {
+      feedLog = [msg, ...feedLog].slice(0, 2);
+      $('feed').innerHTML = feedLog.map(m => `<span>${esc(m)}</span>`).join('');
+    }
+    function banner(msg, color) {
+      const b = $('banner');
+      b.textContent = msg; b.style.background = color || '';
+      b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+    }
+    function floatText(r, c, text) { floats.push({ x: (c + 0.5) * cs, y: (r + 0.4) * cs, text, t: 1 }); }
+
     function renderPips(n) {
-      const g = $('pips');
-      if (!n || !PIP_LAY[n]) { g.innerHTML = ''; return; }
-      const fill = theme === 'night' ? '#c0b8e0' : '#3a2a1a';
-      g.innerHTML = PIP_LAY[n].map(i => {
+      $('pips').innerHTML = (PIP_LAY[n] || []).map(i => {
         const [dx, dy] = PIP_POS[i];
-        return `<circle cx="${26 + dx}" cy="${26 + dy}" r="3.5" fill="${fill}"/>`;
+        return `<circle cx="${26 + dx}" cy="${26 + dy}" r="3.5" fill="#3a2a1a"/>`;
       }).join('');
     }
     function resetDice() {
-      $('dnum').textContent = '?'; renderPips(null); $('mvtxt').textContent = ''; raidMode = false; castleMode = false;
-      $('skipraid').style.display = 'none';
-      if ($('castlebtn')) $('castlebtn').style.display = 'none';
-    }
-
-    function doRoll() {
-      if (!gameActive || rolled || players[curP].isBot) return;
-      if (getFrontier(curP).length === 0 && getSiegeTargets(curP).length === 0 && fortifiableCells(curP).length === 0) { showToast('Genişleyecek yer yok!'); endTurn(); return; }
-      rolled = true; $('rollbtn').disabled = true; sfx('roll');
-      const svg = $('dsvg'); svg.classList.add('rolling');
-      let ticks = 0;
-      const iv = setInterval(() => {
-        const t = Math.ceil(Math.random() * 9); renderPips(t); $('dnum').textContent = t; ticks++;
-        if (ticks > 9) {
-          clearInterval(iv); svg.classList.remove('rolling');
-          const r = Math.ceil(Math.random() * 9); mvLeft = r; renderPips(r); $('dnum').textContent = r;
-          $('mvtxt').textContent = r + ' hamle hakkın var';
-          $('endbtn').style.display = '';
-          snapshotRoots(curP); hlFrontier(); updateHUD(); drawGrid();
-        }
-      }, 55);
-    }
-
-    function skipRaid() {
-      if (!raidMode || players[curP].isBot) return;
-      players[curP].raidPower = false; raidMode = false;
-      $('skipraid').style.display = 'none';
-      if (mvLeft <= 0) afterMovesGone();
-      else continueOrCloseLayer();
-      updateHUD();
-      drawGrid();
-    }
-
-    function endTurn() {
-      if (!gameActive) return;
-      clearTimeout(autoEndTimer);
-      rolled = false; mvLeft = 0; raidMode = false;
-      players[curP].raidPower = false;
-      $('rollbtn').disabled = false;
-      $('endbtn').style.display = 'none';
-      $('skipraid').style.display = 'none';
-      highlighted = new Set(); raidHL = new Set(); siegeHL = new Set(); castleHL = new Set(); turnRoots = null; castleMode = false; resetDice();
-      let next = (curP + 1) % pc, tries = 0;
-      while (getFrontier(next).length === 0 && getSiegeTargets(next).length === 0 && fortifiableCells(next).length === 0 && tries < pc) { next = (next + 1) % pc; tries++; }
-      if (isFull() || tries >= pc) { endGame(); return; }
-      curP = next; updateHUD(); updateScores(); drawGrid();
-      if (players[curP].isBot) {
-        $('rollbtn').disabled = true;
-        botTimer = setTimeout(botTurn, 550);
-      }
-    }
-
-    function isFull() {
-      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] < 0) return false;
-      return true;
-    }
-
-    function afterMovesGone() {
-      mvLeft = 0;
-      castleMode = false;
-      highlighted = new Set(); raidHL = new Set(); siegeHL = new Set(); castleHL = new Set();
-      $('mvtxt').textContent = 'Hamle hakkın bitti';
-      $('endbtn').style.display = '';
-      $('skipraid').style.display = 'none';
-      if ($('castlebtn')) $('castlebtn').style.display = 'none';
-      updateHUD();
-      drawGrid();
-      if (!players[curP].isBot) autoEndTimer = setTimeout(() => { if (gameActive && mvLeft <= 0 && rolled && !raidMode) endTurn(); }, 900);
+      $('dnum').textContent = '?'; renderPips(0); $('mvtxt').innerHTML = ''; raidMode = false; castleMode = false;
     }
 
     function burst(r, c, color) {
-      flashes.push({ r, c, t: 1, color });
+      flashes.push({ r, c, t: 1 });
+      if (REDUCED) return;
       const x = (c + 0.5) * cs, y = (r + 0.5) * cs;
       for (let i = 0; i < 8; i++) {
         const a = Math.random() * Math.PI * 2, sp = 0.6 + Math.random() * 1.4;
@@ -866,14 +920,25 @@
       }
     }
 
+    function gameSpeed() { return players[curP]?.isBot ? speed : 1; }
     function startLoop() {
       cancelAnimationFrame(raf);
-      const tick = () => {
-        if (!gameActive && !flashes.length && !particles.length) return;
-        let dirty = flashes.length || particles.length;
-        flashes = flashes.filter(f => (f.t -= 0.06) > 0);
-        particles = particles.filter(p => { p.x += p.vx; p.y += p.vy; p.t -= 0.045; return p.t > 0; });
-        if (dirty) drawGrid();
+      let last = performance.now();
+      const tick = (now) => {
+        if (!$('s-game').classList.contains('active')) return;
+        const real = Math.max(0, Math.min(80, now - last)); last = now;
+        if (!isPaused()) {
+          const dt = real * gameSpeed(), f = dt / 16.7;
+          runTasks(dt);
+          if (flashes.length || particles.length || floats.length || anims.size || shake > 0) dirty = true;
+          for (const [k, a] of anims) if ((a.t += dt / 260) >= 1) anims.delete(k);
+          flashes = flashes.filter(x => (x.t -= 0.06 * f) > 0);
+          particles = particles.filter(p => { p.x += p.vx * f; p.y += p.vy * f; return (p.t -= 0.045 * f) > 0; });
+          floats = floats.filter(x => { x.y -= 0.35 * f; return (x.t -= dt / 1300) > 0; });
+          shake = Math.max(0, shake - dt);
+          if (!REDUCED && highlighted.size && !players[curP].isBot) dirty = true;
+        }
+        if (dirty) drawGrid(now);
         raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
@@ -929,241 +994,378 @@
       ctx.restore();
     }
 
-    function drawGrid() {
+    function drawCapital(ctx, r, c, cs, col) {
+      const x = c * cs + cs * 0.3, y = r * cs + cs * 0.14;
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.4, cs * 0.08);
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + cs * 0.74); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.beginPath();
+      ctx.moveTo(x, y); ctx.lineTo(x + cs * 0.5, y + cs * 0.18); ctx.lineTo(x, y + cs * 0.38); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = col.s; ctx.beginPath(); ctx.arc(x + cs * 0.15, y + cs * 0.19, cs * 0.06, 0, Math.PI * 2); ctx.fill();
+    }
+    // Mürekkeple doldurulmuş kare; komşularıyla birleşip tek ülke gibi görünür.
+    function drawLand(ctx, r, c, col) {
+      const x = c * cs, y = r * cs;
+      ctx.fillStyle = col.f; ctx.fillRect(x, y, cs, cs);
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, cs, cs); ctx.clip();
+      ctx.strokeStyle = col.s; ctx.lineWidth = 0.8; ctx.globalAlpha = 0.28;
+      ctx.beginPath();
+      const step = cs / Math.max(3, Math.round(cs / 6));
+      for (let i = step; i < cs * 2; i += step) { ctx.moveTo(x + i, y); ctx.lineTo(x, y + i); }
+      ctx.rect(x, y, cs, cs);
+      ctx.stroke(); ctx.restore();
+    }
+    function dashBox(ctx, r, c, color, lw, fill) {
+      if (fill) { ctx.fillStyle = fill; ctx.fillRect(c * cs + 1, r * cs + 1, cs - 1, cs - 1); }
+      ctx.setLineDash([3, 2]); ctx.strokeStyle = color; ctx.lineWidth = lw;
+      ctx.strokeRect(c * cs + 2, r * cs + 2, cs - 4, cs - 4); ctx.setLineDash([]);
+    }
+
+    function drawGrid(now = performance.now()) {
+      dirty = false;
       const gc = $('gc'), wrap = $('gw');
-      const W = wrap.clientWidth || 360;
-      const H = wrap.clientHeight || 360;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cs = Math.max(6, Math.min(Math.floor(W / COLS), Math.floor(H / ROWS)));
+      cs = Math.max(6, Math.min(Math.floor((wrap.clientWidth || 360) / COLS), Math.floor((wrap.clientHeight || 360) / ROWS)));
       const cssW = cs * COLS, cssH = cs * ROWS;
-      if (gc.style.width !== cssW + 'px' || gc.width !== Math.floor(cssW * dpr)) {
-        gc.style.width = cssW + 'px';
-        gc.style.height = cssH + 'px';
-        gc.width = Math.floor(cssW * dpr);
-        gc.height = Math.floor(cssH * dpr);
+      if (gc.style.width !== cssW + 'px' || gc.style.height !== cssH + 'px' || gc.width !== Math.floor(cssW * dpr)) {
+        gc.style.width = cssW + 'px'; gc.style.height = cssH + 'px';
+        gc.width = Math.floor(cssW * dpr); gc.height = Math.floor(cssH * dpr);
       }
       const ctx = gc.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = TPAPER[theme] || TPAPER.default;
       ctx.fillRect(0, 0, cssW, cssH);
-      ctx.strokeStyle = TLINE[theme] || TLINE.default;
-      ctx.lineWidth = 0.6;
-      for (let c = 0; c <= COLS; c++) { ctx.beginPath(); ctx.moveTo(c * cs, 0); ctx.lineTo(c * cs, cssH); ctx.stroke(); }
-      for (let r = 0; r <= ROWS; r++) { ctx.beginPath(); ctx.moveTo(0, r * cs); ctx.lineTo(cssW, r * cs); ctx.stroke(); }
+      if (shake > 0 && !REDUCED) ctx.translate(Math.sin(now / 17) * shake / 70, Math.cos(now / 13) * shake / 90);
+      ctx.strokeStyle = TLINE[theme] || TLINE.default; ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      for (let c = 0; c <= COLS; c++) { ctx.moveTo(c * cs, 0); ctx.lineTo(c * cs, cssH); }
+      for (let r = 0; r <= ROWS; r++) { ctx.moveTo(0, r * cs); ctx.lineTo(cssW, r * cs); }
+      ctx.stroke();
+      const pulse = REDUCED ? 0.8 : 0.65 + 0.35 * Math.sin(now / 260);
 
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        const k = r + '_' + c, p = grid[r][c], sp = specials[k];
-        const x = c * cs + 1, y = r * cs + 1, w = cs - 1, h = cs - 1;
+        const k = r + '_' + c, p = grid[r][c], sp = specials[k], x = c * cs, y = r * cs;
+        const peak = sp === T_PEAK || terrain[k] === 'peak';
         if (p >= 0) {
-          const col = players[p].col;
-          ctx.fillStyle = col.f; ctx.fillRect(x, y, w, h);
-          ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-          ctx.strokeStyle = col.s; ctx.lineWidth = 0.7; ctx.globalAlpha = 0.3;
-          const step = Math.max(3, cs * 0.28);
-          for (let i = 0; i < cs * 2; i += step) {
-            ctx.beginPath(); ctx.moveTo(c * cs + i, r * cs + 1); ctx.lineTo(c * cs + 1, r * cs + i); ctx.stroke();
-          }
-          ctx.restore();
-          ctx.strokeStyle = col.s; ctx.lineWidth = 0.8; ctx.strokeRect(c * cs + 1.5, r * cs + 1.5, cs - 2, cs - 2);
-          if (terrain[k] === 'peak') drawPeak(ctx, c, r, cs, true);
+          const a = anims.get(k);
+          if (a) {
+            // Kalemle köşeden köşeye boyama
+            if (a.prev >= 0) drawLand(ctx, r, c, players[a.prev].col);
+            const e = 2 * cs * (1 - (1 - Math.max(0, a.t)) ** 2);
+            ctx.save();
+            ctx.beginPath(); ctx.rect(x, y, cs, cs); ctx.clip();
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + e, y); ctx.lineTo(x, y + e); ctx.closePath(); ctx.clip();
+            drawLand(ctx, r, c, players[p].col);
+            ctx.restore();
+          } else drawLand(ctx, r, c, players[p].col);
+          if (peak) drawPeak(ctx, c, r, cs, true);
           if (castles[k]) drawCastle(ctx, c, r, cs);
-        } else if (sp === T_PEAK || terrain[k] === 'peak') {
+        } else if (peak) {
           drawPeak(ctx, c, r, cs, false);
-        } else if (sp === T_JOKER) {
-          ctx.fillStyle = 'rgba(255,220,0,.22)'; ctx.fillRect(x, y, w, h);
-          if (cs >= 10) {
-            ctx.fillStyle = theme === 'night' ? '#ffe040' : '#b8860b';
-            ctx.font = `bold ${Math.max(cs * 0.52, 8)}px serif`;
-            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText('★', c * cs + cs / 2, r * cs + cs / 2 + 1);
-          }
-        } else if (sp === T_RAID) {
-          ctx.fillStyle = 'rgba(255,105,180,.22)'; ctx.fillRect(x, y, w, h);
-          if (cs >= 10) {
-            ctx.fillStyle = '#c00060';
-            ctx.font = `bold ${Math.max(cs * 0.48, 8)}px serif`;
-            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText('⚔', c * cs + cs / 2, r * cs + cs / 2 + 1);
-          }
+        } else if (sp === T_JOKER || sp === T_RAID) {
+          const joker = sp === T_JOKER;
+          ctx.fillStyle = joker ? 'rgba(255,220,0,.28)' : 'rgba(255,105,180,.26)';
+          ctx.fillRect(x + 1, y + 1, cs - 1, cs - 1);
+          ctx.fillStyle = joker ? (theme === 'night' ? '#ffe040' : '#b8860b') : (theme === 'night' ? '#ff7ab8' : '#c00060');
+          ctx.font = `bold ${Math.max(cs * 0.6, 8)}px serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(joker ? '★' : '⚔', x + cs / 2, y + cs / 2 + 1);
         }
         if (highlighted.has(k) && p < 0) {
-          if (sp !== T_PEAK && terrain[k] !== 'peak') {
-            ctx.fillStyle = players[curP].col.l; ctx.fillRect(x, y, w, h);
-          }
-          ctx.setLineDash([2, 2]); ctx.strokeStyle = players[curP].col.f; ctx.lineWidth = 1;
-          ctx.strokeRect(c * cs + 2, r * cs + 2, cs - 3, cs - 3); ctx.setLineDash([]);
-        }
-        if (siegeHL.has(k) && p >= 0 && p !== curP) {
-          ctx.fillStyle = 'rgba(200,160,40,0.32)'; ctx.fillRect(x, y, w, h);
-          ctx.setLineDash([3, 2]); ctx.strokeStyle = '#c8a84b'; ctx.lineWidth = 1.6;
-          ctx.strokeRect(c * cs + 2, r * cs + 2, cs - 3, cs - 3); ctx.setLineDash([]);
-        }
-        if (castleHL.has(k) && p === curP) {
-          ctx.setLineDash([3, 2]); ctx.strokeStyle = '#e8d9a0'; ctx.lineWidth = 1.6;
-          ctx.strokeRect(c * cs + 2, r * cs + 2, cs - 3, cs - 3); ctx.setLineDash([]);
-        }
-        if (raidHL.has(k) && p >= 0 && p !== curP) {
-          ctx.fillStyle = 'rgba(255,80,80,0.28)'; ctx.fillRect(x, y, w, h);
-          ctx.setLineDash([2, 2]); ctx.strokeStyle = '#ff3030'; ctx.lineWidth = 1.2;
-          ctx.strokeRect(c * cs + 2, r * cs + 2, cs - 3, cs - 3); ctx.setLineDash([]);
+          ctx.globalAlpha = pulse;
+          dashBox(ctx, r, c, players[curP].col.f, 1.4, peak ? null : players[curP].col.l);
+          ctx.globalAlpha = 1;
         }
       }
 
+      // Ülke sınırları
+      ctx.lineCap = 'round';
+      players.forEach((pl, p) => {
+        ctx.strokeStyle = pl.col.s; ctx.lineWidth = gameActive && p === curP ? 3 : 2;
+        ctx.beginPath();
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+          if (grid[r][c] !== p || anims.has(r + '_' + c)) continue;
+          const x = c * cs, y = r * cs;
+          if (r === 0 || grid[r - 1][c] !== p) { ctx.moveTo(x, y); ctx.lineTo(x + cs, y); }
+          if (r === ROWS - 1 || grid[r + 1][c] !== p) { ctx.moveTo(x, y + cs); ctx.lineTo(x + cs, y + cs); }
+          if (c === 0 || grid[r][c - 1] !== p) { ctx.moveTo(x, y); ctx.lineTo(x, y + cs); }
+          if (c === COLS - 1 || grid[r][c + 1] !== p) { ctx.moveTo(x + cs, y); ctx.lineTo(x + cs, y + cs); }
+        }
+        ctx.stroke();
+        const b = bases()[p], br = b[0] + 1, bc = b[1] + 1;
+        if (grid[br][bc] === p && !castles[br + '_' + bc]) drawCapital(ctx, br, bc, cs, pl.col);
+      });
+
+      for (const [set, color, fill] of [[siegeHL, '#ffe28a', 'rgba(200,160,40,.32)'], [castleHL, '#fff3c4', null], [raidHL, '#fff', 'rgba(255,40,40,.34)']]) {
+        for (const k of set) { const [r, c] = k.split('_').map(Number); dashBox(ctx, r, c, color, 1.8, fill); }
+      }
+      if (lastCell && gameActive && players[curP].isBot) {
+        ctx.strokeStyle = '#fff8c0'; ctx.lineWidth = 2;
+        ctx.strokeRect(lastCell.c * cs + 2, lastCell.r * cs + 2, cs - 4, cs - 4);
+      }
       if (hoverCell && gameActive && rolled && !players[curP].isBot) {
         const { r, c } = hoverCell, k = r + '_' + c;
         if (highlighted.has(k) || raidHL.has(k) || siegeHL.has(k) || castleHL.has(k)) {
-          ctx.strokeStyle = '#fff8c0'; ctx.lineWidth = 2;
-          ctx.strokeRect(c * cs + 1, r * cs + 1, cs - 1, cs - 1);
+          ctx.strokeStyle = theme === 'night' ? '#fff8c0' : '#3a2a1a'; ctx.lineWidth = 2;
+          ctx.strokeRect(c * cs + 1, r * cs + 1, cs - 2, cs - 2);
         }
       }
       for (const f of flashes) {
-        ctx.globalAlpha = f.t * 0.55;
-        ctx.fillStyle = '#fff8d0';
-        ctx.fillRect(f.c * cs + 1, f.r * cs + 1, cs - 1, cs - 1);
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = Math.min(1, f.t) * 0.45; ctx.fillStyle = '#fff8d0';
+        ctx.fillRect(f.c * cs, f.r * cs, cs, cs);
       }
       for (const p of particles) {
-        ctx.globalAlpha = p.t;
-        ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = p.t; ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
       }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      ctx.font = `700 ${Math.max(18, cs * 0.8)}px Caveat, cursive`;
+      for (const f of floats) {
+        const half = ctx.measureText(f.text).width / 2 + 4;
+        const x = Math.min(Math.max(f.x, half), cssW - half), y = Math.max(f.y, 14);
+        ctx.globalAlpha = Math.min(1, f.t * 2);
+        ctx.strokeStyle = '#2a1a0a'; ctx.lineWidth = 4; ctx.strokeText(f.text, x, y);
+        ctx.fillStyle = '#fff5d0'; ctx.fillText(f.text, x, y);
+      }
+      ctx.globalAlpha = 1;
     }
 
     function cellFromEvent(e) {
-      const el = $('gc'), rect = el.getBoundingClientRect();
-      const c = Math.floor((e.clientX - rect.left) / cs);
-      const r = Math.floor((e.clientY - rect.top) / cs);
-      return { r, c };
+      const rect = $('gc').getBoundingClientRect();
+      const r = Math.floor((e.clientY - rect.top) / cs), c = Math.floor((e.clientX - rect.left) / cs);
+      return r >= 0 && r < ROWS && c >= 0 && c < COLS ? { r, c } : null;
     }
 
     const gc = $('gc');
-    gc.addEventListener('pointerup', (e) => {
-      if (e.button && e.button !== 0) return;
-      const { r, c } = cellFromEvent(e);
-      processClick(r, c);
+    let dragFrom = null;
+    gc.addEventListener('pointerdown', (e) => {
+      if (e.button || !e.isPrimary || !gameActive) return;
+      const cell = cellFromEvent(e);
+      if (!cell) return;
+      if (!raidMode && !castleMode) { dragFrom = cell; try { gc.setPointerCapture(e.pointerId); } catch (_) {} }
+      processClick(cell.r, cell.c);
     });
     gc.addEventListener('pointermove', (e) => {
-      if (!gameActive) return;
+      if (!gameActive || !e.isPrimary) return;
       const cell = cellFromEvent(e);
-      const next = (cell.r >= 0 && cell.r < ROWS && cell.c >= 0 && cell.c < COLS) ? cell : null;
-      const same = hoverCell && next && hoverCell.r === next.r && hoverCell.c === next.c;
-      if (!same) { hoverCell = next; if (!flashes.length) drawGrid(); }
+      if (cell?.r !== hoverCell?.r || cell?.c !== hoverCell?.c) { hoverCell = cell; dirty = true; }
+      if (!dragFrom || !cell || (cell.r === dragFrom.r && cell.c === dragFrom.c)) return;
+      // Hızlı sürüklemede aradaki kareleri de gez
+      const from = dragFrom, n = Math.max(Math.abs(cell.r - from.r), Math.abs(cell.c - from.c));
+      dragFrom = cell;
+      for (let i = 1; i <= n; i++) {
+        if (raidMode) { dragFrom = null; return; }
+        const r = Math.round(from.r + (cell.r - from.r) * i / n), c = Math.round(from.c + (cell.c - from.c) * i / n);
+        // Dağ pahalıdır: yanlışlıkla alınmasın diye ancak dokunarak alınır
+        if (highlighted.has(r + '_' + c) && captureCostAt(r, c) === 1) processClick(r, c);
+      }
     });
-    gc.addEventListener('pointerleave', () => { hoverCell = null; if (gameActive && !flashes.length) drawGrid(); });
+    for (const ev of ['pointerup', 'pointercancel']) gc.addEventListener(ev, () => { dragFrom = null; });
+    gc.addEventListener('pointerleave', () => { hoverCell = null; dirty = true; });
     gc.addEventListener('contextmenu', (e) => e.preventDefault());
 
-    function processClick(r, c) {
-      if (!gameActive || !rolled || players[curP].isBot) return;
-      if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
-      const k = r + '_' + c;
+    /* ---------- tur akışı ---------- */
+    function canAct(p) { return getFrontier(p).length > 0 || getSiegeTargets(p).length > 0 || fortifiableCells(p).length > 0; }
+    function isFull() { return countEmpty() === 0; }
+    function hlClear() { highlighted = new Set(); raidHL = new Set(); siegeHL = new Set(); castleHL = new Set(); }
 
-      if (raidMode) {
-        if (!raidHL.has(k)) { showToast('Komşu rakip kareyi seç!'); sfx('error'); return; }
-        if (castles[k]) { showToast('Kale gasp edilmez — kuşat!'); sfx('error'); return; }
-        grid[r][c] = curP;
-        players[curP].raidPower = false;
-        raidMode = false;
-        $('skipraid').style.display = 'none';
-        burst(r, c, players[curP].col.f);
-        sfx('raid');
-        showToast('⚔️ Gasp edildi!');
-        updateScores(); updateMovesUI();
-        if (isFull()) { endGame(); return; }
-        if (mvLeft <= 0) afterMovesGone(); else continueOrCloseLayer();
-        updateHUD();
-        drawGrid();
-        return;
-      }
-
-      if (castleMode) {
-        if (grid[r][c] !== curP) { showToast('Kaleyi kendi karene kur'); sfx('error'); return; }
-        if (castles[k]) { showToast('Burada zaten kale var'); sfx('error'); return; }
-        if (mvLeft < 3) { showToast('Kale için 3 hak gerekir'); sfx('error'); return; }
-        castles[k] = true;
-        mvLeft -= 3;
-        castleMode = false;
-        burst(r, c, '#e8d9a0');
-        sfx('joker');
-        showToast('🏰 Kale kuruldu');
-        updateMovesUI(); updateScores();
-        if (mvLeft <= 0) afterMovesGone(); else continueOrCloseLayer();
-        updateHUD(); drawGrid();
-        return;
-      }
-
-      if (siegeHL.has(k)) {
-        if (mvLeft < 2) { showToast('Kuşatma için 2 hak gerekir'); sfx('error'); return; }
-        if (countOwnNeighbors(r, c, curP) < 3) { showToast('Kaleyi 3 kareyle kuşat'); sfx('error'); return; }
-        grid[r][c] = curP;
-        mvLeft -= 2;
-        burst(r, c, players[curP].col.f);
-        sfx('raid');
-        showToast('🏰 Kale düştü, senin oldu!');
-        updateMovesUI(); updateScores();
-        if (isFull()) { endGame(); return; }
-        if (mvLeft <= 0) afterMovesGone(); else continueOrCloseLayer();
-        updateHUD(); drawGrid();
-        return;
-      }
-
-      if (mvLeft <= 0) { showToast('Hamle hakkın bitti'); return; }
-      if (!highlighted.has(k)) {
-        if (grid[r][c] === curP && mvLeft >= 3 && !castles[k]) {
-          showToast('Kale kurmak için 🏰 Kale Kur (3) bas');
-          return;
-        }
-        if (castles[k] && grid[r][c] >= 0 && grid[r][c] !== curP) showToast('Kale için 3 komşu kuşatma ve 2 hak gerekir');
-        else if (passesBorderRules(r, c, curP) && !canClaim(r, c, curP)) showToast('Önce yakındaki sınır boşlarını doldur');
-        else if (!passesBorderRules(r, c, curP) && isAdjToSet(r, c, ownedSet(curP))) showToast('Yılan olmaz: en az 2 komşu kareye yaslan');
-        else showToast('Sadece sınır kareler!');
-        sfx('error');
-        return;
-      }
-
-      const cost = captureCostAt(r, c);
-      if (mvLeft < cost) { showToast(cost === 2 ? 'Dağ için 2 hak gerekir' : 'Yeterli hak yok'); sfx('error'); return; }
-
-      const sp = specials[k];
-      delete specials[k];
-      grid[r][c] = curP;
-      mvLeft -= cost;
-      burst(r, c, players[curP].col.f);
-      sfx(sp === T_PEAK ? 'raid' : 'paint');
-      if (sp === T_PEAK) showToast('⛰ Zirve fethedildi (−2)');
-
-      if (sp === T_JOKER) {
-        mvLeft += 3;
-        sfx('joker');
-        showToast('⭐ Joker! +3 hamle!');
-      } else if (sp === T_RAID) {
-        players[curP].raidPower = true;
-        showToast('⚔️ Bir rakip kareyi gasp edebilirsin');
-      }
-
-      updateMovesUI(); updateScores();
-      if (isFull()) { endGame(); return; }
-
-      if (players[curP].raidPower) {
-        const targets = getRaidTargets(curP);
-        if (targets.length) {
-          raidMode = true; hlRaid();
-          $('skipraid').style.display = '';
-          updateHUD();
-          drawGrid();
-          return;
-        }
-        players[curP].raidPower = false;
-      }
-
-      if (mvLeft <= 0) afterMovesGone();
-      else continueOrCloseLayer();
-      updateHUD();
-      drawGrid();
+    function beginTurn(first) {
+      const p = players[curP];
+      turnStartScore = p.score; combo = 0;
+      hlClear(); resetDice(); updateScores(); updateHUD();
+      if (first) banner(p.isBot ? p.name + ' başlıyor' : 'İlk hamle sende!', p.col.s);
+      else if (!p.isBot) banner(players.filter(x => !x.isBot).length > 1 ? 'Sıra: ' + p.name : 'Sıra sende!', p.col.s);
+      if (p.isBot) later(botTurn, first ? 1300 : 500);
     }
 
+    // Geride kalan küçük bir destek alır; maç sonuna kadar çekişmeli kalır.
+    function aidFor(p) {
+      const gap = Math.max(...players.map(x => x.score)) - players[p].score;
+      return gap >= 24 ? 2 : gap >= 12 ? 1 : 0;
+    }
+    function rollDice(done) {
+      rolled = true; rolling = true; mvLeft = 0; hlClear(); updateHUD(); sfx('roll');
+      $('mvtxt').innerHTML = '';
+      const svg = $('dsvg'); svg.classList.add('rolling');
+      let n = 0;
+      const step = () => {
+        const v = Math.ceil(Math.random() * 9);
+        renderPips(v); $('dnum').textContent = v;
+        if (++n <= 9) { later(step, 55); return; }
+        svg.classList.remove('rolling'); rolling = false; fresh = true;
+        const aid = aidFor(curP), p = players[curP];
+        mvLeft = v + aid;
+        if (aid) say(`🥁 ${p.name} geride: +${aid} destek`);
+        else if (v === 9) say(`🎲 ${p.name} dokuz attı!`);
+        beep(v >= 7 ? 780 : 520, 0.09, 'triangle', 0.05);
+        updateMovesUI(); done(v);
+      };
+      step();
+    }
+    function doRoll() {
+      if (!gameActive || rolling || players[curP].isBot || isPaused()) return;
+      const p = players[curP];
+      if (rolled) {
+        if (!fresh || p.rerolls <= 0) return;
+        p.rerolls--; cancelTask(autoEnd); castleMode = false;
+      }
+      rollDice(() => { if (continueOrCloseLayer()) updateHUD(); });
+    }
+
+    function endTurn() {
+      if (!gameActive || rolling) return;
+      cancelTask(autoEnd);
+      const p = players[curP];
+      p.raidPower = false;
+      p.stats.best = Math.max(p.stats.best, p.score - turnStartScore);
+      snaps.push({ ev: events.length, s: players.map(x => x.score) });
+      rolled = false; mvLeft = 0; raidMode = false; castleMode = false; fresh = false;
+      // Kimse genişleyemiyorsa oyun biter (yalnız kale kurarak sonsuza uzamaz)
+      if (isFull() || !players.some((_, i) => getFrontier(i).length)) { endGame(); return; }
+      do { curP = (curP + 1) % pc; } while (!canAct(curP));
+      beginTurn();
+    }
+    function afterMovesGone() {
+      mvLeft = 0; castleMode = false; hlClear();
+      updateMovesUI(); updateHUD();
+      cancelTask(autoEnd);
+      autoEnd = later(() => { if (gameActive && mvLeft <= 0 && rolled && !raidMode) endTurn(); }, 700);
+    }
+    function skipRaid() {
+      if (!raidMode || players[curP].isBot) return;
+      players[curP].raidPower = false; raidMode = false;
+      settle();
+    }
     function updateMovesUI() {
-      $('mvtxt').textContent = mvLeft > 0 ? mvLeft + ' hamle hakkın var' : 'Hamle hakkın bitti';
+      const col = players[curP].col.f;
+      $('mvtxt').innerHTML = mvLeft > 0
+        ? `<b>${mvLeft}</b> hamle<div class="mvpips">${`<i style="background:${col}"></i>`.repeat(Math.min(mvLeft, 12))}</div>`
+        : 'hamle bitti<div class="mvpips"></div>';
+    }
+
+    /* ---------- hamleler (insan ve bot ortak) ---------- */
+    function setOwner(r, c, p, delay = 0) {
+      const k = r + '_' + c;
+      anims.set(k, { t: -delay, prev: grid[r][c] });
+      grid[r][c] = p; delete specials[k];
+      events.push([r * COLS + c, p]);
+    }
+    // Yalnız p'nin çevrelediği küçük boşluklar. Joker/gasp içerenler elle alınsın diye sayılmaz.
+    function findPockets(p) {
+      const seen = new Uint8Array(ROWS * COLS), out = [];
+      for (let r0 = 0; r0 < ROWS; r0++) for (let c0 = 0; c0 < COLS; c0++) {
+        if (grid[r0][c0] >= 0 || seen[r0 * COLS + c0]) continue;
+        const cells = [[r0, c0]]; let ok = true;
+        seen[r0 * COLS + c0] = 1;
+        for (let i = 0; i < cells.length; i++) {
+          const [r, c] = cells[i], sp = specials[r + '_' + c];
+          if (sp === T_JOKER || sp === T_RAID) ok = false;
+          for (const [dr, dc] of ORTHO) {
+            const nr = r + dr, nc = c + dc;
+            if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) continue;
+            if (grid[nr][nc] >= 0) { if (grid[nr][nc] !== p) ok = false; }
+            else if (!seen[nr * COLS + nc]) { seen[nr * COLS + nc] = 1; cells.push([nr, nc]); }
+          }
+        }
+        if (ok && cells.length <= POCKET_MAX) out.push(cells);
+      }
+      return out;
+    }
+    function afterAction(r, c) {
+      fresh = false; lastCell = { r, c };
+      const p = players[curP], cells = findPockets(curP).flat();
+      if (cells.length) {
+        cells.forEach(([pr, pcol], i) => { setOwner(pr, pcol, curP, 0.4 + i * 0.25); flashes.push({ r: pr, c: pcol, t: 1.4 }); });
+        p.stats.pockets += cells.length;
+        floatText(cells[0][0], cells[0][1], 'Kuşatma +' + cells.length);
+        say(`🌀 ${p.name} ${cells.length} kareyi bedava kuşattı`);
+        sfx('pocket');
+      }
+      updateMovesUI(); updateScores(); dirty = true;
+    }
+    function takeCell(r, c) {
+      const k = r + '_' + c, p = players[curP], sp = specials[k];
+      mvLeft -= captureCostAt(r, c);
+      setOwner(r, c, curP); burst(r, c, p.col.f);
+      if (sp === T_PEAK) { sfx('raid'); floatText(r, c, 'Zirve!'); say(`⛰ ${p.name} zirveyi fethetti`); }
+      else sfx('paint');
+      if (sp === T_JOKER) { mvLeft += 3; p.stats.jokers++; sfx('joker'); floatText(r, c, '+3 hamle'); say(`⭐ ${p.name} joker buldu: +3 hamle`); }
+      if (sp === T_RAID) { p.raidPower = true; floatText(r, c, 'Gasp!'); }
+      afterAction(r, c);
+    }
+    function raidCell(r, c) {
+      const p = players[curP], victim = players[grid[r][c]];
+      setOwner(r, c, curP); burst(r, c, victim.col.f);
+      p.raidPower = false; raidMode = false; p.stats.raids++;
+      shake = 260; sfx('raid'); buzz(30); say(`⚔️ ${p.name} gasp etti: ${victim.name} −1`);
+      afterAction(r, c);
+    }
+    function siegeCell(r, c) {
+      const p = players[curP], victim = players[grid[r][c]];
+      mvLeft -= 2;
+      setOwner(r, c, curP); burst(r, c, victim.col.f); burst(r, c, '#ffd700');
+      p.stats.raids++; shake = 480; sfx('raid'); buzz(60);
+      floatText(r, c, 'Kale düştü!'); say(`🏰 ${p.name} kale düşürdü: ${victim.name} −3`);
+      afterAction(r, c);
+    }
+    function buildCastle(r, c) {
+      const p = players[curP];
+      castles[r + '_' + c] = true; mvLeft -= 3; castleMode = false; p.stats.castles++;
+      burst(r, c, '#e8d9a0'); sfx('joker'); floatText(r, c, 'Kale +2'); say(`🏰 ${p.name} kale kurdu`);
+      afterAction(r, c);
+    }
+    function buzz(ms) { if (!players[curP].isBot && navigator.vibrate) navigator.vibrate(ms); }
+
+    /* ---------- insan ---------- */
+    function settle() {
+      if (isFull()) { endGame(); return; }
+      if (players[curP].raidPower) {
+        if (getRaidTargets(curP).length) { raidMode = true; hlRaid(); updateHUD(); return; }
+        players[curP].raidPower = false;
+        showToast('Sınırında gasp edilecek rakip yok');
+      }
+      if (mvLeft <= 0) afterMovesGone();
+      else if (continueOrCloseLayer()) updateHUD();
+    }
+    function refuse(msg) { showToast(msg); sfx('error'); }
+    function processClick(r, c) {
+      if (!gameActive || !rolled || rolling || players[curP].isBot) return;
+      const k = r + '_' + c, owner = grid[r][c];
+      if (raidMode) {
+        if (!raidHL.has(k)) return refuse(castles[k] ? 'Kale gasp edilmez — kuşat!' : 'Komşu rakip kareyi seç!');
+        raidCell(r, c); settle(); return;
+      }
+      if (mvLeft <= 0) return;
+      if (castleMode) {
+        if (!castleHL.has(k)) return refuse(owner !== curP ? 'Kaleyi kendi karene kur' : 'Burada zaten kale var');
+        buildCastle(r, c); settle(); return;
+      }
+      if (siegeHL.has(k)) { siegeCell(r, c); settle(); return; }
+      if (highlighted.has(k)) { takeCell(r, c); buzz(8); settle(); return; }
+
+      if (owner === curP) { if (mvLeft >= 3 && !castles[k]) showToast('Kale kurmak için 🏰 Kale Kur (3) bas'); return; }
+      if (owner >= 0) return refuse(castles[k] ? 'Kale için 3 komşu kuşatma ve 2 hak gerekir' : 'Rakip toprağı için ⚔️ gasp gerekir');
+      if (!passesBorderRules(r, c, curP)) return refuse(isAdjToSet(r, c, ownedSet(curP)) ? 'Yılan olmaz: en az 2 komşu kareye yaslan' : 'Sadece sınır kareler!');
+      if (!canClaim(r, c, curP)) return refuse('Önce yakındaki sınır boşlarını doldur');
+      refuse('Dağ için 2 hak gerekir');
+    }
+
+    /* ---------- bot ---------- */
+    function pocketGain(r, c) {
+      grid[r][c] = curP;
+      let n = 0;
+      for (const cells of findPockets(curP)) for (const [a, b] of cells) n += terrain[a + '_' + b] === 'peak' ? 2 : 1;
+      grid[r][c] = -1;
+      return n;
+    }
+    function bestOf(list, val) {
+      let best = null, bs = -Infinity;
+      for (const rc of list) { const v = val(rc[0], rc[1]); if (v > bs) { bs = v; best = rc; } }
+      return best;
+    }
+    function enemyNeighbors(r, c) {
+      let n = 0;
+      for (const [dr, dc] of DIRS) { const o = grid[r + dr]?.[c + dc]; if (o >= 0 && o !== curP) n++; }
+      return n;
     }
 
     function newFrontierGain(r, c, p) {
@@ -1211,138 +1413,160 @@
 
     function botTurn() {
       if (!gameActive || !players[curP].isBot) return;
-      if (getFrontier(curP).length === 0 && getSiegeTargets(curP).length === 0 && fortifiableCells(curP).length === 0) { endTurn(); return; }
-      rolled = true; $('rollbtn').disabled = true; sfx('roll');
-      const svg = $('dsvg'); svg.classList.add('rolling');
-      let ticks = 0;
-      const iv = setInterval(() => {
-        const t = Math.ceil(Math.random() * 9); renderPips(t); $('dnum').textContent = t; ticks++;
-        if (ticks > 9) {
-          clearInterval(iv); svg.classList.remove('rolling');
-          const result = Math.ceil(Math.random() * 9);
-          mvLeft = result; renderPips(result); $('dnum').textContent = result;
-          $('mvtxt').textContent = result + ' hamle'; $('endbtn').style.display = '';
-          snapshotRoots(curP);
-          const pers = players[curP].pers;
-          const delay = pers === 3 ? 140 : pers === 0 ? 320 : 460;
-          botTimer = setTimeout(botMove, delay);
-        }
-      }, 55);
+      rollDice((v) => {
+        const p = players[curP];
+        if (difficulty !== 'easy' && v <= 2 && p.rerolls > 0) {
+          p.rerolls--; say(`🔁 ${p.name} zarı beğenmedi`);
+          later(botTurn, 450);
+        } else later(botMove, 380);
+      });
     }
 
     function botMove() {
       if (!gameActive || !players[curP].isBot) return;
-      if (mvLeft <= 0 && !players[curP].raidPower) { botTimer = setTimeout(endTurn, 280); return; }
-      const pers = players[curP].pers;
+      const p = players[curP], pers = p.pers;
+      const next = () => { if (isFull()) endGame(); else later(botMove, [170, 220, 200, 125][pers]); };
 
-      if (players[curP].raidPower) {
+      if (p.raidPower) {
         const targets = getRaidTargets(curP);
-        const take = targets.length && (difficulty === 'easy' ? Math.random() > 0.45 : true);
-        if (take && targets.length) {
-          let pick = targets[0];
-          if (pers === 0 || difficulty === 'hard') {
-            let bs = -1;
-            for (const [r, c] of targets) {
-              const sc = players[grid[r][c]].score + (difficulty === 'hard' ? newFrontierGain(r, c, curP) : 0);
-              if (sc > bs) { bs = sc; pick = [r, c]; }
-            }
-          } else pick = targets[Math.floor(Math.random() * targets.length)];
-          grid[pick[0]][pick[1]] = curP;
-          burst(pick[0], pick[1], players[curP].col.f);
-          sfx('raid');
-          updateScores();
+        if (targets.length && (difficulty !== 'easy' || Math.random() > 0.45)) {
+          const pick = pers === 0 || difficulty === 'hard'
+            ? bestOf(targets, (r, c) => players[grid[r][c]].score + (terrain[r + '_' + c] ? 20 : 0) + newFrontierGain(r, c, curP))
+            : targets[Math.floor(Math.random() * targets.length)];
+          raidCell(pick[0], pick[1]);
         }
-        players[curP].raidPower = false; raidMode = false;
-        if (isFull()) { endGame(); return; }
-        botTimer = setTimeout(botMove, pers === 3 ? 80 : 180);
-        return;
+        p.raidPower = false;
+        next(); return;
       }
+      if (mvLeft <= 0) { later(endTurn, 260); return; }
 
       const sieges = mvLeft >= 2 ? getSiegeTargets(curP) : [];
-      if (sieges.length && (pers === 0 || pers === 1 || difficulty === 'hard' || Math.random() > 0.4)) {
-        let pick = sieges[0], bs = -1;
-        for (const [sr, sc] of sieges) {
-          const val = 20 + countOwnNeighbors(sr, sc, curP) * 3;
-          if (val > bs) { bs = val; pick = [sr, sc]; }
-        }
-        grid[pick[0]][pick[1]] = curP;
-        mvLeft -= 2;
-        burst(pick[0], pick[1], players[curP].col.f);
-        sfx('raid');
-        showToast('🏰 ' + players[curP].name + ' kaleyi düşürdü!');
-        updateMovesUI(); updateScores();
-        if (isFull()) { endGame(); return; }
-        botTimer = setTimeout(botMove, pers === 3 ? 80 : 180);
-        return;
+      if (sieges.length && (pers < 2 || difficulty === 'hard' || Math.random() > 0.4)) {
+        siegeCell(...bestOf(sieges, (r, c) => countOwnNeighbors(r, c, curP)));
+        next(); return;
       }
-
-      let frontier = getFrontier(curP).filter(([r, c]) => captureCostAt(r, c) <= mvLeft);
-      if (frontier.length === 0) {
-        if (mvLeft >= 3 && (pers === 1 || difficulty === 'hard')) {
-          const spots = fortifiableCells(curP);
-          if (spots.length) {
-            let pick = spots[0], bs = -1;
-            for (const [rr, cc] of spots) {
-              let en = 0;
-              for (const [dr, dc] of DIRS) {
-                const nr = rr + dr, nc = cc + dc;
-                if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc] >= 0 && grid[nr][nc] !== curP) en++;
-              }
-              if (en > bs) { bs = en; pick = [rr, cc]; }
-            }
-            if (bs > 0 || pers === 1) {
-              castles[pick[0] + '_' + pick[1]] = true;
-              mvLeft -= 3;
-              burst(pick[0], pick[1], '#e8d9a0');
-              showToast('🏰 ' + players[curP].name + ' kale kurdu');
-              updateMovesUI(); updateScores();
-              botTimer = setTimeout(botMove, 200);
-              return;
-            }
-          }
-        }
-        botTimer = setTimeout(endTurn, 280);
-        return;
+      const frontier = getFrontier(curP).filter(([r, c]) => captureCostAt(r, c) <= mvLeft);
+      if (frontier.length) {
+        takeCell(...bestOf(frontier, (r, c) => scoreCell(r, c, pers) + (difficulty === 'easy' ? 0 : pocketGain(r, c) * 9)));
+        next(); return;
       }
-      let best = null, bestS = -Infinity;
-      for (const [r, c] of frontier) {
-        const s = scoreCell(r, c, pers);
-        if (s > bestS) { bestS = s; best = [r, c]; }
+      if (mvLeft >= 3 && (pers === 1 || difficulty !== 'easy')) {
+        const pick = bestOf(fortifiableCells(curP), enemyNeighbors);
+        if (pick && (enemyNeighbors(...pick) > 0 || pers === 1)) { buildCastle(...pick); next(); return; }
       }
-      const [r, c] = best;
-      const sp = specials[r + '_' + c];
-      const cost = captureCostAt(r, c);
-      delete specials[r + '_' + c];
-      grid[r][c] = curP; mvLeft -= cost;
-      burst(r, c, players[curP].col.f);
-      sfx('paint');
-      if (sp === T_PEAK) showToast('⛰ ' + players[curP].name + ' zirve aldı');
-      if (sp === T_JOKER) { mvLeft += 3; sfx('joker'); showToast('⭐ ' + players[curP].name + ' joker buldu!'); }
-      if (sp === T_RAID) players[curP].raidPower = true;
-      updateMovesUI(); updateScores();
-      if (isFull()) { endGame(); return; }
-      const md = pers === 0 ? 120 : pers === 1 ? 190 : pers === 2 ? 160 : 55;
-      botTimer = setTimeout(botMove, md);
+      later(endTurn, 260);
     }
 
+    /* ---------- bitiş, savaş kaydı ---------- */
     function endGame() {
-      gameActive = false;
-      clearTimeout(autoEndTimer); clearTimeout(botTimer);
-      highlighted = new Set(); raidHL = new Set();
-      updateScores();
+      if (!gameActive) return;
+      gameActive = false; tasks = []; rolling = false; $('dsvg').classList.remove('rolling');
+      hlClear(); updateScores(); updateActionButtons();
+      const last = snaps[snaps.length - 1];
+      if (last.ev !== events.length || players.some((p, i) => p.score !== last.s[i])) {
+        const p = players[curP]; p.stats.best = Math.max(p.stats.best, p.score - turnStartScore);
+        snaps.push({ ev: events.length, s: players.map(x => x.score) });
+      }
       const sorted = [...players].sort((a, b) => b.score - a.score);
-      const tie = sorted.length > 1 && sorted[0].score === sorted[1].score;
+      const tie = sorted[0].score === sorted[1].score;
       $('wname').textContent = tie ? 'Berabere!' : sorted[0].name;
-      $('wname').style.color = sorted[0].col.f;
+      $('wname').style.color = tie ? 'var(--ink)' : sorted[0].col.f;
       $('fscores').innerHTML = sorted.map((p, i) =>
         `<div class="frow"><div style="display:flex;align-items:center;gap:7px;">
           <div class="pdot" style="background:${p.col.f};width:13px;height:13px;"></div>
-          <span>${!tie && i === 0 ? '🏆 ' : ''}${p.name}</span></div>
+          <span>${!tie && i === 0 ? '🏆 ' : ''}${esc(p.name)}</span></div>
           <span style="font-weight:700;">${p.score} puan</span></div>`
       ).join('');
+      const award = (key, text) => {
+        const best = Math.max(...players.map(p => p.stats[key]));
+        const who = players.filter(p => p.stats[key] === best);
+        return best > 0 && who.length === 1 ? `<div class="award">${text(esc(who[0].name), best)}</div>` : '';
+      };
+      $('awards').innerHTML =
+        award('best', (n, v) => `🚀 En büyük tur: <b>${n}</b>, +${v} puan`) +
+        award('pockets', (n, v) => `🌀 Kuşatma ustası: <b>${n}</b>, ${v} bedava kare`) +
+        award('raids', (n, v) => `⚔️ En çok gasp: <b>${n}</b>, ${v} kez`) +
+        award('castles', (n, v) => `🏰 Kale mimarı: <b>${n}</b>, ${v} kale`) +
+        `<div class="award">👑 Liderlik ${leadChanges} kez el değiştirdi</div>`;
+      $('againbtn').textContent = watchMode ? '🍿 Yeni Maç İzle' : 'Tekrar Oyna';
       sfx('win');
-      setTimeout(() => showScreen('s-win'), 480);
+      clearTimeout(endTimer);
+      endTimer = setTimeout(() => {
+        if (gameActive) return;
+        showScreen('s-win'); $('s-win').scrollTop = 0; buildChart(); playReplay();
+        if (!tie && !REDUCED) confetti(sorted[0].col);
+      }, 1100);
     }
+
+    function confetti(col) {
+      const cols = [col.f, col.s, '#ffd700', '#fff5d0'];
+      $('confetti').innerHTML = Array.from({ length: 60 }, (_, i) =>
+        `<i style="left:${Math.random() * 100}%;background:${cols[i % 4]};--dx:${Math.random() * 120 - 60}px;animation-duration:${2 + Math.random() * 2.5}s;animation-delay:${Math.random() * 0.8}s"></i>`).join('');
+    }
+
+    let replayRaf = 0, endTimer = 0;
+    const CH = { w: 440, h: 130, l: 26, r: 8, t: 8, b: 8 };
+    function chartX(i) { return CH.l + (CH.w - CH.l - CH.r) * i / Math.max(1, snaps.length - 1); }
+    function buildChart() {
+      const max = Math.max(20, Math.ceil(Math.max(...snaps.flatMap(s => s.s)) / 20) * 20);
+      const y = (v) => CH.h - CH.b - (CH.h - CH.t - CH.b) * v / max;
+      $('chart').innerHTML =
+        [0, max / 2, max].map(v => `<line x1="${CH.l}" x2="${CH.w - CH.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${CH.l - 5}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('') +
+        players.map((p, i) => `<polyline fill="none" stroke="${p.col.f}" stroke-width="2" stroke-linejoin="round" points="${snaps.map((s, n) => chartX(n).toFixed(1) + ',' + y(s.s[i]).toFixed(1)).join(' ')}"/>`).join('') +
+        `<line id="ccur" y1="${CH.t}" y2="${CH.h - CH.b}" stroke="var(--ink)" stroke-width="1.5"/>`;
+    }
+    // pos: tur dizini (kesirli). Haritayı o ana sarar, grafikteki imleci taşır.
+    function showReplay(pos) {
+      const i = Math.min(Math.floor(pos), snaps.length - 1), a = snaps[i], b = snaps[Math.min(i + 1, snaps.length - 1)];
+      const upto = a.ev + Math.round((b.ev - a.ev) * (pos - i)), map = startMap.slice();
+      for (let n = 0; n < upto; n++) map[events[n][0]] = events[n][1];
+      const cv = $('replay'), s = Math.max(5, Math.floor(Math.min(300 / COLS, 260 / ROWS))), dpr = window.devicePixelRatio > 1 ? 2 : 1;
+      if (cv.width !== COLS * s * dpr || cv.height !== ROWS * s * dpr) {
+        cv.width = COLS * s * dpr; cv.height = ROWS * s * dpr; cv.style.width = COLS * s + 'px'; cv.style.height = ROWS * s + 'px';
+      }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = TPAPER[theme] || TPAPER.default; ctx.fillRect(0, 0, COLS * s, ROWS * s);
+      map.forEach((o, n) => {
+        const x = n % COLS, yy = Math.floor(n / COLS);
+        if (o >= 0) { ctx.fillStyle = players[o].col.f; ctx.fillRect(x * s, yy * s, s, s); }
+        else if (terrain[yy + '_' + x]) { ctx.fillStyle = '#a89880'; ctx.fillRect(x * s, yy * s, s, s); }
+      });
+      const cur = $('ccur'); cur.setAttribute('x1', chartX(pos)); cur.setAttribute('x2', chartX(pos));
+      $('rlegend').innerHTML = `<span>Tur ${i}</span>` + players.map((p, n) => `<span><span class="sdot" style="background:${p.col.f}"></span>${esc(p.name)} <b>${a.s[n]}</b></span>`).join('');
+    }
+    function stopReplay() { cancelAnimationFrame(replayRaf); }
+    function playReplay() {
+      stopReplay();
+      const end = snaps.length - 1, dur = Math.min(9000, 1500 + end * 160), t0 = performance.now();
+      const step = (now) => {
+        if (!$('s-win').classList.contains('active')) return;
+        const q = Math.min(1, Math.max(0, now - t0) / dur);
+        showReplay(q * end);
+        if (q < 1) replayRaf = requestAnimationFrame(step);
+      };
+      replayRaf = requestAnimationFrame(step);
+    }
+    function scrub(e) {
+      const rect = $('chart').getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width * CH.w;
+      stopReplay();
+      showReplay(Math.min(1, Math.max(0, (x - CH.l) / (CH.w - CH.l - CH.r))) * (snaps.length - 1));
+    }
+    $('chart').addEventListener('pointerdown', scrub);
+    $('chart').addEventListener('pointermove', scrub);
+    $('replaybtn').addEventListener('click', playReplay);
+
+    /* ---------- izleme kontrolleri ---------- */
+    function updateSpeedUI() {
+      $('speedbtn').textContent = speed + '×';
+      $('pausebtn').textContent = userPaused ? '▶' : '⏸';
+      $('pausebtn').setAttribute('aria-label', userPaused ? 'Devam et' : 'Duraklat');
+    }
+    function togglePause() { userPaused = !userPaused; updateSpeedUI(); updateHUD(); }
+    $('speedbtn').addEventListener('click', () => { speed = speed >= 4 ? 1 : speed * 2; savePrefs(); updateSpeedUI(); });
+    $('pausebtn').addEventListener('click', togglePause);
+    $('watchbtn').addEventListener('click', () => { watchMode = true; startGame(); });
 
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -1354,18 +1578,21 @@
       clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    function onViewport() { if ($('s-game').classList.contains('active')) drawGrid(); }
+    function onViewport() { dirty = true; }
     window.addEventListener('resize', onViewport);
     if (window.visualViewport) window.visualViewport.addEventListener('resize', onViewport);
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Escape') {
         if ($('helpov').classList.contains('show')) $('helpov').classList.remove('show');
+        else if ($('installov').classList.contains('show')) $('installov').classList.remove('show');
         else if ($('menuov').classList.contains('show')) $('menuov').classList.remove('show');
         else if (gameActive) $('menuov').classList.add('show');
       }
-      if (!gameActive || players[curP]?.isBot) return;
+      if (!gameActive || document.querySelector('.overlay.show')) return;
       if (e.code === 'Space') {
         e.preventDefault();
+        if (watchMode) { if (!e.repeat) togglePause(); return; }
+        if (players[curP].isBot) return;
         if (!rolled) doRoll();
         else if (mvLeft <= 0 && !raidMode) endTurn();
       }
