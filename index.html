@@ -13,7 +13,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Defter Fetih</title>
-  <link rel="manifest" href="manifest.webmanifest?v=2.1.0" />
+  <link rel="manifest" href="manifest.webmanifest?v=2.2.0" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -177,6 +177,11 @@
     .rules li > .ic { position: absolute; left: 0; top: 0; font-size: 19px; }
     #toast { position: fixed; bottom: 128px; left: 50%; translate: -50% 0; rotate: -1deg; background: #ffe66b; color: #1c2a4a; padding: 10px 16px; border-radius: 2px 2px 12px 2px; font-size: 14.5px; font-weight: 700; opacity: 0; pointer-events: none; z-index: 99; transition: opacity .2s; width: max-content; max-width: 88vw; text-align: center; box-shadow: 0 5px 12px rgba(0,0,0,.3); }
     #toast.show { opacity: 1; }
+
+    /* Yeni sürüm notu */
+    #updnote { position: fixed; left: 50%; bottom: 100px; translate: -50% 0; z-index: 45; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; background: #ffe66b; color: #1c2a4a; border-radius: 2px 2px 12px 2px; font-size: 14.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 5px 12px rgba(0,0,0,.3); }
+    #updnote[hidden] { display: none; }
+    #updbtn { min-height: 42px; padding: 0 14px; border: 0; border-radius: 7px; background: #1c2a4a; color: #fff; font-weight: 700; }
 
     @media (max-width: 379px) { .legend { font-size: 11px; } .rollbtn, .endbtn, .skipbtn { padding: 0 7px; font-size: 13px; } }
     @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
@@ -395,10 +400,11 @@
   </div>
 
   <div id="confetti" aria-hidden="true"></div>
+  <div id="updnote" role="status" hidden><span>Yeni sürüm hazır</span><button id="updbtn">Güncelle</button></div>
   <div id="toast" role="status"></div>
 
   <script>
-    const VERSION = '2.1.0';
+    const VERSION = '2.2.0';
     const TARGET_CELLS = 200;
     // How many claimable holes may remain on the previous ring while pushing outward.
     const RING_SLACK = 3;
@@ -614,7 +620,9 @@
     });
     $('installok').addEventListener('click', () => $('installov').classList.remove('show'));
     $('againbtn').addEventListener('click', startGame);
-    $('setupbtn').addEventListener('click', () => showScreen('s-setup'));
+    $('setupbtn').addEventListener('click', () => {
+      if (newVer && updTries() < 2) applyUpdate(true); else showScreen('s-setup');
+    });
     $('rollbtn').addEventListener('click', () => { ensureAudio(); doRoll(); });
     $('endbtn').addEventListener('click', () => { if (!players[curP]?.isBot && rolled) endTurn(); });
     $('skipraid').addEventListener('click', skipRaid);
@@ -1621,6 +1629,7 @@
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       $(id).classList.add('active');
       if (id === 's-setup') startCover();
+      if (newVer) tryUpdate();
     }
     let toastTimer = 0;
     function showToast(msg) {
@@ -1733,6 +1742,56 @@
       hideInstallUI();
       showToast('Defter Fetih yüklendi');
     });
+
+    /* ---------- otomatik güncelleme ----------
+       Yeni sürüm sw.js içindeki sürümden anlaşılır. Maç asla bölünmez: ayarlar ekranında boştayken
+       ya da ayarlara dönünce kendiliğinden yenilenir, karnede "Güncelle" notu bekler. */
+    const UPD = { every: 5 * 60e3, idle: 20e3, opened: 3e3, away: 5 * 60e3 };
+    let newVer = '', updBusy = false, lastCheck = 0, lastTouch = 0, openedAt = Date.now(), hiddenAt = 0;
+    const session = (k, v) => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k)); sessionStorage.setItem(k, JSON.stringify(v)); } catch (_) {} return null; };
+    const updTries = () => { const t = session('df-upd'); return t && t.v === newVer ? t.n : 0; };
+
+    async function checkUpdate() {
+      if (updBusy || newVer || navigator.onLine === false || !location.protocol.startsWith('http')) return;
+      updBusy = true; lastCheck = Date.now();
+      try {
+        const get = async (url, re) => ((await (await fetch(url, { cache: 'no-store' })).text()).match(re) || [])[1];
+        const v = await get('./sw.js?t=' + Date.now(), /defter-fetih-([\d.]+)/);
+        // Yayın yarım kalmışken yenileme: sayfanın kendisi de yeni sürüm olmalı
+        if (v && v !== VERSION && await get('./?t=' + Date.now(), /const VERSION = '([\d.]+)'/) === v) { newVer = v; tryUpdate(); }
+      } catch (_) {} finally { updBusy = false; }
+    }
+    function applyUpdate(auto) {
+      session('df-upd', { v: newVer, n: updTries() + (auto ? 1 : 0) });
+      session('df-from', { v: VERSION, names: [...document.querySelectorAll('.ninp')].map(x => x.value), bots: botFlags });
+      location.reload();
+    }
+    function tryUpdate() {
+      const setup = $('s-setup').classList.contains('active'), now = Date.now();
+      const busy = document.querySelector('.overlay.show') || document.activeElement?.matches('.ninp');
+      // Yenileme eski sürümü getirirse döngü olmasın: sürüm başına en çok iki otomatik deneme
+      if (newVer && setup && !busy && updTries() < 2 && navigator.onLine !== false) {
+        if (lastTouch ? now - lastTouch >= UPD.idle : now - openedAt >= UPD.opened) { applyUpdate(true); return; }
+      }
+      $('updnote').hidden = !newVer || $('s-game').classList.contains('active');
+    }
+    $('updbtn').addEventListener('click', () => applyUpdate(false));
+    for (const t of ['pointerdown', 'keydown', 'wheel', 'input']) document.addEventListener(t, () => { lastTouch = Date.now(); }, { capture: true, passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { hiddenAt = Date.now(); return; }
+      if (Date.now() - hiddenAt >= UPD.away) { lastTouch = 0; openedAt = Date.now(); }
+      if (Date.now() - lastCheck > 30e3) checkUpdate();
+    });
+    window.addEventListener('online', checkUpdate);
+    setInterval(() => { if (newVer) tryUpdate(); else if (!document.hidden && Date.now() - lastCheck >= UPD.every) checkUpdate(); }, 1000);
+    const from = session('df-from');
+    if (from) {
+      session('df-from', null);
+      (from.names || []).forEach((n, i) => { if ($('ni' + i)) $('ni' + i).value = n; });
+      (from.bots || []).forEach((b, i) => { if ($('bt' + i) && botFlags[i] !== b) $('bt' + i).click(); });
+      if (from.v !== VERSION) setTimeout(() => showToast('Oyun güncellendi: ' + VERSION), 800);
+    }
+    checkUpdate();
   </script>
   <script>
     if ('serviceWorker' in navigator) {

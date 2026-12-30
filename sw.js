@@ -1,4 +1,5 @@
-const CACHE = 'defter-fetih-2.1.0';
+// index.html içindeki VERSION ile aynı olmalı: açık oyunlar yeni sürümü buradan anlar
+const CACHE = 'defter-fetih-2.2.0';
 const ASSETS = [
   './',
   './index.html',
@@ -14,7 +15,7 @@ async function precache() {
   await Promise.all(
     ASSETS.map(async (url) => {
       try {
-        await cache.add(url);
+        await cache.add(new Request(url, { cache: 'reload' }));
       } catch (_) {
         /* skip missing/redirect-only assets so install still succeeds */
       }
@@ -40,14 +41,17 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   const same = url.origin === self.location.origin;
+  if (same && url.pathname.endsWith('/sw.js')) return; // sürüm sorgusu hep sunucuya gider
   const navigate = req.mode === 'navigate' ||
     (same && (url.pathname.endsWith('/') || /\/index\.html$/.test(url.pathname)));
 
   if (navigate) {
     event.respondWith(
-      fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put('./index.html', copy));
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          event.waitUntil(caches.open(CACHE).then((c) => c.put('./index.html', copy)));
+        }
         return res;
       }).catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
     );
