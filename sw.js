@@ -1,6 +1,6 @@
 // index.html içindeki VERSION ile aynı olmalı: açık oyunlar yeni sürümü buradan anlar.
 // Oyunun eski adı bilerek duruyor: yüklü eski sürümler güncellemeyi bu yazıyla bulur.
-const CACHE = 'defter-fetih-4.2.0';
+const CACHE = 'defter-fetih-4.2.1';
 const ART = '?v=' + CACHE.split('-').pop(); // oyun görselleri sürümle çağrılır
 const ASSETS = [
   './',
