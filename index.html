@@ -13,9 +13,10 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Alamut Kalesi</title>
-  <link rel="manifest" href="manifest.webmanifest?v=3.0.0" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest?v=3.1.0" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Philosopher:wght@700&display=swap" rel="stylesheet" />
@@ -57,7 +58,7 @@
     /* ---- giriş ---- */
     .start { margin: 0 auto; width: 100%; max-width: 460px; display: flex; flex-direction: column; }
     .hero { height: 236px; flex-shrink: 0; }
-    .logo { display: block; width: min(330px, 92%); margin: 0 auto; overflow: visible; }
+    .logo { display: block; width: min(372px, 95%); margin: 0 auto; overflow: visible; }
     .logo text { font-family: var(--loud); font-weight: 700; text-anchor: middle; stroke-linejoin: round; }
     .logo { filter: drop-shadow(0 2px 1px rgba(0,0,0,.85)) drop-shadow(0 4px 14px rgba(0,0,0,.6)); }
     .opts { padding: 13px 14px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
@@ -197,7 +198,7 @@
     @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
       .start { max-width: none; flex-direction: row; align-items: center; gap: 24px; min-height: min-content; margin: 0; }
       .hero { flex: 1; height: auto; align-self: flex-start; padding-top: 3vh; position: sticky; top: 0; }
-      .logo { width: min(520px, 90%); }
+      .logo { width: min(600px, 94%); }
       .start > .panel { width: min(440px, 52%); margin: auto 0; flex-shrink: 0; }
       .book { flex-direction: row; max-width: 980px; }
       #s-win .page:last-child { display: flex; flex-direction: column; }
@@ -220,7 +221,7 @@
       .darea { height: 56px; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 0 10px; padding-right: 8px; } #bigface { height: 54px; }
       .who { padding-top: 5px; } .cname { font-size: 16px; } .feed { height: 22px; }
       .hud { height: 40px; } .schip { height: 34px; } .schip.on { height: 40px; } .hud .iconbtn { height: 40px; }
-      .logo { width: min(330px, 92%); }
+      .logo { width: min(372px, 95%); }
     }
     @media (prefers-reduced-motion: reduce) {
       .rollbtn.ready, .rolling, .feed span:first-child, #banner.go .cutface { animation: none; }
@@ -236,7 +237,8 @@
     <div class="start">
       <div class="hero">
         <h1 aria-label="Alamut Kalesi">
-          <svg class="logo" viewBox="0 0 360 104" aria-hidden="true">
+          <svg class="logo" viewBox="-92 0 440 104" aria-hidden="true">
+            <image href="img/logo.webp" x="-96" y="-3" width="110" height="110"/>
             <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c9"/><stop offset=".45" stop-color="#e6c274"/><stop offset=".55" stop-color="#b98a3a"/><stop offset="1" stop-color="#f0d79a"/></linearGradient></defs>
             <text x="180" y="59" font-size="66" textLength="330" fill="url(#lg)">ALAMUT</text>
             <path d="M22 83H104M256 83H338" stroke="url(#lg)" stroke-width="1.600"/><path d="M104 83l5-4 5 4-5 4zM246 83l5-4 5 4-5 4z" fill="#e6c274"/>
@@ -422,7 +424,7 @@
   <div id="toast" role="status"></div>
 
   <script>
-    const VERSION = '3.0.0';
+    const VERSION = '3.1.0';
     const TARGET_CELLS = 200;
     // How many claimable holes may remain on the previous ring while pushing outward.
     const RING_SLACK = 3;

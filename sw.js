@@ -1,15 +1,17 @@
 // index.html içindeki VERSION ile aynı olmalı: açık oyunlar yeni sürümü buradan anlar.
 // Oyunun eski adı bilerek duruyor: yüklü eski sürümler güncellemeyi bu yazıyla bulur.
-const CACHE = 'defter-fetih-3.0.0';
+const CACHE = 'defter-fetih-3.1.0';
 const ART = '?v=' + CACHE.split('-').pop(); // oyun görselleri sürümle çağrılır
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-512-maskable.png',
-  './apple-touch-icon.png',
+  './favicon.png',
+  './icon-192.png?v=2',
+  './icon-512.png?v=2',
+  './icon-512-maskable.png?v=2',
+  './apple-touch-icon.png?v=2',
+  './img/logo.webp',
   './img/barbaros.webp',
   './img/cengiz.webp',
   './img/fatih.webp',
