@@ -13,7 +13,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Alamut Kalesi</title>
-  <link rel="manifest" href="manifest.webmanifest?v=4.0.0" />
+  <link rel="manifest" href="manifest.webmanifest?v=4.0.1" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
@@ -457,7 +457,7 @@
   <div id="toast" role="status"></div>
 
   <script>
-    const VERSION = '4.0.0';
+    const VERSION = '4.0.1';
     const TARGET_CELLS = 200;
     // How many claimable holes may remain on the previous ring while pushing outward.
     const RING_SLACK = 3;
@@ -535,7 +535,7 @@
       selahaddin: { n: 'Kudüs kalkanı', t: '+3 hamle. Rakipler 2 tur boyunca toprağına dokunamaz.', run: (p) => { p.shield = 2; mvLeft += 3; }, bot: (p) => p.turns >= 4 && getRaidTargets(curP).length > 2 },
       kanuni: { n: 'Muhteşem çağ', t: 'Kendi karelerine bedava 3 kale kur.', ok: () => fortifiableCells(curP).length, run: () => pick('kale', 3), bot: (p) => p.turns >= 4 },
       iskender: { n: 'Gordion düğümü', t: '+3 hamle. Dağ, göl ve Alamut bu tur yalnız 1 hak ister.', run: () => { turnFx = 'gordion'; mvLeft += 3; }, bot: (p) => frontierOf('alamut') || frontierOf('peak') + frontierOf('lake') > 1 || p.turns > 7 },
-      yavuz: { n: 'Çaldıran', t: 'Sınırındaki 2 rakip kareyi gasp et.', ok: () => pickTargets('gasp').length, run: () => pick('gasp', 2), bot: () => pickTargets('gasp').length > 2 },
+      yavuz: { n: 'Çaldıran', get t() { return pc === 2 ? 'Sınırındaki 1 rakip kareyi gasp et, +1 hamle.' : 'Sınırındaki 2 rakip kareyi gasp et.'; }, ok: () => pickTargets('gasp').length, run: () => { if (pc === 2) mvLeft++; pick('gasp', pc === 2 ? 1 : 2); }, /* iki kişide 2 gasp fazla güçlüydü */ bot: () => pickTargets('gasp').length > 2 },
       jeanne: { n: 'Orléans mucizesi', t: '+3 hamle. Lidere göre geride olduğun her 6 puan için +1 daha, en çok 7.', run: (p) => { mvLeft += orlean(p); }, bot: (p) => behind(p) >= 12 || p.turns >= 6 },
       barbaros: { n: 'Derya kaptanı', t: 'Haritadaki boş bir gölü, uzakta da olsa bedava al.', ok: () => pickTargets('gol').length, run: () => pick('gol', 1), bot: () => true },
       hannibal: { n: 'Alp geçidi', t: '+2 hamle. Bu tur dağlar 1 hak ister ve aldığın her dağ +1 hamle verir.', run: () => { turnFx = 'alp'; mvLeft += 2; }, bot: (p) => frontierOf('peak') > 1 || p.turns > 6 },
