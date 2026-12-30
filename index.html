@@ -13,7 +13,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Alamut Kalesi</title>
-  <link rel="manifest" href="manifest.webmanifest?v=3.1.0" />
+  <link rel="manifest" href="manifest.webmanifest?v=4.0.0" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
@@ -92,11 +92,12 @@
     .bigbtn.ghost { background: var(--panel); color: var(--ink); font: 800 15px/1.1 var(--body); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
     .bigbtn.ghost:active { box-shadow: none; }
     
-    #roster { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    #roster button { border: 1px solid transparent; background: transparent; padding: 0 0 4px; border-radius: 3px; line-height: 1.15; }
-    #roster .face { aspect-ratio: 1; height: auto; outline: 1px solid #b98a3a; }
-    #roster b { display: block; margin-top: 5px; font-size: 14px; font-weight: 800; }
-    #roster span { display: block; font-size: 12px; color: var(--muted); }
+    #roster { display: grid; gap: 4px; }
+    #roster button { display: flex; align-items: center; gap: 11px; text-align: left; border: 1px solid transparent; background: transparent; padding: 4px; border-radius: 3px; line-height: 1.25; }
+    #roster .face { width: 54px; height: 54px; flex-shrink: 0; outline: 1px solid #b98a3a; }
+    #roster small { font-size: 12px; font-weight: 600; color: var(--muted); }
+    #roster b { display: block; font-size: 16px; font-weight: 800; }
+    #roster span { display: block; font-size: 13.500px; }
     #roster .sel { border-color: #e6c274; background: var(--soft); }
 
     /* ---- oyun ---- */
@@ -121,7 +122,8 @@
     .legend { display: flex; justify-content: space-between; gap: 5px; font-size: 12.500px; font-weight: 700; white-space: nowrap; overflow: hidden; flex-shrink: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 1px 8px; }
     #gw { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; }
     #gc { display: block; touch-action: none; cursor: pointer; filter: drop-shadow(0 8px 16px rgba(0,0,0,.55)); }
-    .darea { flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 5px 8px 8px; }
+    .darea { flex-shrink: 0; display: grid; grid-template: "who who" 21px "cards feed" 20px "cards dice" 50px / auto minmax(0, 1fr); gap: 2px 8px; padding: 5px 8px 8px; }
+    .who { grid-area: who; } .cards { grid-area: cards; } .feed { grid-area: feed; } .drow { grid-area: dice; }
     #bigface { display: none; }
     .who { display: flex; align-items: baseline; gap: 8px; height: 21px; white-space: nowrap; overflow: hidden; }
     .cname { font-weight: 800; font-size: 16px; }
@@ -133,18 +135,33 @@
     .feed span + span { color: var(--muted); font-weight: 600; }
     @keyframes feedin { from { transform: translateX(-14px); opacity: 0; } }
     .drow { display: flex; align-items: center; gap: 7px; height: 50px; }
-    #dsvg { width: 48px; height: 48px; flex-shrink: 0; }
-    #dsvg rect { fill: #f2e6c9; stroke: #8a6a34; }
-    #pips { fill: var(--me); }
-    .mvtxt { width: 52px; flex-shrink: 0; font-size: 12px; line-height: 1; text-align: center; color: var(--muted); }
+    .cards { display: flex; align-items: center; gap: 6px; }
+    .hand { display: flex; gap: 6px; }
+    .card { width: 54px; height: 72px; padding: 0; flex-shrink: 0; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid #0b1719; border-radius: 6px; color: #3a2410; background: radial-gradient(circle at 50% 35%, #fbf3dc, #e6d2a0 75%, #cdb277); box-shadow: inset 0 0 0 2px #f8eccb, inset 0 0 0 3px #a87b33, 0 3px 8px rgba(0,0,0,.5); }
+    .card b { font: 700 34px/.9 var(--loud); color: var(--me); } .card b .ic { font-size: 30px; }
+    .card i { font: 800 11px/1 var(--body); }
+    .card.atk { color: #ffe9c0; background: radial-gradient(circle at 50% 35%, #c23a2c, #6d1510 80%); box-shadow: inset 0 0 0 2px #8d211a, inset 0 0 0 3px #e6c274, 0 3px 8px rgba(0,0,0,.5); }
+    .card.atk b { color: #ffe9c0; }
+    .card.back { background: url(img/logo.webp) center / 40px no-repeat, linear-gradient(#1d3a40, #0e2226); box-shadow: inset 0 0 0 2px #0b1719, inset 0 0 0 3px #a87b33, 0 3px 8px rgba(0,0,0,.5); }
+    button.card { transition: translate .15s; } button.card:hover { translate: 0 -4px; }
+    .flip { animation: flip .34s ease-out backwards; }
+    @keyframes flip { from { transform: perspective(300px) rotateY(90deg); } }
+    .deck { flex: 1; min-width: 0; display: flex; gap: 2px; cursor: pointer; }
+    .deck i { flex: 1 1 0; min-width: 0; max-width: 30px; height: 27px; display: flex; align-items: center; justify-content: center; font: 700 14px/1 var(--loud); border-radius: 3px; color: #3a2410; background: #ecdcb0; }
+    .deck i .ic { font-size: 13px; } .deck i:last-child { background: #a62c21; color: #ffe9c0; }
+    .deck i.off, .deck i.off:last-child { background: transparent; color: var(--muted); opacity: .45; box-shadow: inset 0 0 0 1px var(--line); }
+    #deck.busy { display: none; }
+    .schip { cursor: pointer; } .schip.kalkan .face { outline: 3px solid #a9d4ff; outline-offset: -3px; }
+    .endbtn small { font-size: 12px; } #powbtn { min-width: 44px; font-size: 20px; opacity: .6; } #powbtn.on { opacity: 1; background: #e6c274; color: #0b1719; }
+    .powrow, .irow { display: flex; gap: 12px; align-items: flex-start; } .powrow p { font-size: 17px; line-height: 1.35; } .powrow .pface { width: 84px; height: 84px; flex-shrink: 0; }
+    .irow { padding: 9px 0; border-top: 1px solid var(--soft); font-size: 14px; line-height: 1.3; } .irow:first-child { border: 0; } .irow > div:last-child { flex: 1; min-width: 0; } .irow .pface { width: 50px; height: 50px; flex-shrink: 0; } .irow .deck { margin: 5px 0; cursor: default; }
+    .irow b { font-size: 16px; } .irow em, #roster em { font-style: normal; font-weight: 800; color: #e6c274; } .irow .used { color: var(--muted); } .tag { font-size: 12px; font-weight: 800; padding: 1px 6px; border: 1px solid var(--line); border-radius: 3px; }
+    .mvtxt:empty { display: none; }
+    .mvtxt { width: 48px; flex-shrink: 0; font-size: 12px; line-height: 1; text-align: center; color: var(--muted); }
     .mvtxt b { display: block; font: 700 25px/1.05 var(--loud); color: var(--ink); }
-    .acts { flex: 1; min-width: 0; display: flex; gap: 6px; justify-content: flex-end; }
-    .rollbtn, .endbtn, .skipbtn { height: 44px; padding: 0 10px; border-radius: 4px; font-weight: 800; font-size: 14px; white-space: nowrap; border: 1px solid var(--line); background: var(--soft); }
-    .rollbtn.ready { flex: 1; background: var(--me); color: #fff; font: 700 19px/1 var(--loud); box-shadow: none; animation: ready 1.100s ease-in-out infinite; }
-    @keyframes ready { 50% { transform: scale(1.030); filter: brightness(1.120); } }
+    .acts { margin-left: auto; display: flex; gap: 6px; justify-content: flex-end; }
+    .endbtn, .skipbtn { height: 44px; padding: 0 10px; border-radius: 4px; font-weight: 800; font-size: 14px; white-space: nowrap; border: 1px solid var(--line); background: var(--soft); }
     .skipbtn.on { background: #e6c274; color: #0b1719; }
-    @keyframes dice-roll { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-24deg) translateY(-5px) } 50% { transform: rotate(20deg) } 75% { transform: rotate(-12deg) translateY(-3px) } }
-    .rolling { animation: dice-roll .3s ease-in-out infinite; }
 
     /* ---- ara sahne ---- */
     #banner { position: absolute; left: -10px; right: -10px; top: 32%; height: 122px; overflow: hidden; pointer-events: none; opacity: 0; display: flex; align-items: center; gap: 16px; padding: 0 16px; color: #fff3d6; background: linear-gradient(90deg, var(--d), var(--c) 45%, var(--d)); border-block: 1px solid #e6c274; box-shadow: inset 0 4px 0 -1px #0b1719, inset 0 5px 0 -1px rgba(230,194,116,.6), inset 0 -4px 0 -1px #0b1719, inset 0 -5px 0 -1px rgba(230,194,116,.6), 0 12px 30px rgba(0,0,0,.5); }
@@ -194,7 +211,8 @@
     #updnote[hidden] { display: none; }
     #updbtn { min-height: 42px; padding: 0 14px; border: 0; border-radius: 3px; background: #0b1719; color: #fff; font-weight: 800; }
 
-    @media (max-width: 379px) { .legend { font-size: 11.500px; padding: 1px 5px; } .rollbtn, .endbtn, .skipbtn { padding: 0 7px; font-size: 13px; } .btog { min-width: 106px; } }
+    @media (max-width: 440px) { .wide { display: none; } }
+    @media (max-width: 379px) { .legend { font-size: 11.500px; padding: 1px 5px; } .endbtn, .skipbtn { padding: 0 7px; font-size: 13px; } .btog { min-width: 106px; } }
     @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
       .start { max-width: none; flex-direction: row; align-items: center; gap: 24px; min-height: min-content; margin: 0; }
       .hero { flex: 1; height: auto; align-self: flex-start; padding-top: 3vh; position: sticky; top: 0; }
@@ -208,23 +226,24 @@
       .sheet { display: grid; grid-template: "bar" auto "map" minmax(0, 1fr) "key" auto "side" auto / minmax(0, 1fr); gap: 7px; }
       .prog { grid-area: bar; } #gw { grid-area: map; }
       .legend { grid-area: key; justify-content: center; gap: 0 22px; justify-self: center; padding: 2px 14px; }
-      .darea { grid-area: side; display: grid; grid-template: "face who dice" auto "face feed dice" minmax(0, 1fr) / 96px minmax(0, 1fr) auto; gap: 0 16px; padding: 0 14px 0 0; height: 96px; justify-self: center; width: min(100%, 1040px); }
+      .darea { grid-area: side; display: grid; grid-template: "face who cards dice" auto "face feed cards dice" minmax(0, 1fr) / 96px minmax(0, 1fr) auto auto; gap: 0 16px; padding: 0 14px 0 0; height: 96px; justify-self: center; width: min(100%, 1040px); }
       #bigface { display: block; grid-area: face; height: 94px; overflow: hidden; border-right: 1px solid var(--line); }
       .who { grid-area: who; height: auto; padding-top: 9px; } .cname { font-size: 20px; }
       .feed { grid-area: feed; height: 44px; } .feed span { line-height: 22px; }
-      .drow { grid-area: dice; height: auto; min-width: min(46vw, 470px); align-self: center; gap: 12px; }
+      .drow { grid-area: dice; height: auto; width: min(36vw, 400px); align-self: center; gap: 12px; } .cards { width: 184px; justify-content: flex-end; }
       .mvtxt { width: 58px; }
       #toast { bottom: 26px; }
     }
     @media (min-width: 700px) and (max-height: 560px) {
       .sheet { gap: 4px; } .legend { display: none; }
-      .darea { height: 56px; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 0 10px; padding-right: 8px; } #bigface { height: 54px; }
+      .darea { height: 56px; grid-template-columns: 54px minmax(0, 1fr) auto auto; gap: 0 10px; padding-right: 8px; } #bigface { height: 54px; }
       .who { padding-top: 5px; } .cname { font-size: 16px; } .feed { height: 22px; }
+      .card { width: 38px; height: 50px; gap: 2px; } .card b { font-size: 24px; } .card b .ic { font-size: 22px; } .card i { font-size: 9px; } .card.back { background-size: 28px, auto; } .cards { width: 140px; }
       .hud { height: 40px; } .schip { height: 34px; } .schip.on { height: 40px; } .hud .iconbtn { height: 40px; }
       .logo { width: min(372px, 95%); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .rollbtn.ready, .rolling, .feed span:first-child, #banner.go .cutface { animation: none; }
+      .flip, .feed span:first-child, #banner.go .cutface { animation: none; }
       .prog > i { transition: none; }
       #banner.go { animation: cutfade 1.350s ease both; }
       @keyframes cutfade { 0%, 100% { opacity: 0; } 16%, 80% { opacity: 1; } }
@@ -314,12 +333,12 @@
             <div class="cname" id="cname"></div>
             <div id="turnhint"></div>
           </div>
+          <div class="cards"><div class="hand" id="hand"></div><div class="mvtxt" id="mvtxt"></div></div>
           <div class="feed" id="feed" aria-live="polite"></div>
           <div class="drow">
-            <svg id="dsvg" viewBox="0 0 52 52" role="img" aria-label="Zar"><rect x="2" y="2" width="48" height="48" rx="11" stroke-width="3.500"/><g id="pips"></g></svg>
-            <div class="mvtxt" id="mvtxt"></div>
+            <div class="deck" id="deck" title="Kalan kartlar"></div>
             <div class="acts">
-              <button class="rollbtn" id="rollbtn"></button>
+              <button class="skipbtn" id="powbtn" data-ic="bolt" style="display:none"></button>
               <button class="skipbtn" id="castlebtn" style="display:none"></button>
               <button class="skipbtn" id="skipraid" style="display:none">Gaspı geç</button>
               <button class="endbtn" id="endbtn" style="display:none">Bitir</button>
@@ -361,7 +380,12 @@
       <h2>Nasıl oynanır</h2>
       <ul class="rules">
         <li><span data-ic="flag"></span>Komutanının merkez yapısının durduğu 3×3 üsten başla, toprak al, ülkeni büyüt. İlk başlayan kurayla seçilir.</li>
-        <li><span data-ic="die"></span>Sıran gelince zar at: <b>1–9 hamle</b> kazanırsın. Beğenmezsen oyun boyunca <b>2 kez</b> yeniden atabilirsin. Çok geride kalan <b>+1/+2 destek</b> alır.</li>
+        <li><span data-ic="cards"></span>Sıran gelince destenden <b>iki kart</b> açılır, birini oynarsın: kartın sayısı kadar <b>hamle</b> yaparsın. Diğeri destede kalır.</li>
+        <li><span data-ic="eye"></span>Herkesin destesi aynıdır: <b>1–9 ve bir saldırı kartı</b>. On kart bitince yenilenir. Üstteki komutanlara dokununca <b>kimde hangi kartların kaldığını</b> görürsün.</li>
+        <li><span data-ic="swords"></span><b>Saldırı kartı:</b> 3 vuruş ve 3 hamle. Vurduğun komşu rakip kare <b>tarafsız</b> kalır, sonra onu alabilirsin. Kullanmadığın her vuruş +1 hamledir. Kale ve 3×3 merkez vurulmaz.</li>
+        <li><span data-ic="sack"></span><b>Erzak:</b> Turu erken bitirirsen kalan hamlenin en çok <b>3</b>’ü sonraki turuna eklenir. Sonra başlayanlar maça 1–3 erzakla girer.</li>
+        <li><span data-ic="bolt"></span><b>Komutan yeteneği:</b> Her komutanın maçta <b>bir kez</b> kullanacağı ayrı bir gücü vardır. Komutan seçerken okuyabilirsin.</li>
+        <li><span data-ic="flag"></span>Çok geride kalan her tur <b>+1/+2 destek</b> alır.</li>
         <li><span data-ic="hand"></span>Kareleri tek tek seç ya da <b>parmağını sürükleyerek</b> fethet. Yalnız bölgene <b>kenardan komşu</b> ve en az <b>2 kendi karene yaslanan</b> boş kareler alınır.</li>
         <li><span data-ic="undo"></span>Üssüne daha yakın alınabilir boşlar dururken aşırı ileri atlayamazsın (bir önceki halkada birkaç boşluk bırakabilirsin). İnce ip/yılan uzatılamaz.</li>
         <li><span data-ic="castle"></span><b>Alamut Kalesi</b> haritanın ortasındadır. <b>3 hak</b> ister, <b>5 puan</b> verir. Gasp edilemez, ancak kuşatılarak geri alınır.</li>
@@ -374,6 +398,15 @@
         <li><span data-ic="crown"></span>Harita dolunca (veya kimse genişleyemeyince) en çok <b>puanı</b> olan kazanır.</li>
       </ul>
       <button class="bigbtn" id="helpok">Anladım</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="infoov">
+    <div class="modal panel">
+      <h2 id="infoh"></h2>
+      <div id="info"></div>
+      <button class="bigbtn" id="powuse">Kullan</button>
+      <button class="bigbtn ghost" id="infoclose">Kapat</button>
     </div>
   </div>
 
@@ -424,12 +457,14 @@
   <div id="toast" role="status"></div>
 
   <script>
-    const VERSION = '3.1.0';
+    const VERSION = '4.0.0';
     const TARGET_CELLS = 200;
     // How many claimable holes may remain on the previous ring while pushing outward.
     const RING_SLACK = 3;
     const POCKET_MAX = 6;  // kuşatılınca bedava dolan en büyük boşluk
-    const REROLLS = 2;     // oyuncu başına yeniden zar hakkı
+    const DECK = [1, 2, 3, 4, 5, 6, 7, 8, 9, 'S']; // sefer destesi; S saldırı kartıdır
+    const STORE_MAX = 3;   // sonraki tura kalabilecek en çok hamle
+    const STRIKES = 3, STRIKE_MOVES = 3; // saldırı kartı: vuruş ve hamle
     const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Dört komutan: rengi (f), koyusu (s), açığı (b) ve vurgusu (l)
     const PCOLS = [
@@ -443,8 +478,6 @@
     const T_WALL = 100, T_PEAK = 100, T_JOKER = 101, T_RAID = 102;
     const DIRS = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
     const ORTHO = [[-1,0],[1,0],[0,-1],[0,1]];
-    const PIP_POS = [[-12,-12],[0,-12],[12,-12],[-12,0],[0,0],[12,0],[-12,12],[0,12],[12,12]];
-    const PIP_LAY = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8], 7:[0,2,3,4,5,6,8], 8:[0,1,2,3,5,6,7,8], 9:[0,1,2,3,4,5,6,7,8] };
     const FRAME = 10; // harita çerçevesi
     const INK = '#0b1719';
     // Dört diyar. Görselleri img/diyar içindedir; buradaki renkler küçük tekrar haritası, sınır boyası ve havada uçuşanlar içindir.
@@ -473,14 +506,15 @@
       sound: 'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11',
       mute: 'M4 9v6h4l5 4V5L8 9zM17 10l4 4M21 10l-4 4',
       hand: 'M8 13V5a1.500 1.500 0 0 1 3 0v6V4a1.500 1.500 0 0 1 3 0v7V6a1.500 1.500 0 0 1 3 0v8c0 5-2 7-6 7-3 0-4-1-6-5l-1.500-3a1.500 1.500 0 0 1 2.500-1.500z',
+      bolt: 'M13 2L5 13.500h6L10 22l8.500-12h-6z', cards: 'M3 8l9-3 4.500 13-9 3zM14.500 4H21v13h-1.500', sack: 'M9 3h6l-2 4c4 2 6 5 6 9 0 3-2 5-7 5s-7-2-7-5c0-4 2-7 6-9z',
       down: 'M12 3v12M7 10l5 5 5-5M4 20h16',
       help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.600 9.600a2.500 2.500 0 1 1 3.400 2.300c-.7.3-1 .8-1 1.600M12 16.600h.01'
     };
     const PATHS = {};
-    const SOLID = { star: 1, crown: 1, play: 1 };
-    const EMOJI = { '⭐': 'star', '⚔️': 'swords', '⛰': 'peak', '🌊': 'lake', '🏰': 'castle', '🎲': 'die', '🔁': 'redo', '👑': 'crown', '🌀': 'ring', '🥁': 'flag', '🚀': 'flag' };
+    const SOLID = { bolt: 1, star: 1, crown: 1, play: 1 };
+    const EMOJI = { '⭐': 'star', '⚔️': 'swords', '⛰': 'peak', '🌊': 'lake', '🏰': 'castle', '🎲': 'die', '🔁': 'redo', '👑': 'crown', '🌀': 'ring', '🥁': 'flag', '🚀': 'flag', '⚡': 'bolt', '🎴': 'cards', '🌾': 'sack' };
     const icon = (n) => `<svg class="ic${SOLID[n] ? ' solid' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
-    const inked = (html) => html.replace(/⭐|⚔️|⛰|🌊|🏰|🎲|🔁|👑|🌀|🥁|🚀/gu, (m) => icon(EMOJI[m]));
+    const inked = (html) => html.replace(/⭐|⚔️|⛰|🌊|🏰|🎲|🔁|👑|🌀|🥁|🚀|⚡|🎴|🌾/gu, (m) => icon(EMOJI[m]));
 
 
     /* ---------- komutanlar: portreler kamu malı müze eserlerinden, kaynakları img/KAYNAKLAR.md içinde ---------- */
@@ -489,6 +523,26 @@
       ['kanuni', 'Kanuni', '1494–1566', 'Süleymaniye'], ['iskender', 'İskender', 'MÖ 356–323', 'Pella Sarayı'], ['yavuz', 'Yavuz', '1470–1520', 'Otağ-ı Hümayun'], ['jeanne', "Jeanne d'Arc", '1412–1431', 'Reims Katedrali'],
       ['barbaros', 'Barbaros', '1478–1546', 'Cezayir Limanı'], ['hannibal', 'Hannibal', 'MÖ 247–183', 'Kartaca Limanı'], ['timur', 'Timur', '1336–1405', 'Ak Saray'], ['sezar', 'Sezar', 'MÖ 100–44', 'Roma Forumu']
     ];
+    /* Komutan yetenekleri: maçta bir kez. ok: şu an kullanılabilir mi, run: etkisi, bot: botun kullanma isteği.
+       Hedef seçtirenler sıraya (picks) girer; kart seçilirken kullanılan tek yetenek Sezar'ınkidir (early). */
+    const frontierOf = (t) => getFrontier(curP).filter(([r, c]) => terrain[r + '_' + c] === t).length;
+    const behind = (p) => Math.max(...players.map(x => x.score)) - p.score;
+    const orlean = (p) => Math.max(3, Math.min(7, 3 + Math.floor(behind(p) / 6)));
+    const POWERS = {
+      fatih: { n: 'Şahi topu', t: 'Sınırındaki bir rakip kaleyi bedava düşür. Alamut da olur.', ok: () => pickTargets('top').length, run: () => pick('top', 1), bot: () => true },
+      napolyon: { n: 'Yıldırım harbi', t: 'Bu turu bitirince hemen bir kart daha oyna.', run: (p) => { p.extra = true; }, bot: (p) => p.turns >= 3 },
+      cengiz: { n: 'Bozkır akını', t: 'Bu tur +6 hamle.', run: () => { mvLeft += 6; }, bot: (p) => p.turns >= 3 && getFrontier(curP).length > 5 },
+      selahaddin: { n: 'Kudüs kalkanı', t: '+3 hamle. Rakipler 2 tur boyunca toprağına dokunamaz.', run: (p) => { p.shield = 2; mvLeft += 3; }, bot: (p) => p.turns >= 4 && getRaidTargets(curP).length > 2 },
+      kanuni: { n: 'Muhteşem çağ', t: 'Kendi karelerine bedava 3 kale kur.', ok: () => fortifiableCells(curP).length, run: () => pick('kale', 3), bot: (p) => p.turns >= 4 },
+      iskender: { n: 'Gordion düğümü', t: '+3 hamle. Dağ, göl ve Alamut bu tur yalnız 1 hak ister.', run: () => { turnFx = 'gordion'; mvLeft += 3; }, bot: (p) => frontierOf('alamut') || frontierOf('peak') + frontierOf('lake') > 1 || p.turns > 7 },
+      yavuz: { n: 'Çaldıran', t: 'Sınırındaki 2 rakip kareyi gasp et.', ok: () => pickTargets('gasp').length, run: () => pick('gasp', 2), bot: () => pickTargets('gasp').length > 2 },
+      jeanne: { n: 'Orléans mucizesi', t: '+3 hamle. Lidere göre geride olduğun her 6 puan için +1 daha, en çok 7.', run: (p) => { mvLeft += orlean(p); }, bot: (p) => behind(p) >= 12 || p.turns >= 6 },
+      barbaros: { n: 'Derya kaptanı', t: 'Haritadaki boş bir gölü, uzakta da olsa bedava al.', ok: () => pickTargets('gol').length, run: () => pick('gol', 1), bot: () => true },
+      hannibal: { n: 'Alp geçidi', t: '+2 hamle. Bu tur dağlar 1 hak ister ve aldığın her dağ +1 hamle verir.', run: () => { turnFx = 'alp'; mvLeft += 2; }, bot: (p) => frontierOf('peak') > 1 || p.turns > 6 },
+      timur: { n: 'Demir yumruk', t: '2 rakip kareyi tarafsız yap, +2 hamle.', run: () => { mvLeft += 2; pick('vur', 2); }, bot: () => pickTargets('vur').length > 1 },
+      sezar: { n: 'Zar atıldı', t: 'Kart seçerken kullanılır: açılan iki kartı birden oyna.', early: true, ok: (p) => p.hand.length > 1, run: () => {}, bot: (p) => p.turns >= 2 && p.hand.length > 1 && p.hand.every(v => v === 'S' || v > 3) }
+    };
+    const powerOf = (i) => POWERS[ROSTER[cast[i]][0]];
     let cast = [0, 1, 2, 3]; // koltuk → kadrodaki komutan; aynı komutan iki koltukta olamaz
     const nameOf = (i) => ROSTER[cast[i]][1];
     const portrait = (n, cls = '') => `<img class="face ${cls}" src="./img/${ROSTER[n][0]}.webp" alt="${ROSTER[n][1]}" decoding="sync" draggable="false">`;
@@ -506,14 +560,16 @@
 
     let pc = 2, difficulty = 'normal', theme = 'bahar', soundOn = true;
     let players = [], grid = [], specials = {};
-    let COLS, ROWS, curP = 0, mvLeft = 0, rolled = false, gameActive = false, raidMode = false;
+    let COLS, ROWS, curP = 0, mvLeft = 0, rolled = false, gameActive = false;
+    // raidMode: seçtirilen hedefin türü (gasp, vur, kale, top, gol) ya da false; picks: sıradaki seçimler; turnFx: tura özgü yetenek
+    let raidMode = false, picks = [], turnFx = '', played = [], turnNo = 0;
     let botFlags = [];
     let highlighted = new Set(), raidHL = new Set(), siegeHL = new Set(), castleHL = new Set();
     let terrain = {}, castles = {}, castleMode = false;
     let hoverCell = null, flashes = [], particles = [];
     let cs = 12, raf = 0, dirty = true, lastDraw = 0, mapSeed = 1, alamut = '', lakes = [];
     let tasks = [], taskSeq = 0, autoEnd = 0, speed = 1, userPaused = false, watchMode = false;
-    let rolling = false, fresh = false, combo = 0, turnStartScore = 0;
+    let rolling = false, combo = 0, turnStartScore = 0;
     let anims = new Map(), floats = [], shake = 0, lastCell = null, feedLog = [];
     let startMap = [], events = [], snaps = [], leader = -1, leadChanges = 0, finalShown = false;
     let audioCtx = null;
@@ -582,7 +638,7 @@
     let rosterSeat = 0;
     function openRoster(seat) {
       rosterSeat = seat;
-      $('roster').innerHTML = ROSTER.map((q, n) => `<button data-n="${n}" class="${cast[seat] === n ? 'sel' : ''}">${portrait(n)}<b>${q[1]}</b><span>${q[3]}</span><span>${q[2]}</span></button>`).join('');
+      $('roster').innerHTML = ROSTER.map((q, n) => `<button data-n="${n}" class="${cast[seat] === n ? 'sel' : ''}">${portrait(n)}<div><b>${q[1]} <small>${q[2]}</small></b><span><em>${POWERS[q[0]].n}:</em> ${POWERS[q[0]].t}</span></div></button>`).join('');
       $('castov').classList.add('show');
     }
     $('roster').addEventListener('click', (e) => {
@@ -690,8 +746,13 @@
     $('setupbtn').addEventListener('click', () => {
       if (newVer && updTries() < 2) applyUpdate(true); else showScreen('s-setup');
     });
-    $('rollbtn').addEventListener('click', () => { ensureAudio(); doRoll(); });
-    $('endbtn').addEventListener('click', () => { if (!players[curP]?.isBot && rolled) endTurn(); });
+    $('hand').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { ensureAudio(); chooseCard(+b.dataset.i); } });
+    $('powbtn').addEventListener('click', openPower);
+    $('sbar').addEventListener('click', openInfo);
+    $('deck').addEventListener('click', openInfo);
+    $('infoclose').addEventListener('click', () => $('infoov').classList.remove('show'));
+    $('powuse').addEventListener('click', () => { $('infoov').classList.remove('show'); usePower(); });
+    $('endbtn').addEventListener('click', () => { if (!players[curP]?.isBot && rolled && !raidMode) endTurn(); });
     $('skipraid').addEventListener('click', skipRaid);
     $('castlebtn').addEventListener('click', () => {
       if (!gameActive || !rolled || rolling || players[curP]?.isBot || raidMode) return;
@@ -710,7 +771,7 @@
     function bases() {
       if (pc === 3) {
         // Uzun eksende: iki komşu üs öne kaydırılır ki tek başına duran üs fazla alan bulmasın
-        const long = Math.max(ROWS, COLS), short = Math.min(ROWS, COLS), t = Math.round(long * 0.3);
+        const long = Math.max(ROWS, COLS), short = Math.min(ROWS, COLS), t = Math.round(long * 0.35);
         const b = [[t, 0], [t, short - 3], [long - 3, Math.floor((short - 3) / 2)]];
         return ROWS >= COLS ? b : b.map(([a, c]) => [c, a]);
       }
@@ -725,7 +786,7 @@
       for (let cols = 8; cols <= TARGET_CELLS / 8; cols++) {
         if (TARGET_CELLS % cols !== 0) continue;
         const rows = TARGET_CELLS / cols;
-        const diff = Math.abs(Math.log(cols / (rows * KY + PAD) / aspect));
+        const diff = Math.abs(Math.log(cols / (rows * KY + PAD / 2) / aspect));
         if (diff < bestDiff) { bestDiff = diff; best = [cols, rows]; }
       }
       [COLS, ROWS] = best;
@@ -750,7 +811,7 @@
         const isBot = watchMode || !!botFlags[i];
         let nm = $('ni' + i)?.value.trim() || nameOf(i);
         players.push({
-          name: nm.replace(/\s*\(.*$/, '') || nameOf(i), col: PCOLS[i], score: 9, isBot, raidPower: false, pers: i % 4, rerolls: REROLLS,
+          name: nm.replace(/\s*\(.*$/, '') || nameOf(i), col: PCOLS[i], score: 9, isBot, pers: i % 4, deck: DECK.slice(), hand: [], store: 0, power: true, shield: 0, extra: false, turns: 0,
           stats: { raids: 0, castles: 0, jokers: 0, pockets: 0, best: 0 }
         });
       }
@@ -766,7 +827,8 @@
       events = []; snaps = [{ ev: 0, s: players.map(() => 9) }];
       leader = -1; leadChanges = 0; finalShown = false; combo = 0;
       curP = Math.floor(Math.random() * pc);
-      mvLeft = 0; rolled = false; rolling = false; fresh = false; gameActive = true; raidMode = false; userPaused = false;
+      players.forEach((p, i) => { p.store = Math.min(STORE_MAX, (i - curP + pc) % pc); }); // sonra başlayan erzakla başlar
+      mvLeft = 0; rolled = false; rolling = false; gameActive = true; raidMode = false; picks = []; turnFx = ''; played = []; userPaused = false;
       hlClear();
       flashes = []; particles = []; floats = []; anims.clear(); shake = 0; hoverCell = null; lastCell = null; feedLog = [];
       $('feed').innerHTML = '';
@@ -779,7 +841,7 @@
     function placeSpecials() {
       const mask = new Set();
       bases().forEach(([r0, c0]) => {
-        for (let dr = -1; dr < 5; dr++) for (let dc = -1; dc < 5; dc++) mask.add((r0 + dr) + '_' + (c0 + dc));
+        for (let dr = -2; dr < 5; dr++) for (let dc = -2; dc < 5; dc++) mask.add((r0 + dr) + '_' + (c0 + dc));
       });
       // Alamut ortada durur; üç oyuncuda tek kalan üsse biraz yaklaşır
       const long = Math.max(ROWS, COLS), short = Math.min(ROWS, COLS);
@@ -882,7 +944,7 @@
 
     function captureCostAt(r, c) {
       const k = r + '_' + c;
-      if (grid[r][c] < 0) return { peak: 2, lake: 2, alamut: 3 }[terrain[k]] || 1;
+      if (grid[r][c] < 0) return turnFx === 'gordion' || (turnFx === 'alp' && terrain[k] === 'peak') ? 1 : { peak: 2, lake: 2, alamut: 3 }[terrain[k]] || 1;
       if (castles[k]) return 2;
       return 1;
     }
@@ -895,11 +957,11 @@
       }
       return out;
     }
-    function getSiegeTargets(p) {
+    function getSiegeTargets(p, near = 3) {
       const res = [];
       for (const k of Object.keys(castles)) {
         const u = k.indexOf('_'), r = +k.slice(0, u), c = +k.slice(u + 1);
-        if (grid[r][c] >= 0 && grid[r][c] !== p && countOwnNeighbors(r, c, p) >= 3) res.push([r, c]);
+        if (grid[r][c] >= 0 && grid[r][c] !== p && !players[grid[r][c]].shield && countOwnNeighbors(r, c, p) >= near) res.push([r, c]);
       }
       return res;
     }
@@ -913,14 +975,14 @@
     function extraActionsLeft() {
       if (mvLeft >= 2 && getSiegeTargets(curP).some(([r, c]) => captureCostAt(r, c) <= mvLeft)) return true;
       if (mvLeft >= 3 && fortifiableCells(curP).length) return true;
-      return false;
+      return canPower();
     }
     function updateActionButtons() {
       const btn = $('castlebtn');
       if (!btn) return;
       const show = gameActive && rolled && !rolling && !players[curP].isBot && !raidMode && mvLeft >= 3 && fortifiableCells(curP).length > 0;
       btn.style.display = show || (castleMode && gameActive) ? '' : 'none';
-      btn.innerHTML = icon('castle') + (castleMode ? ' Vazgeç' : ' Kale 3');
+      btn.innerHTML = icon('castle') + (castleMode ? ' Vazgeç' : '<span class="wide"> Kale</span> 3');
       btn.title = castleMode ? 'Kale kurmaktan vazgeç' : 'Kale kur: 3 hak';
       btn.classList.toggle('on', castleMode);
     }
@@ -950,10 +1012,36 @@
           const nr = r + dr, nc = c + dc;
           if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) continue;
           const k = nr + '_' + nc, cell = grid[nr][nc];
-          if (!seen.has(k) && cell >= 0 && cell !== p && !castles[k]) { seen.add(k); res.push([nr, nc]); }
+          if (!seen.has(k) && cell >= 0 && cell !== p && !castles[k] && !players[cell].shield) { seen.add(k); res.push([nr, nc]); }
         }
       }
       return res;
+    }
+    // Vuruş: kenardan komşu rakip kareler. Kale ve komutanın 3×3 merkezi vurulmaz.
+    function getStrikeTargets(p) {
+      return getRaidTargets(p).filter(([r, c]) => distToBase(r, c, grid[r][c]) > 0 && ORTHO.some(([a, b]) => grid[r + a]?.[c + b] === p));
+    }
+    function pickTargets(mode) {
+      if (mode === 'gasp') return getRaidTargets(curP);
+      if (mode === 'vur') return getStrikeTargets(curP);
+      if (mode === 'top') return getSiegeTargets(curP, 1);
+      if (mode === 'kale') return fortifiableCells(curP);
+      return lakes.flat().filter(([r, c]) => grid[r][c] < 0);
+    }
+    function pick(mode, n) { picks.push({ mode, n }); }
+    // Sıradaki hedef seçimini açar; hedefi olmayanı atlar, kullanılmayan vuruş hamleye döner
+    function nextPick() {
+      while (picks.length) {
+        if (picks[0].n > 0 && pickTargets(picks[0].mode).length) { raidMode = picks[0].mode; return true; }
+        dropPick();
+      }
+      raidMode = false; return false;
+    }
+    function dropPick() {
+      const q = picks.shift(), human = !players[curP].isBot; raidMode = false;
+      if (!q || q.n <= 0) return;
+      if (q.mode === 'vur') { mvLeft += q.n; updateMovesUI(); if (human) showToast('Kullanılmayan vuruş: +' + q.n + ' hamle'); }
+      else if (human && !pickTargets(q.mode).length) showToast(q.mode === 'gasp' ? 'Sınırında gasp edilecek rakip yok' : 'Uygun kare kalmadı');
     }
     function hlFrontier() {
       highlighted = new Set();
@@ -971,13 +1059,13 @@
       castleMode = false;
       hlFrontier();
       if (mvLeft > 0 && highlighted.size === 0 && siegeHL.size === 0 && !extraActionsLeft()) {
-        showToast('Genişleyecek kare kalmadı');
+        showToast('Genişleyecek kare kalmadı: ' + Math.min(STORE_MAX, mvLeft) + ' hamle erzak oldu');
         afterMovesGone();
         return false;
       }
       return true;
     }
-    function hlRaid() { raidHL = new Set(getRaidTargets(curP).map(([r, c]) => r + '_' + c)); highlighted = new Set(); siegeHL = new Set(); castleHL = new Set(); }
+    function hlRaid() { raidHL = new Set(pickTargets(raidMode).map(([r, c]) => r + '_' + c)); highlighted = new Set(); siegeHL = new Set(); castleHL = new Set(); }
 
     const esc = (s) => String(s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
 
@@ -985,25 +1073,26 @@
       const p = players[curP];
       $('cname').innerHTML = '<i></i>' + esc(p.name);
       $('s-game').style.setProperty('--me', p.col.f);
+      const extras = (p.store ? ' · erzak +' + p.store : '') + (aidFor(curP) ? ' · destek +' + aidFor(curP) : '');
       let hint;
       if (p.isBot) hint = userPaused ? 'duraklatıldı' : PERS[p.pers];
-      else if (!rolled) hint = 'sıra sende · zar at';
-      else if (rolling) hint = 'zar dönüyor…';
-      else if (raidMode) hint = 'gasp hedefi seç';
+      else if (!rolled) hint = 'kartını seç' + extras;
+      else if (rolling) hint = '';
+      else if (raidMode) hint = { gasp: 'gasp edeceğin kareyi seç', vur: 'vuracağın kareyi seç', kale: 'bedava kale yerini seç', top: 'düşüreceğin kaleyi seç', gol: 'alacağın gölü seç' }[raidMode] + (picks[0].n > 1 ? ' · ' + picks[0].n + ' hak' : '');
       else if (castleMode) hint = 'kale kuracağın kareyi seç';
       else if (mvLeft <= 0) hint = 'sıra bitti';
       else hint = highlighted.size ? 'dokun ya da sürükle' : 'kale kur ya da sırayı bitir';
       $('turnhint').textContent = hint;
-      const b = $('rollbtn');
-      const canReroll = !p.isBot && rolled && !rolling && fresh && p.rerolls > 0;
-      b.innerHTML = !p.isBot && rolled ? `${icon('redo')} ${p.rerolls}` : icon('die') + ' Zar at';
-      b.title = rolled ? `Yeniden at (${p.rerolls} hak)` : 'Zar at'; b.setAttribute('aria-label', b.title);
-      b.disabled = p.isBot || rolling || (rolled && !canReroll);
-      b.classList.toggle('ready', !p.isBot && !rolled);
-      b.style.display = p.isBot || (rolled && !canReroll) ? 'none' : '';
+      renderHand();
+      const pw = $('powbtn'), can = canPower();
+      pw.style.display = !p.isBot && p.power && !rolling && !raidMode && (powerOf(curP).early ? !rolled : rolled && mvLeft > 0) ? '' : 'none';
+      pw.classList.toggle('on', can); pw.title = powerOf(curP).n; pw.setAttribute('aria-label', 'Komutan yeteneği: ' + powerOf(curP).n);
+      const keep = Math.min(STORE_MAX, mvLeft);
+      $('endbtn').innerHTML = 'Bitir' + (keep > 0 ? ` <small>${icon('sack')}+${keep}</small>` : ''); $('endbtn').title = keep > 0 ? keep + ' hamle sonraki tura kalır' : 'Turu bitir';
       $('pausebtn').style.display = watchMode ? '' : 'none';
       $('speedbtn').style.display = p.isBot ? '' : 'none';
-      $('endbtn').style.display = !p.isBot && rolled && !rolling ? '' : 'none';
+      $('endbtn').style.display = !p.isBot && rolled && !rolling && !raidMode ? '' : 'none';
+      $('skipraid').textContent = raidMode === 'vur' ? 'Yeter' : 'Geç';
       $('skipraid').style.display = !p.isBot && raidMode ? '' : 'none';
       updateActionButtons();
       dirty = true;
@@ -1050,14 +1139,47 @@
     }
     function floatText(r, c, text) { floats.push({ x: (c + 0.5) * cs, y: (r + 0.4) * ch, text, t: 1 }); }
 
-    function renderPips(n) {
-      $('pips').innerHTML = (PIP_LAY[n] || []).map(i => {
-        const [dx, dy] = PIP_POS[i];
-        return `<circle cx="${26 + dx}" cy="${26 + dy}" r="4.2"/>`;
-      }).join('');
+    const cardName = (v) => v === 'S' ? 'Saldırı' : v > 6 ? 'Sefer' : v > 3 ? 'Akın' : 'Öncü';
+    const cardFace = (v) => `<b>${v === 'S' ? icon('swords') : v}</b><i>${cardName(v)}</i>`;
+    const deckRow = (p) => DECK.map(v => `<i class="${p.deck.includes(v) ? '' : 'off'}">${v === 'S' ? icon('swords') : v}</i>`).join('');
+    // Elindeki iki kart; oynanınca yalnız oynanan kalır. Bot seçene kadar kartların sırtı görünür.
+    function renderHand() {
+      const p = players[curP], h = $('hand'), list = rolled ? played : p.hand, key = [turnNo, rolled, list.join()].join('|');
+      $('deck').innerHTML = deckRow(p); $('deck').classList.toggle('busy', !p.isBot && rolled);
+      if (h.dataset.key === key) return;
+      h.dataset.key = key;
+      h.innerHTML = list.map((v, i) => !rolled && p.isBot ? '<div class="card back"></div>'
+        : rolled ? `<div class="card ${v === 'S' ? 'atk' : ''} ${p.isBot ? 'flip' : ''}">${cardFace(v)}</div>`
+        : `<button class="card flip ${v === 'S' ? 'atk' : ''}" data-i="${i}" style="animation-delay:${i * 0.12}s" aria-label="${v === 'S' ? `Saldırı kartı: ${STRIKES} vuruş ve ${STRIKE_MOVES} hamle` : v + ' hamle kartı'}">${cardFace(v)}</button>`).join('');
     }
-    function resetDice() {
-      renderPips(0); $('mvtxt').innerHTML = ''; raidMode = false; castleMode = false;
+    function resetDice() { $('mvtxt').innerHTML = ''; raidMode = false; castleMode = false; }
+
+    /* ---------- yetenek ve bilgi penceresi ---------- */
+    function canPower() {
+      const p = players[curP], q = powerOf(curP);
+      return gameActive && p.power && !rolling && !raidMode && (q.early ? !rolled : rolled && mvLeft > 0) && (!q.ok || !!q.ok(p));
+    }
+    function openPower() {
+      if (isPaused() || players[curP].isBot) return;
+      const q = powerOf(curP), can = canPower();
+      $('infoh').textContent = q.n;
+      $('info').innerHTML = `<div class="powrow"><div class="pface">${face(curP)}</div><p>${q.t}</p></div><div class="hint">${can ? 'Maçta yalnız bir kez kullanılır.' : 'Şu an uygun hedef yok; hakkın duruyor.'}</div>`;
+      $('powuse').style.display = can ? '' : 'none'; $('infoov').classList.add('show');
+    }
+    function openInfo() {
+      if (!gameActive) return;
+      $('infoh').textContent = 'Kalan kartlar';
+      $('info').innerHTML = players.map((p, i) => `<div class="irow"><div class="pface">${face(i)}</div><div><b>${esc(p.name)}</b>${p.store ? ` <span class="tag">${icon('sack')} ${p.store}</span>` : ''}${p.shield ? ' <span class="tag">Kalkan</span>' : ''}<div class="deck">${deckRow(p)}</div><span class="${p.power ? '' : 'used'}">${icon('bolt')} <em>${powerOf(i).n}:</em> ${p.power ? powerOf(i).t : 'kullanıldı'}</span></div></div>`).join('');
+      $('powuse').style.display = 'none'; $('infoov').classList.add('show');
+    }
+    function usePower() {
+      const p = players[curP], q = powerOf(curP);
+      if (!canPower()) return;
+      p.power = false; cancelTask(autoEnd); castleMode = false;
+      sfx('joker'); setMood(curP, 'grin'); say(`⚡ ${p.name}: ${q.n}`); banner(q.n + '!', curP, 'grin');
+      q.run(p); updateMovesUI(); renderChips();
+      if (q.early) { playCards([0, 1]); return; }
+      if (!p.isBot) settle();
     }
 
     function burst(r, c, color) {
@@ -1099,7 +1221,7 @@
        Hepsi aynı açıdan (40° eğik) ve aynı ışıkta: zemin derinliği KY, yükseklik KZ oranında kısalır. */
     const KY = 0.766, KZ = 0.643, PPU = 160, PAD = 0.5;
     const rnd = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-    let ch = 10, TOP = 5; // karenin ekrandaki boyu ve en arka sıranın üstünde bırakılan pay
+    let ch = 10, TOP = 5, LIFT = 0; // karenin ekrandaki boyu, en arka sıradaki yapıların yükseldiği pay ve bunun çerçeveyi aşan kısmı
     let SPR = new Map(), sprKey = '';
     const dprNow = () => Math.min(window.devicePixelRatio || 1, 2);
     const canvas = (w, h) => { const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.ceil(w)); cv.height = Math.max(1, Math.ceil(h)); return cv; };
@@ -1172,18 +1294,20 @@
       if (BASE && BASE.key === key) return;
       BASE = canvas(w * dpr, (h + TOP) * dpr); BASE.key = key; LAND = null;
       const g = BASE.getContext('2d'), T = TH(); g.setTransform(dpr, 0, 0, dpr, 0, TOP * dpr); g.imageSmoothingQuality = 'high';
-      g.fillStyle = `rgb(${T.ground[0]})`; g.fillRect(0, -TOP, w, h + TOP);
+      g.fillStyle = `rgb(${T.ground[0]})`; g.fillRect(0, 0, w, h);
+      g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip();
       if (im) {
-        const tw = cs * 8, th = tw * im.naturalHeight / im.naturalWidth, ox = -Math.floor(rnd(mapSeed) * 8) * cs, oy = -Math.floor(rnd(mapSeed + 1) * 8) * ch - TOP;
+        const tw = cs * 8, th = tw * im.naturalHeight / im.naturalWidth, ox = -Math.floor(rnd(mapSeed) * 8) * cs, oy = -Math.floor(rnd(mapSeed + 1) * 8) * ch;
         for (let y = oy; y < h; y += th) for (let x = ox; x < w; x += tw) g.drawImage(im, x, y, tw + 0.5, th + 0.5);
       }
+      g.restore();
       const px = 1 / dpr;
       for (const [d, col] of [[0, `rgba(${T.line})`], [px, 'rgba(255,255,255,.1)']]) {
         g.fillStyle = col;
         for (let c = 1; c < COLS; c++) g.fillRect(c * cs + d, 0, px, h);
         for (let r = 0; r < ROWS; r++) g.fillRect(0, r * ch + d, w, px);
       }
-      const far = g.createLinearGradient(0, -TOP, 0, ch * 0.3); far.addColorStop(0, 'rgba(6,10,14,.5)'); far.addColorStop(1, 'rgba(6,10,14,0)'); g.fillStyle = far; g.fillRect(0, -TOP, w, TOP + ch);
+      const far = g.createLinearGradient(0, 0, 0, ch * 0.4); far.addColorStop(0, 'rgba(6,10,14,.25)'); far.addColorStop(1, 'rgba(6,10,14,0)'); g.fillStyle = far; g.fillRect(0, 0, w, ch);
     }
     // Üst boyama: toprağın dokusu kalır, rengi sahibinin rengine döner
     function dye(g, path, col, T) {
@@ -1202,7 +1326,7 @@
       if (!LAND) { LAND = canvas(BASE.width, BASE.height); OBJ = canvas(BASE.width, BASE.height); }
       LAND.key = key;
       const g = LAND.getContext('2d'), o = OBJ.getContext('2d'), T = TH();
-      g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(BASE, 0, 0); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, OBJ.width, OBJ.height);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, LAND.width, LAND.height); g.drawImage(BASE, 0, 0); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, OBJ.width, OBJ.height);
       const unit = () => g.setTransform(cs * dpr, 0, 0, ch * dpr, 0, TOP * dpr), flat = () => g.setTransform(dpr, 0, 0, dpr, 0, TOP * dpr);
       o.setTransform(dpr, 0, 0, dpr, 0, TOP * dpr);
       const moving = new Map([...anims].filter(([, a]) => a.t < 1)), was = (r, c) => { const a = moving.get(r + '_' + c); return a ? a.prev : (grid[r] || [])[c]; };
@@ -1246,8 +1370,6 @@
       }
       camps.forEach(([r, c], p) => { if (!castles[r + '_' + c]) list.push([r + 1.1, 'yapi/' + theme + '-' + ROSTER[cast[p]][0], (c + 0.5) * cs, (r + 0.5) * ch, 1]); });
       list.sort((a, b) => a[0] - b[0]).forEach(([, name, x, y, k, tint, deep]) => place(o, name, x, y, k == null ? 1 : k, tint, deep));
-      // Gri perde arkasındaki uçlar da haritanın içinde kalır
-      o.globalCompositeOperation = 'destination-out'; const fade = o.createLinearGradient(0, -TOP, 0, -TOP * 0.55); fade.addColorStop(0, '#000'); fade.addColorStop(1, 'rgba(0,0,0,0)'); o.fillStyle = fade; o.fillRect(0, -TOP, w, TOP * 0.5); o.globalCompositeOperation = 'source-over';
     }
     // Dokunulan noktanın üstünde yükselen dağ ya da kale: [boy, yarı genişlik] kare birimiyle
     const TALL = { peak: [0.62, 0.42], kale: [0.46, 0.42], pkale: [0.86, 0.48], alamut: [1.3, 0.7] };
@@ -1331,9 +1453,9 @@
       const gc = $('gc'), wrap = $('gw'), dpr = dprNow();
       // Kare kenarı tam ekran pikseline denk gelsin ki çizgiler net kalsın
       const fit = (v) => Math.max(6, Math.floor(v * dpr) / dpr);
-      cs = fit(Math.min(((wrap.clientWidth || 360) - FRAME * 2) / COLS, ((wrap.clientHeight || 360) - FRAME * 2) / (ROWS * KY + PAD)));
-      ch = Math.round(cs * KY * dpr) / dpr; TOP = Math.round(cs * PAD * dpr) / dpr;
-      const cssW = cs * COLS, cssH = ch * ROWS, outW = cssW + FRAME * 2, outH = cssH + TOP + FRAME * 2;
+      cs = fit(Math.min(((wrap.clientWidth || 360) - FRAME * 2) / COLS, ((wrap.clientHeight || 360) - FRAME * 2) / (ROWS * KY), ((wrap.clientHeight || 360) - FRAME) / (ROWS * KY + PAD)));
+      ch = Math.round(cs * KY * dpr) / dpr; TOP = Math.round(cs * PAD * dpr) / dpr; LIFT = Math.max(0, TOP - FRAME);
+      const cssW = cs * COLS, cssH = ch * ROWS, outW = cssW + FRAME * 2, outH = cssH + LIFT + FRAME * 2;
       if (gc.dataset.size !== outW + 'x' + outH + '@' + dpr) {
         gc.dataset.size = outW + 'x' + outH + '@' + dpr;
         gc.style.width = outW + 'px'; gc.style.height = outH + 'px';
@@ -1341,15 +1463,16 @@
       }
       const ctx = gc.getContext('2d'), T = TH(), me = players[curP].col;
       ensureLand(cssW, cssH, dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, Math.round(FRAME * dpr), Math.round((FRAME + TOP) * dpr));
-      ctx.fillStyle = INK; ctx.fillRect(-FRAME, -FRAME - TOP, outW, outH);
+      ctx.setTransform(dpr, 0, 0, dpr, Math.round(FRAME * dpr), Math.round((FRAME + LIFT) * dpr));
+      ctx.clearRect(-FRAME - 1, -FRAME - LIFT - 1, outW + 2, outH + 2);
+      ctx.fillStyle = INK; ctx.fillRect(-FRAME, -FRAME, outW, outH - LIFT);
       const brass = ctx.createLinearGradient(0, 0, cssW, cssH); ['#f0d79a', '#9a7434', '#e6c67e', '#7d5c26'].forEach((q, i) => brass.addColorStop(i / 3, q));
-      ctx.strokeStyle = brass; ctx.lineWidth = 2; ctx.strokeRect(1 - FRAME, 1 - FRAME - TOP, outW - 2, outH - 2);
-      ctx.strokeStyle = me.f; ctx.lineWidth = 3; ctx.strokeRect(5 - FRAME, 5 - FRAME - TOP, outW - 10, outH - 10);
+      ctx.strokeStyle = brass; ctx.lineWidth = 2; ctx.strokeRect(1 - FRAME, 1 - FRAME, outW - 2, outH - LIFT - 2);
+      ctx.strokeStyle = me.f; ctx.lineWidth = 3; ctx.strokeRect(5 - FRAME, 5 - FRAME, outW - 10, outH - LIFT - 10);
       ctx.save(); ctx.beginPath(); ctx.rect(0, -TOP, cssW, cssH + TOP); ctx.clip();
       if (shake > 0 && !REDUCED) ctx.translate(Math.sin(now / 17) * shake / 70, Math.cos(now / 13) * shake / 90);
       const layer = (cv) => ctx.drawImage(cv, 0, -TOP, cv.width / dpr, cv.height / dpr);
-      layer(LAND);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, cssW, cssH); ctx.clip(); layer(LAND); ctx.restore();
       if (!REDUCED && theme !== 'kis') { // su parıltısı
         ctx.strokeStyle = '#fff'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(0.7, cs * 0.018);
         for (const [r, c] of lakes.flat()) for (let i = 0; i < 3; i++) {
@@ -1361,10 +1484,10 @@
       const lit = [[highlighted, 1], [siegeHL, 2], [raidHL, 3], [castleHL, 4]], beat = REDUCED ? 0.9 : 0.72 + 0.28 * Math.sin(now / 260);
       const glow = (top) => { ctx.globalAlpha = beat; for (const [set, kind] of lit) for (const k of set) { if (top && kind === 4) continue; const [r, c] = k.split('_').map(Number); drawGlow(ctx, r, c, kind, top); } ctx.globalAlpha = 1; };
       glow(false); layer(OBJ); glow(true);
-      if (!REDUCED) for (let i = 0; i < 3; i++) { // bulut gölgeleri
+      if (!REDUCED) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, cssW, cssH); ctx.clip(); for (let i = 0; i < 3; i++) { // bulut gölgeleri
         const rad = cs * (2.6 + i * 0.7), span = cssW + rad * 2, x = (now * 0.006 * (1 + i * 0.3) + i * 0.41 * span + mapSeed * 31) % span - rad, y = cssH * (0.18 + i * 0.33);
         softSpot(ctx, 'cloud', x, y, rad, '8,14,24', 0.24, 0.7); softSpot(ctx, 'cloud', x + rad * 0.7, y + rad * 0.2, rad * 0.8, '8,14,24', 0.2, 0.7);
-      }
+      } ctx.restore(); }
       const camps = new Set(seated().map(q => q.join('_')));
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
         const k = r + '_' + c, p = grid[r][c], fort = castles[k] || terrain[k] === 'alamut';
@@ -1414,7 +1537,7 @@
       }
       players.forEach((p, i) => {
         const el = bar.children[i], mood = 'face m-' + moodOf(i);
-        el.classList.toggle('on', i === curP); el.classList.toggle('lead', i === leader);
+        el.classList.toggle('on', i === curP); el.classList.toggle('lead', i === leader); el.classList.toggle('kalkan', p.shield > 0);
         el.querySelector('b').textContent = p.score;
         if (el.firstChild.className !== mood) { el.firstChild.className = mood; big.children[i].className = mood; }
         big.children[i].hidden = i !== curP;
@@ -1433,7 +1556,7 @@
 
     function cellFromEvent(e) {
       const rect = $('gc').getBoundingClientRect();
-      const X = (e.clientX - rect.left - FRAME) / cs, Y = (e.clientY - rect.top - FRAME - TOP) / ch, r = Math.floor(Y), c = Math.floor(X);
+      const X = (e.clientX - rect.left - FRAME) / cs, Y = (e.clientY - rect.top - FRAME - LIFT) / ch, r = Math.floor(Y), c = Math.floor(X);
       // Dağın görünen doruğuna dokunan, arkadaki kareyi değil dağı seçer
       const top = standingAt(X, Y), live = (q) => [highlighted, siegeHL, raidHL, castleHL].some(h => h.has(q.r + '_' + q.c));
       const flat = r >= 0 && r < ROWS && c >= 0 && c < COLS ? { r, c } : null;
@@ -1476,6 +1599,7 @@
     function beginTurn(first) {
       const p = players[curP];
       turnStartScore = p.score; combo = 0;
+      turnNo++; p.turns++; p.shield = Math.max(0, p.shield - 1); rolled = false; picks = []; turnFx = ''; played = []; deal(p);
       hlClear(); resetDice(); updateScores(); updateHUD();
       if (first) banner(p.isBot ? p.name + ' başlıyor' : 'İlk hamle sende!');
       else if (!p.isBot) banner(players.filter(x => !x.isBot).length > 1 ? 'Sıra: ' + p.name : 'Sıra sende!');
@@ -1487,62 +1611,59 @@
       const gap = Math.max(...players.map(x => x.score)) - players[p].score;
       return gap >= 24 ? 2 : gap >= 12 ? 1 : 0;
     }
-    function rollDice(done) {
-      rolled = true; rolling = true; mvLeft = 0; hlClear(); updateHUD(); sfx('roll');
-      $('mvtxt').innerHTML = '';
-      const svg = $('dsvg'); svg.classList.add('rolling');
-      let n = 0;
-      const step = () => {
-        const v = Math.ceil(Math.random() * 9);
-        renderPips(v);
-        if (++n <= 9) { later(step, 55); return; }
-        svg.classList.remove('rolling'); rolling = false; fresh = true;
-        const aid = aidFor(curP), p = players[curP];
-        mvLeft = v + aid;
-        if (aid) say(`🥁 ${p.name} geride: +${aid} destek`);
-        else if (v === 9) { say(`🎲 ${p.name} dokuz attı!`); setMood(curP, 'happy'); }
-        else if (v <= 2) setMood(curP, 'sad');
-        beep(v >= 7 ? 780 : 520, 0.09, 'triangle', 0.05);
-        updateMovesUI(); done(v);
-      };
-      step();
+    // Desteden iki kart açılır; seçilmeyen destede kalır. On kart bitmeden deste yenilenmez.
+    function deal(p) {
+      if (!p.deck.length) p.deck = DECK.slice();
+      const d = p.deck.slice();
+      p.hand = [];
+      while (p.hand.length < 2 && d.length) p.hand.push(d.splice(Math.floor(Math.random() * d.length), 1)[0]);
     }
-    function doRoll() {
-      if (!gameActive || rolling || players[curP].isBot || isPaused()) return;
-      const p = players[curP];
-      if (rolled) {
-        if (!fresh || p.rerolls <= 0) return;
-        p.rerolls--; cancelTask(autoEnd); castleMode = false;
-      }
-      rollDice(() => { if (continueOrCloseLayer()) updateHUD(); });
+    function chooseCard(i) {
+      if (!gameActive || rolled || rolling || players[curP].isBot || isPaused() || !(i in players[curP].hand)) return;
+      playCards([i]);
+    }
+    function playCards(idx) {
+      const p = players[curP], aid = aidFor(curP), store = p.store;
+      played = idx.map(i => p.hand[i]); p.hand = []; p.deck = p.deck.filter(v => !played.includes(v));
+      rolled = true; rolling = true; mvLeft = 0; hlClear(); updateHUD(); sfx('roll');
+      later(() => {
+        rolling = false; p.store = 0;
+        const base = played.reduce((t, v) => t + (v === 'S' ? STRIKE_MOVES : v), 0);
+        mvLeft = base + aid + store;
+        if (played.includes('S')) { pick('vur', STRIKES); if (pickTargets('vur').length) banner('Saldırı!', curP, 'grin', true); }
+        say(`🎴 ${p.name}: ${played.map(v => v === 'S' ? 'saldırı' : v).join(' + ')}${store ? ` +${store} erzak` : ''}${aid ? ` +${aid} destek` : ''}`);
+        if (base >= 8) setMood(curP, 'happy');
+        beep(base >= 7 ? 780 : 520, 0.09, 'triangle', 0.05); updateMovesUI();
+        if (p.isBot) { updateHUD(); later(botMove, 420); } else settle();
+      }, 420);
     }
 
     function endTurn() {
       if (!gameActive || rolling) return;
       cancelTask(autoEnd);
       const p = players[curP];
-      p.raidPower = false;
+      p.store = Math.max(p.store, Math.min(STORE_MAX, Math.max(0, mvLeft)));
       p.stats.best = Math.max(p.stats.best, p.score - turnStartScore);
       snaps.push({ ev: events.length, s: players.map(x => x.score) });
-      rolled = false; mvLeft = 0; raidMode = false; castleMode = false; fresh = false;
+      rolled = false; mvLeft = 0; raidMode = false; castleMode = false; picks = []; turnFx = '';
       // Kimse genişleyemiyorsa oyun biter (yalnız kale kurarak sonsuza uzamaz)
       if (isFull() || !players.some((_, i) => getFrontier(i).length)) { endGame(); return; }
+      if (p.extra) { p.extra = false; if (canAct(curP)) { say(`⚡ ${p.name} bir kart daha oynuyor`); beginTurn(); return; } }
       do { curP = (curP + 1) % pc; } while (!canAct(curP));
       beginTurn();
     }
     function afterMovesGone() {
-      mvLeft = 0; castleMode = false; hlClear();
+      players[curP].store = Math.max(players[curP].store, Math.min(STORE_MAX, Math.max(0, mvLeft))); mvLeft = 0; castleMode = false; hlClear();
       updateMovesUI(); updateHUD();
       cancelTask(autoEnd);
       autoEnd = later(() => { if (gameActive && mvLeft <= 0 && rolled && !raidMode) endTurn(); }, 700);
     }
     function skipRaid() {
       if (!raidMode || players[curP].isBot) return;
-      players[curP].raidPower = false; raidMode = false;
-      settle();
+      dropPick(); settle();
     }
     function updateMovesUI() {
-      $('mvtxt').innerHTML = `<b>${mvLeft}</b>hamle`;
+      $('mvtxt').innerHTML = rolled ? `<b>${mvLeft}</b>hamle` : '';
     }
 
     /* ---------- hamleler (insan ve bot ortak) ---------- */
@@ -1574,7 +1695,7 @@
       return out;
     }
     function afterAction(r, c) {
-      fresh = false; lastCell = { r, c };
+      lastCell = { r, c };
       const p = players[curP], cells = findPockets(curP).flat();
       if (cells.length) {
         cells.forEach(([pr, pcol], i) => { setOwner(pr, pcol, curP, 0.4 + i * 0.25); flashes.push({ r: pr, c: pcol, t: 1.4 }); });
@@ -1585,10 +1706,11 @@
       }
       updateMovesUI(); updateScores(); dirty = true;
     }
-    function takeCell(r, c) {
+    function takeCell(r, c, free) {
       const k = r + '_' + c, p = players[curP], sp = specials[k];
-      mvLeft -= captureCostAt(r, c);
+      if (!free) mvLeft -= captureCostAt(r, c);
       setOwner(r, c, curP); burst(r, c, p.col.f);
+      if (turnFx === 'alp' && terrain[k] === 'peak') mvLeft++;
       if (terrain[k] === 'lake') {
         const rest = lakeCells(r, c).slice(1);
         rest.forEach(([a, b], i) => { setOwner(a, b, curP, 0.3 + i * 0.3); flashes.push({ r: a, c: b, t: 1.3 }); });
@@ -1599,29 +1721,43 @@
       } else if (sp === T_PEAK) { sfx('raid'); floatText(r, c, 'Zirve!'); say(`⛰ ${p.name} zirveyi fethetti`); }
       else sfx('paint');
       if (sp === T_JOKER) { mvLeft += 3; p.stats.jokers++; sfx('joker'); setMood(curP, 'happy'); floatText(r, c, '+3 hamle'); say(`⭐ ${p.name} joker buldu: +3 hamle`); }
-      if (sp === T_RAID) { p.raidPower = true; floatText(r, c, 'Gasp!'); }
+      if (sp === T_RAID) { pick('gasp', 1); floatText(r, c, 'Gasp!'); }
       afterAction(r, c);
     }
     function raidCell(r, c) {
       const p = players[curP], v = grid[r][c], victim = players[v];
       setMood(v, 'shock'); setMood(curP, 'grin');
       setOwner(r, c, curP); burst(r, c, victim.col.f);
-      p.raidPower = false; raidMode = false; p.stats.raids++;
+      p.stats.raids++;
       shake = 260; sfx('raid'); buzz(30); say(`⚔️ ${p.name} gasp etti: ${victim.name} −1`); banner('Gasp!', curP, 'grin', true);
       afterAction(r, c);
     }
-    function siegeCell(r, c) {
+    // Vuruş: rakip kare tarafsız kalır, isteyen alır
+    function strikeCell(r, c) {
+      const p = players[curP], v = grid[r][c], victim = players[v], k = r + '_' + c;
+      setMood(v, 'shock'); setOwner(r, c, -1); if (terrain[k] === 'peak') specials[k] = T_PEAK;
+      burst(r, c, victim.col.f); burst(r, c, '#ff9a5a'); p.stats.raids++; shake = 200; sfx('raid'); buzz(30);
+      floatText(r, c, 'Tarafsız!'); say(`⚔️ ${p.name} vurdu: ${victim.name} −1`);
+      afterAction(r, c);
+    }
+    // Seçtirilen hedefi uygular
+    function pickCell(r, c) {
+      const mode = raidMode; picks[0].n--; raidMode = false;
+      ({ gasp: raidCell, vur: strikeCell, top: siegeCell, kale: buildCastle, gol: takeCell })[mode](r, c, true);
+    }
+    function siegeCell(r, c, free) {
       const p = players[curP], v = grid[r][c], victim = players[v], big = r + '_' + c === alamut;
-      mvLeft -= 2; setMood(v, 'shock'); setMood(curP, 'grin');
+      if (!free) mvLeft -= 2;
+      setMood(v, 'shock'); setMood(curP, 'grin');
       setOwner(r, c, curP); burst(r, c, victim.col.f); burst(r, c, '#ffd700');
       p.stats.raids++; shake = 480; sfx('raid'); buzz(60);
       floatText(r, c, 'Kale düştü!'); say(`🏰 ${p.name} ${big ? "Alamut'u" : 'kale'} düşürdü: ${victim.name} −${big ? 5 : 3}`);
       banner(big ? 'Alamut el değiştirdi!' : 'Kale düştü!', curP, 'grin', !big);
       afterAction(r, c);
     }
-    function buildCastle(r, c) {
+    function buildCastle(r, c, free) {
       const p = players[curP];
-      castles[r + '_' + c] = true; mvLeft -= 3; castleMode = false; p.stats.castles++;
+      castles[r + '_' + c] = true; if (!free) mvLeft -= 3; castleMode = false; p.stats.castles++;
       burst(r, c, '#e8d9a0'); sfx('joker'); floatText(r, c, 'Kale +2'); say(`🏰 ${p.name} kale kurdu`);
       afterAction(r, c);
     }
@@ -1630,21 +1766,27 @@
     /* ---------- insan ---------- */
     function settle() {
       if (isFull()) { endGame(); return; }
-      if (players[curP].raidPower) {
-        if (getRaidTargets(curP).length) { raidMode = true; hlRaid(); updateHUD(); return; }
-        players[curP].raidPower = false;
-        showToast('Sınırında gasp edilecek rakip yok');
-      }
+      if (nextPick()) { hlRaid(); updateHUD(); return; }
       if (mvLeft <= 0) afterMovesGone();
       else if (continueOrCloseLayer()) updateHUD();
     }
     function refuse(msg) { showToast(msg); sfx('error'); }
+    function refusePick(k, r, c) {
+      const o = grid[r][c], foe = o >= 0 && o !== curP;
+      if (foe && players[o].shield) return players[o].name + ' kalkan altında';
+      if (raidMode === 'gol') return 'Boş bir göl seç';
+      if (raidMode === 'top') return 'Sınırındaki bir rakip kaleyi seç';
+      if (raidMode === 'kale') return 'Kalesiz bir kendi kareni seç';
+      if (foe && castles[k]) return 'Kale gasp edilmez, vurulmaz: kuşat!';
+      if (raidMode === 'vur' && foe && distToBase(r, c, o) === 0) return 'Komutanın merkezi vurulmaz';
+      return raidMode === 'vur' ? 'Kenardan komşu bir rakip kare seç' : 'Komşu rakip kareyi seç!';
+    }
     function processClick(r, c) {
       if (!gameActive || !rolled || rolling || players[curP].isBot) return;
       const k = r + '_' + c, owner = grid[r][c];
       if (raidMode) {
-        if (!raidHL.has(k)) return refuse(castles[k] ? 'Kale gasp edilmez — kuşat!' : 'Komşu rakip kareyi seç!');
-        raidCell(r, c); settle(); return;
+        if (!raidHL.has(k)) return refuse(refusePick(k, r, c));
+        pickCell(r, c); settle(); return;
       }
       if (mvLeft <= 0) return;
       if (castleMode) {
@@ -1655,10 +1797,10 @@
       if (highlighted.has(k)) { takeCell(r, c); buzz(8); settle(); return; }
 
       if (owner === curP) { if (mvLeft >= 3 && !castles[k]) showToast('Kale kurmak için aşağıdaki Kale düğmesine bas'); return; }
-      if (owner >= 0) return refuse(castles[k] ? 'Kale için 3 komşu kuşatma ve 2 hak gerekir' : 'Rakip toprağı için gasp gerekir');
+      if (owner >= 0) return refuse(castles[k] ? 'Kale için 3 komşu kuşatma ve 2 hak gerekir' : players[owner].shield ? players[owner].name + ' kalkan altında' : 'Rakip toprağı için gasp ya da saldırı kartı gerekir');
       if (!passesBorderRules(r, c, curP)) return refuse(isAdjToSet(r, c, ownedSet(curP)) ? 'Yılan olmaz: en az 2 komşu kareye yaslan' : 'Sadece sınır kareler!');
       if (!canClaim(r, c, curP)) return refuse('Önce yakındaki sınır boşlarını doldur');
-      refuse('Dağ için 2 hak gerekir');
+      refuse('Bu kare için ' + captureCostAt(r, c) + ' hak gerekir');
     }
 
     /* ---------- bot ---------- */
@@ -1726,15 +1868,18 @@
       return s;
     }
 
+    // Bot kartı: alabileceği toprağa yetecek en büyük kart; sınırda yeterince hedef varsa saldırı
+    function botCard() {
+      const p = players[curP], h = p.hand;
+      if (h.length < 2 || difficulty === 'easy') return Math.floor(Math.random() * h.length);
+      const hits = getStrikeTargets(curP).length, room = getFrontier(curP).reduce((t, [r, c]) => t + captureCostAt(r, c), 0) * 1.6 + 1, extra = p.store + aidFor(curP);
+      const worth = (v) => v === 'S' ? (hits ? 6 + Math.min(STRIKES, hits) + (p.pers === 0 ? 1.5 : 0) : 4) : v + extra <= room ? v : room - (v + extra - room) * 0.5;
+      return worth(h[1]) > worth(h[0]) ? 1 : 0;
+    }
+    const botPower = () => canPower() && (difficulty === 'easy' ? Math.random() < 0.12 : powerOf(curP).bot(players[curP]));
     function botTurn() {
       if (!gameActive || !players[curP].isBot) return;
-      rollDice((v) => {
-        const p = players[curP];
-        if (difficulty !== 'easy' && v <= 2 && p.rerolls > 0) {
-          p.rerolls--; say(`🔁 ${p.name} zarı beğenmedi`);
-          later(botTurn, 450);
-        } else later(botMove, 380);
-      });
+      if (powerOf(curP).early && botPower()) usePower(); else playCards([botCard()]);
     }
 
     function botMove() {
@@ -1742,18 +1887,21 @@
       const p = players[curP], pers = p.pers;
       const next = () => { if (isFull()) endGame(); else later(botMove, [170, 220, 200, 125][pers]); };
 
-      if (p.raidPower) {
-        const targets = getRaidTargets(curP);
-        if (targets.length && (difficulty !== 'easy' || Math.random() > 0.45)) {
-          const pick = pers === 0 || difficulty === 'hard'
-            ? bestOf(targets, (r, c) => players[grid[r][c]].score + (terrain[r + '_' + c] === 'peak' ? 20 : 0) + newFrontierGain(r, c, curP))
-            : targets[Math.floor(Math.random() * targets.length)];
-          raidCell(pick[0], pick[1]);
-        }
-        p.raidPower = false;
+      if (nextPick()) {
+        const targets = pickTargets(raidMode), mode = raidMode;
+        if (mode === 'gasp' && difficulty === 'easy' && Math.random() < 0.45) { dropPick(); next(); return; }
+        const worth = (r, c) => mode === 'kale' ? countOwnNeighbors(r, c, curP) - enemyNeighbors(r, c) * 3
+          : mode === 'gol' ? lakeCells(r, c).length - distToBase(r, c, curP) * 0.05
+          : mode === 'top' ? (r + '_' + c === alamut ? 50 : 0) + countOwnNeighbors(r, c, curP)
+          : players[grid[r][c]].score * 0.5 + (terrain[r + '_' + c] === 'peak' ? 20 : 0) + (mode === 'vur' ? countOwnNeighbors(r, c, curP) * 2 : newFrontierGain(r, c, curP));
+        pickCell(...(pers === 0 || mode !== 'gasp' || difficulty === 'hard' ? bestOf(targets, worth) : targets[Math.floor(Math.random() * targets.length)]));
         next(); return;
       }
       if (mvLeft <= 0) { later(endTurn, 260); return; }
+      if (botPower()) { usePower(); later(botMove, 700); return; }
+      // Alamut kapıdaysa ve hak yetmiyorsa erzak biriktirir
+      const [ar, ac] = alamut.split('_').map(Number);
+      if (difficulty !== 'easy' && grid[ar][ac] < 0 && captureCostAt(ar, ac) > mvLeft && canClaim(ar, ac, curP)) { later(endTurn, 260); return; }
 
       const frontier = getFrontier(curP).filter(([r, c]) => captureCostAt(r, c) <= mvLeft);
       // Son düzlükte önce boş kareler: yoksa botlar kaleleri karşılıklı düşürüp maçı hiç bitirmez
@@ -1776,7 +1924,7 @@
     /* ---------- bitiş, savaş kaydı ---------- */
     function endGame() {
       if (!gameActive) return;
-      gameActive = false; tasks = []; rolling = false; $('dsvg').classList.remove('rolling');
+      gameActive = false; tasks = []; rolling = false; raidMode = false; picks = [];
       hlClear(); updateScores(); updateActionButtons();
       const last = snaps[snaps.length - 1];
       if (last.ev !== events.length || players.some((p, i) => p.score !== last.s[i])) {
@@ -1803,7 +1951,7 @@
         (lord ? line(`🏰 Alamut'un efendisi: <b>${esc(lord.name)}</b>`) : '') +
         award('best', (n, v) => `🚀 En büyük tur: <b>${n}</b>, +${v} puan`) +
         award('pockets', (n, v) => `🌀 Kuşatma ustası: <b>${n}</b>, ${v} bedava kare`) +
-        award('raids', (n, v) => `⚔️ En çok gasp: <b>${n}</b>, ${v} kez`) +
+        award('raids', (n, v) => `⚔️ En saldırgan: <b>${n}</b>, ${v} vuruş`) +
         award('castles', (n, v) => `🏰 Kale mimarı: <b>${n}</b>, ${v} kale`) +
         line(`👑 Liderlik ${leadChanges} kez el değiştirdi`);
       $('againbtn').textContent = watchMode ? 'Yeni maç izle' : 'Tekrar oyna';
@@ -1949,7 +2097,8 @@
     if (window.visualViewport) window.visualViewport.addEventListener('resize', onViewport);
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Escape') {
-        if ($('helpov').classList.contains('show')) $('helpov').classList.remove('show');
+        if ($('infoov').classList.contains('show')) $('infoov').classList.remove('show');
+        else if ($('helpov').classList.contains('show')) $('helpov').classList.remove('show');
         else if ($('installov').classList.contains('show')) $('installov').classList.remove('show');
         else if ($('menuov').classList.contains('show')) $('menuov').classList.remove('show');
         else if (gameActive) $('menuov').classList.add('show');
@@ -1959,9 +2108,9 @@
         e.preventDefault();
         if (watchMode) { if (!e.repeat) togglePause(); return; }
         if (players[curP].isBot) return;
-        if (!rolled) doRoll();
-        else if (mvLeft <= 0 && !raidMode) endTurn();
+        if (rolled && mvLeft <= 0 && !raidMode) endTurn();
       }
+      if (!rolled && (e.key === '1' || e.key === '2')) chooseCard(+e.key - 1);
     });
 
     document.querySelectorAll('[data-ic]').forEach(el => {
@@ -1974,8 +2123,8 @@
     if (!REDUCED) requestAnimationFrame(driftBits);
     document.querySelectorAll('[data-ver]').forEach(el => { el.textContent = 'sürüm ' + VERSION; });
     document.title = 'Alamut Kalesi ' + VERSION;
-    if (!localStorage.getItem('defter-fetih-seen')) {
-      localStorage.setItem('defter-fetih-seen', '1');
+    if (localStorage.getItem('defter-fetih-seen') !== '4') {
+      localStorage.setItem('defter-fetih-seen', '4');
       $('helpov').classList.add('show');
     }
 
