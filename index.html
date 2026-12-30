@@ -3,275 +3,275 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#24508f" />
+  <meta name="theme-color" content="#10262b" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Defter Fetih" />
+  <meta name="apple-mobile-web-app-title" content="Alamut Kalesi" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Kareleri fethet, ülke gibi büyü. PC ve telefona yüklenebilir." />
+  <meta name="description" content="Dağları, gölleri ve Alamut Kalesi'ni fethet. Tarihin büyük komutanlarıyla strateji oyunu, PC ve telefona yüklenebilir." />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Defter Fetih</title>
-  <link rel="manifest" href="manifest.webmanifest?v=2.2.0" />
+  <title>Alamut Kalesi</title>
+  <link rel="manifest" href="manifest.webmanifest?v=3.0.0" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400..800&family=Saira+Stencil+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Philosopher:wght@700&display=swap" rel="stylesheet" />
   <style>
-    /* Kareli okul defteri: bez kapak, yapışkan etiket, spiral cilt, kalem renginde ayraçlar.
-       Arayüzün vurgu rengi (--me) sırası gelen oyuncunun kalemidir. */
+    /* Müze salonu: koyu duvar, pirinç çerçeve, fildişi yazı. --me sırası gelen komutanın rengidir.
+       Diyar (tema) manzarayı, haritayı ve duvar rengini birlikte değiştirir. */
     :root {
-      --ink: #1c2a4a; --muted: #55617d; --paper: #f8faf7; --rule: rgba(62, 104, 172, .15);
-      --edge: #b9c4d8; --margin: #e08a86; --cover: #24508f; --cover2: #1b3f74; --go: #c93a2b; --me: #c93a2b;
-      --mark: #ffe66b;
-      --hand: 'Playpen Sans', 'Segoe Print', 'Comic Sans MS', sans-serif;
-      --stencil: 'Saira Stencil One', 'Arial Black', Impact, sans-serif;
-      --cloth: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 3px);
-      --squares: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-      --wire-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='22'%3E%3Ccircle cx='4' cy='11' r='3.2' fill='%230b1428' opacity='.55'/%3E%3Ccircle cx='22' cy='11' r='3.2' fill='%230b1428' opacity='.55'/%3E%3Cpath d='M4 11C7 4 19 4 22 11' fill='none' stroke='%235f6b80' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M4 10.4C7 3.6 19 3.6 22 10.4' fill='none' stroke='%23e4e9f2' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
-      --wire-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26'%3E%3Ccircle cx='11' cy='4' r='3.2' fill='%230b1428' opacity='.55'/%3E%3Ccircle cx='11' cy='22' r='3.2' fill='%230b1428' opacity='.55'/%3E%3Cpath d='M11 4C4 7 4 19 11 22' fill='none' stroke='%235f6b80' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M10.4 4C3.6 7 3.6 19 10.4 22' fill='none' stroke='%23e4e9f2' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+      color-scheme: dark;
+      --ink: #f4ead4; --line: rgba(214,174,98,.55); --panel: #142a2e; --soft: #213e42; --muted: #b9b39d; --go: #a92f28; --me: #c4302b; --mark: #e6c274; --deep: #0b1719;
+      --body: 'Alegreya Sans', 'Trebuchet MS', 'Segoe UI', sans-serif; --loud: Philosopher, Georgia, 'Times New Roman', serif;
     }
-    body.night { color-scheme: dark; --ink: #e6eafa; --muted: #a3add0; --paper: #1b2138; --rule: rgba(150, 170, 240, .1); --edge: #47527a; --margin: #8a4a66; --cover: #0f1426; --cover2: #090d1b; --go: #4a60d0; --me: #4a60d0; --mark: #6b5b14; }
-    body.forest { --ink: #1a3324; --muted: #4d6655; --paper: #f5f9ef; --rule: rgba(50, 120, 70, .16); --edge: #b3c9b4; --cover: #2b5c3f; --cover2: #1f4630; }
-    body.ocean { --ink: #0f3340; --muted: #486872; --paper: #f1f9f9; --rule: rgba(20, 120, 140, .16); --edge: #aecdd2; --cover: #0f6474; --cover2: #0a4b58; }
+    body.t-col { --panel: #33211b; --soft: #4a3127; --muted: #cbb497; --deep: #1b100c; }
+    body.t-kis { --panel: #1f2b3a; --soft: #2f3f52; --muted: #b4bfca; --deep: #101822; }
+    body.t-gece { --panel: #12182c; --soft: #222b48; --muted: #a9b0c8; --deep: #080c18; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; }
-    body { font-family: var(--hand); font-size: 15px; line-height: 1.35; background: var(--cloth), var(--cover); color: var(--ink); overscroll-behavior: none; }
+    body { font-family: var(--body); font-weight: 500; font-size: 16px; line-height: 1.3; background: #10262b; color: var(--ink); overscroll-behavior: none; }
     button, input { font: inherit; color: inherit; }
     button { cursor: pointer; touch-action: manipulation; }
-    button:focus-visible, input:focus-visible { outline: 3px solid var(--mark); outline-offset: 1px; box-shadow: 0 0 0 1px var(--ink); }
-    .ic { width: 1.2em; height: 1.2em; vertical-align: -.24em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    button:focus-visible, input:focus-visible { outline: 1px solid var(--mark); outline-offset: 2px; }
+    .ic { width: 1.2em; height: 1.2em; vertical-align: -.22em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.400; stroke-linecap: round; stroke-linejoin: round; }
     .ic.solid { fill: currentColor; }
+    .face { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter .3s, transform .3s; }
+    .face[hidden] { display: none; }
+    .m-happy { filter: brightness(1.22) saturate(1.15); } .m-grin { filter: contrast(1.12) brightness(1.1); transform: scale(1.09); } .m-sad { filter: grayscale(.4) brightness(.84); }
+    .m-shock { animation: hit .5s ease-out; filter: sepia(.6) saturate(2.4) hue-rotate(-38deg) brightness(.85); }
+    @keyframes hit { 0%, 100% { translate: 0 0; } 20% { translate: -5% 0; } 45% { translate: 5% 2%; } 70% { translate: -3% 0; } }
+    #bg, #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #bg { background: #10262b center / cover no-repeat; }
+    #fx { z-index: 30; }
+    h2 { font: 700 21px/1.15 var(--loud); text-wrap: balance; }
 
-    .screen { display: none; height: 100vh; height: 100dvh; padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+    .screen { display: none; position: relative; height: 100vh; height: 100dvh; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
     .screen.active { display: flex; }
     #s-setup, #s-win { overflow-y: auto; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 0 0 3px var(--panel), 0 0 0 4px var(--line), 0 14px 34px rgba(0,0,0,.5); }
 
-    /* ---- açık defter: telefonda alt alta, geniş ekranda iki sayfa ---- */
-    .book { margin: auto; width: 100%; max-width: 480px; display: flex; flex-direction: column; }
-    .page { background-color: var(--paper); background-image: var(--squares); background-size: 20px 20px; border-radius: 4px 4px 10px 10px; padding: 22px 14px 14px; flex: 1; min-width: 0; box-shadow: 0 5px 14px rgba(0,0,0,.3); }
-    .page.top { border-radius: 10px 10px 4px 4px; padding: 14px 14px 22px; }
-    .spine { height: 26px; margin: -13px 8px; background: var(--wire-h) 0 0 / 22px 26px round no-repeat; position: relative; z-index: 2; flex-shrink: 0; }
-    h2 { font: 400 22px/1.15 var(--stencil); letter-spacing: .3px; text-wrap: balance; }
-
-    /* ---- kapak ---- */
-    .cover { position: relative; overflow: hidden; overflow: clip; border-radius: 10px 10px 4px 4px; background: var(--cloth), var(--cover2); min-height: 196px; padding: 18px 16px 28px; display: flex; align-items: center; justify-content: center; }
-    #cover { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .label { position: relative; width: 100%; max-width: 300px; background: #fffef8; color: #1c2a4a; padding: 12px 16px 9px; border-radius: 9px; box-shadow: 0 0 0 3px #fffef8, 0 0 0 5px #c93a2b, 0 0 0 9px #fffef8, 0 5px 14px 6px rgba(0,0,0,.28); }
-    .label h1 { font: 400 32px/1 var(--stencil); text-align: center; white-space: nowrap; margin-bottom: 7px; }
-    .label p { display: flex; gap: 8px; border-bottom: 1px dotted #6b7a99; padding: 3px 0 1px; font-size: 14px; }
-    .label p span:first-child { color: #c0342a; font-size: 12px; min-width: 46px; align-self: end; }
-    .label .ver { text-align: right; font-size: 11px; color: #55617d; margin-top: 4px; }
-
-    /* ---- ayarlar: kırmızı kenar çizgisinin sağında ---- */
-    .opts { position: relative; padding-left: 42px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
-    .opts::before { content: ''; position: absolute; left: 30px; top: -22px; bottom: -12px; width: 2px; background: var(--margin); }
-    .sec { position: relative; }
-    .sec > .lead { position: absolute; left: -40px; top: 0; font-size: 19px; color: var(--muted); }
-    .clbl { font-weight: 700; font-size: 15px; margin-bottom: 5px; }
-    .rbts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 2px solid var(--ink); border-radius: 7px; overflow: hidden; background: var(--paper); }
-    .tbtn, .dbtn { border: 0; background: transparent; min-height: 42px; font-weight: 600; }
-    .tbtn + .tbtn, .dbtn + .dbtn { border-left: 2px solid var(--ink); }
-    .tbtn.sel, .dbtn.sel { background: var(--ink); color: var(--paper); }
-    .tbtn:focus-visible, .dbtn:focus-visible { outline-offset: -4px; }
-    .nrows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .nrow { position: relative; display: flex; align-items: center; gap: 8px; }
-    .nrow > .pen { position: absolute; left: -40px; font-size: 21px; }
-    .ninp { flex: 1; min-width: 0; height: 40px; border: 0; border-bottom: 2px solid var(--edge); border-radius: 0; padding: 0 4px; font-size: 16px; font-weight: 600; background: transparent; }
-    .ninp:focus { border-color: var(--ink); }
-    .btog { height: 40px; min-width: 122px; padding: 0 10px; border: 2px solid var(--edge); border-radius: 7px; background: var(--paper); font-size: 13px; font-weight: 600; white-space: nowrap; }
-    .thbts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .thbtn { border: 0; background: transparent; font-size: 12px; font-weight: 600; padding: 0 0 2px; border-radius: 6px; }
-    .thbtn i { display: block; height: 34px; border-radius: 3px 6px 6px 3px; margin-bottom: 3px; border: 2px solid var(--edge); background: linear-gradient(90deg, var(--c) 34%, var(--p) 34%); }
-    .thbtn.sel i { border-color: var(--ink); box-shadow: 0 0 0 2px var(--mark); }
-    .thbtn.sel { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-    .links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-left: -4px; }
-    .links button { border: 0; background: transparent; min-height: 40px; padding: 0 4px; font-size: 14px; font-weight: 600; border-radius: 5px; }
-    .links button:hover { background: var(--mark); }
+    /* ---- giriş ---- */
+    .start { margin: 0 auto; width: 100%; max-width: 460px; display: flex; flex-direction: column; }
+    .hero { height: 236px; flex-shrink: 0; }
+    .logo { display: block; width: min(330px, 92%); margin: 0 auto; overflow: visible; }
+    .logo text { font-family: var(--loud); font-weight: 700; text-anchor: middle; stroke-linejoin: round; }
+    .logo { filter: drop-shadow(0 2px 1px rgba(0,0,0,.85)) drop-shadow(0 4px 14px rgba(0,0,0,.6)); }
+    .opts { padding: 13px 14px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+    .two { display: grid; grid-template-columns: 1fr 1.45fr; gap: 12px; }
+    .clbl { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+    .rbts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--soft); }
+    .tbtn, .dbtn { border: 0; background: transparent; min-height: 42px; font-weight: 700; font-size: 14px; padding: 0; }
+    .tbtn { font-size: 17px; }
+    .tbtn.sel, .dbtn.sel { background: #e6c274; color: #0b1719; font-weight: 800; }
+    .tbtn:focus-visible, .dbtn:focus-visible { outline-offset: -4px; outline-color: var(--ink); }
+    .nrows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .nrow { display: flex; align-items: center; gap: 8px; }
+    .pface { width: 50px; height: 50px; padding: 0; flex-shrink: 0; border: 1px solid #0b1719; outline: 2px solid #b98a3a; outline-offset: -1px; border-radius: 2px; overflow: hidden; background: #0b1719; }
+    button.pface:hover { outline-color: #f0d79a; }
+    .ninp { flex: 1; min-width: 0; height: 42px; border: 0; border-bottom: 2px solid var(--c); border-radius: 0; padding: 0 4px; font-size: 17px; font-weight: 700; background: transparent; }
+    .btog { height: 42px; min-width: 116px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); font-size: 13.500px; font-weight: 700; white-space: nowrap; }
+    .thbts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .thbtn { border: 0; background: transparent; font-size: 13px; font-weight: 700; padding: 0; line-height: 1.5; border-radius: 4px; }
+    .thbtn i { display: block; width: 100%; aspect-ratio: 88 / 52; background-size: cover; border-radius: 4px; border: 1px solid var(--line); }
+    .thbtn.sel i { box-shadow: 0 0 0 2px #e6c274; }
+    .thbtn.sel { font-weight: 800; }
+    .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+    .links button { border: 0; background: transparent; min-height: 40px; padding: 0 4px; font-size: 14px; font-weight: 700; border-radius: 3px; }
+    .links button:hover { background: var(--soft); }
     .hint { font-size: 13px; color: var(--muted); }
-    .cta { position: sticky; bottom: -12px; margin: 12px -14px -14px; padding: 10px 14px 14px; background: var(--paper); border-top: 2px solid var(--edge); border-radius: 0 0 10px 10px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; z-index: 3; }
+    .cta { position: sticky; bottom: -12px; padding: 10px 14px 14px; background: var(--panel); border-top: 1px solid var(--soft); border-radius: 0 0 10px 10px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; z-index: 3; }
 
-    .bigbtn { width: 100%; min-height: 50px; padding: 8px 12px; border: 0; border-radius: 8px; background: var(--go); color: #fff; font: 400 19px/1.1 var(--stencil); letter-spacing: .3px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.2); }
-    .bigbtn:hover { filter: brightness(1.08); }
-    .bigbtn:active { box-shadow: inset 0 2px 0 rgba(0,0,0,.2); transform: translateY(1px); }
-    .bigbtn.ghost { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: none; font: 700 15px/1.15 var(--hand); letter-spacing: 0; }
+    .bigbtn { width: 100%; min-height: 50px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--go); color: #fff; font: 700 18px/1.1 var(--loud); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+    .bigbtn:hover { filter: brightness(1.07); }
+    .bigbtn:active { transform: translateY(1px); box-shadow: none; }
+    .bigbtn.ghost { background: var(--panel); color: var(--ink); font: 800 15px/1.1 var(--body); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+    .bigbtn.ghost:active { box-shadow: none; }
+    
+    #roster { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    #roster button { border: 1px solid transparent; background: transparent; padding: 0 0 4px; border-radius: 3px; line-height: 1.15; }
+    #roster .face { aspect-ratio: 1; height: auto; outline: 1px solid #b98a3a; }
+    #roster b { display: block; margin-top: 5px; font-size: 14px; font-weight: 800; }
+    #roster span { display: block; font-size: 12px; color: var(--muted); }
+    #roster .sel { border-color: #e6c274; background: var(--soft); }
 
     /* ---- oyun ---- */
-    #s-game { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); overflow: hidden; }
-    #s-game .content { width: 100%; max-width: 560px; margin: 0 auto; min-height: 0; display: flex; flex-direction: column; }
-    .hud { display: flex; align-items: flex-end; gap: 6px; height: 48px; flex-shrink: 0; }
-    .sbar { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; gap: 4px; padding-left: 6px; overflow: hidden; }
-    .schip { flex: 1 1 0; min-width: 0; max-width: 190px; height: 37px; padding: 3px 8px 0; border-radius: 9px 9px 0 0; color: #fff; line-height: 1.1; box-shadow: inset 0 -5px 5px -4px rgba(0,0,0,.35); }
-    .schip.on { height: 47px; padding-top: 7px; box-shadow: inset 0 4px 0 rgba(255,255,255,.6); }
-    .schip span { display: block; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .schip b { font-size: 17px; font-variant-numeric: tabular-nums; }
-    .schip .ic { font-size: 13px; vertical-align: -.1em; margin-left: 4px; }
-    .iconbtn { min-width: 44px; height: 44px; padding: 0 8px; border: 2px solid var(--edge); border-radius: 8px; background: var(--paper); font-weight: 700; font-size: 16px; }
-    .hud .iconbtn { height: 40px; margin-bottom: 4px; background: transparent; border-color: rgba(255,255,255,.4); color: #fff; }
-    .sheet { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding: 0 8px 8px; border-radius: 4px 4px 10px 10px; background-color: var(--paper); background-image: var(--squares); background-size: 20px 20px; box-shadow: 0 5px 14px rgba(0,0,0,.35); overflow: hidden; }
-    .prog { display: flex; height: 9px; margin: 0 -8px; background: var(--edge); flex-shrink: 0; }
-    .prog > i { display: block; width: 0; transition: width .35s ease; flex-shrink: 0; border-right: 1.5px solid var(--paper); }
-    .legend { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; flex-shrink: 0; }
-    .legend b { color: var(--ink); }
-    #gw { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; overflow: hidden; }
-    #gc { display: block; touch-action: none; cursor: pointer; }
-    .darea { flex-shrink: 0; display: flex; flex-direction: column; gap: 3px; }
-    .who { display: flex; align-items: baseline; gap: 8px; height: 22px; white-space: nowrap; overflow: hidden; }
+    #s-game { background: linear-gradient(rgba(6,14,16,.5), rgba(6,14,16,.72)); padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); overflow: hidden; }
+    #s-game .content { width: 100%; max-width: 560px; margin: 0 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+    .hud { display: flex; align-items: center; gap: 6px; height: 50px; flex-shrink: 0; }
+    .sbar { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 5px; }
+    .schip { flex: 1 1 0; min-width: 0; max-width: 200px; height: 42px; display: flex; align-items: center; gap: 5px; padding-right: 4px; background: linear-gradient(90deg, transparent 0 42px, rgba(0,0,0,.28)), var(--c); color: #fff; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; line-height: 1.05; }
+    .schip.on { height: 50px; flex-grow: 1.200; border-color: #f0d79a; box-shadow: 0 0 0 1px #f0d79a, 0 0 16px rgba(240,215,154,.45); }
+    .schip .face { width: auto; height: 100%; aspect-ratio: 1; flex-shrink: 0; border-right: 1px solid var(--line); }
+    .schip div { min-width: 0; }
+    .schip span { display: block; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .schip b { font: 700 16px/1 var(--loud); }
+    .schip .ic { display: none; font-size: 13px; vertical-align: -.05em; margin-left: 3px; color: #ffe39a; }
+    .schip.lead .ic { display: inline-block; }
+    .sbar.four { gap: 3px; } .sbar.four .face { aspect-ratio: .86; } .sbar.four .schip { position: relative; }
+    @media (max-width: 699px) { .schip .face { aspect-ratio: .8; } .sbar.four span { display: none; } .sbar.four .schip .ic { position: absolute; left: 1px; top: 1px; margin: 0; font-size: 14px; stroke: #0b1719; fill: #e6c274; } }
+    .iconbtn { min-width: 44px; height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); font-weight: 800; font-size: 16px; }
+    .sheet { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+    .prog { display: flex; height: 10px; background: var(--panel); flex-shrink: 0; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+    .prog > i { display: block; width: 0; transition: width .35s ease; flex-shrink: 0; }
+    .legend { display: flex; justify-content: space-between; gap: 5px; font-size: 12.500px; font-weight: 700; white-space: nowrap; overflow: hidden; flex-shrink: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 1px 8px; }
+    #gw { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; }
+    #gc { display: block; touch-action: none; cursor: pointer; filter: drop-shadow(0 8px 16px rgba(0,0,0,.55)); }
+    .darea { flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 5px 8px 8px; }
+    #bigface { display: none; }
+    .who { display: flex; align-items: baseline; gap: 8px; height: 21px; white-space: nowrap; overflow: hidden; }
     .cname { font-weight: 800; font-size: 16px; }
-    .cname .ic { color: var(--me); }
+    .cname i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--me); border: 1px solid var(--line); margin-right: 3px; }
     #turnhint { font-size: 14px; color: var(--muted); }
-    .feed { height: 20px; font-size: 14px; font-weight: 600; overflow: hidden; }
+    .feed { height: 20px; font-size: 14px; font-weight: 700; overflow: hidden; }
     .feed span { display: block; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .feed span:first-child { animation: feedin .28s ease-out; }
-    .feed span + span { color: var(--muted); font-weight: 400; }
-    @keyframes feedin { from { transform: translateY(9px); opacity: 0; } }
-    .drow { display: flex; align-items: center; gap: 7px; height: 48px; }
+    .feed span + span { color: var(--muted); font-weight: 600; }
+    @keyframes feedin { from { transform: translateX(-14px); opacity: 0; } }
+    .drow { display: flex; align-items: center; gap: 7px; height: 50px; }
     #dsvg { width: 48px; height: 48px; flex-shrink: 0; }
-    #dsvg rect { fill: #fffef8; stroke: var(--me); }
-    #pips { fill: #1c2a4a; }
-    .mvtxt { width: 52px; flex-shrink: 0; font-size: 12px; line-height: 1; text-align: center; font-weight: 600; color: var(--muted); }
-    .mvtxt b { display: block; font: 400 28px/1 var(--stencil); color: var(--ink); }
+    #dsvg rect { fill: #f2e6c9; stroke: #8a6a34; }
+    #pips { fill: var(--me); }
+    .mvtxt { width: 52px; flex-shrink: 0; font-size: 12px; line-height: 1; text-align: center; color: var(--muted); }
+    .mvtxt b { display: block; font: 700 25px/1.05 var(--loud); color: var(--ink); }
     .acts { flex: 1; min-width: 0; display: flex; gap: 6px; justify-content: flex-end; }
-    .rollbtn, .endbtn, .skipbtn { height: 44px; padding: 0 10px; border-radius: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; border: 2px solid var(--ink); background: var(--paper); }
-    .rollbtn.ready { flex: 1; border: 0; background: var(--me); color: #fff; font: 400 20px/1 var(--stencil); box-shadow: inset 0 -4px 0 rgba(0,0,0,.2); animation: ready 1.2s ease-in-out infinite; }
-    @keyframes ready { 50% { filter: brightness(1.18); } }
-    .skipbtn.on { background: var(--mark); }
-    @keyframes dice-roll { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-14deg) } 50% { transform: rotate(12deg) } 75% { transform: rotate(-7deg) } }
-    .rolling { animation: dice-roll .45s ease-in-out; }
-    #banner { position: absolute; left: -4%; right: -4%; top: 38%; text-align: center; pointer-events: none; opacity: 0; rotate: -2deg; font: 400 27px/1.1 var(--stencil); color: #fff; padding: 13px 24px; background: #1c2a4a; border-block: 3px dashed rgba(255,255,255,.45); }
-    #banner.go { animation: banner 1.25s ease both; }
-    @keyframes banner { 0% { opacity: 0; transform: translateX(-30%); } 16%, 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(30%); } }
+    .rollbtn, .endbtn, .skipbtn { height: 44px; padding: 0 10px; border-radius: 4px; font-weight: 800; font-size: 14px; white-space: nowrap; border: 1px solid var(--line); background: var(--soft); }
+    .rollbtn.ready { flex: 1; background: var(--me); color: #fff; font: 700 19px/1 var(--loud); box-shadow: none; animation: ready 1.100s ease-in-out infinite; }
+    @keyframes ready { 50% { transform: scale(1.030); filter: brightness(1.120); } }
+    .skipbtn.on { background: #e6c274; color: #0b1719; }
+    @keyframes dice-roll { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-24deg) translateY(-5px) } 50% { transform: rotate(20deg) } 75% { transform: rotate(-12deg) translateY(-3px) } }
+    .rolling { animation: dice-roll .3s ease-in-out infinite; }
 
-    /* ---- karne ---- */
-    .champ { position: relative; margin: 10px 0 8px; min-height: 58px; }
-    #wname { font-size: 30px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; padding-right: 128px; }
-    .stamp { position: absolute; right: 0; top: 6px; rotate: -9deg; border: 3px double var(--go); color: var(--go); border-radius: 6px; padding: 5px 9px 3px; font: 400 18px/1 var(--stencil); }
-    .night .stamp { border-color: #9fb0ff; color: #9fb0ff; }
-    .karne { width: 100%; border-collapse: collapse; background: var(--paper); font-size: 15px; }
-    .karne th, .karne td { border: 1.5px solid var(--edge); padding: 6px 8px; text-align: left; }
-    .karne th { font-size: 12px; color: var(--muted); }
-    .karne td { font-weight: 600; }
-    .karne td:nth-child(2) { font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; }
-    .award { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--edge); font-size: 14px; }
-    .award .ic { margin-top: 1px; }
-    #replay { display: block; margin: 10px auto 0; border: 2px solid var(--ink); }
-    #chart { display: block; width: 100%; touch-action: none; cursor: ew-resize; margin-top: 8px; }
-    #chart text { font-family: var(--hand); font-size: 12px; fill: var(--muted); }
+    /* ---- ara sahne ---- */
+    #banner { position: absolute; left: -10px; right: -10px; top: 32%; height: 122px; overflow: hidden; pointer-events: none; opacity: 0; display: flex; align-items: center; gap: 16px; padding: 0 16px; color: #fff3d6; background: linear-gradient(90deg, var(--d), var(--c) 45%, var(--d)); border-block: 1px solid #e6c274; box-shadow: inset 0 4px 0 -1px #0b1719, inset 0 5px 0 -1px rgba(230,194,116,.6), inset 0 -4px 0 -1px #0b1719, inset 0 -5px 0 -1px rgba(230,194,116,.6), 0 12px 30px rgba(0,0,0,.5); }
+    #banner b { display: block; font: 700 27px/1.1 var(--loud); text-shadow: 0 2px 4px rgba(0,0,0,.6); }
+    #banner span { font-size: 16px; font-weight: 700; opacity: .85; }
+    .cutface { width: 98px; height: 98px; flex-shrink: 0; border: 3px solid #c89a48; outline: 1px solid #0b1719; box-shadow: 0 0 0 2px #0b1719, 0 6px 14px rgba(0,0,0,.6); overflow: hidden; }
+    #banner.go { animation: cut 1.600s ease both; }
+    #banner.go .cutface { animation: cutin 1.600s cubic-bezier(.2, .9, .3, 1) both; }
+    @keyframes cut { 0% { opacity: 0; clip-path: inset(0 50%); } 16%, 84% { opacity: 1; clip-path: inset(0); } 100% { opacity: 0; clip-path: inset(0); } }
+    @keyframes cutin { 0% { transform: translateX(-40px); opacity: 0; } 24%, 100% { transform: none; opacity: 1; } }
+
+    /* ---- zafer ---- */
+    .book { margin: auto; width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; }
+    .page { padding: 14px; min-width: 0; flex: 1; }
+    .champ { display: flex; align-items: center; gap: 14px; margin: -14px -14px 12px; padding: 0 14px 0 0; color: #fff; background: linear-gradient(100deg, rgba(0,0,0,.45), transparent 60%), var(--c); border-bottom: 1px solid var(--line); border-radius: 3px 8px 0 0; overflow: hidden; }
+    #wface { width: 128px; height: 128px; flex-shrink: 0; border-right: 1px solid var(--line); }
+    #stamp { font-size: 15px; font-weight: 800; }
+    #wname { font: 700 26px/1.1 var(--loud); overflow-wrap: anywhere; text-shadow: 0 2px 4px rgba(0,0,0,.5); }
+    .champ > div:last-child { min-width: 0; }
+    .rank { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 16px; font-weight: 700; }
+    .rank .pface { width: 40px; height: 40px; }
+    .rank b { margin-left: auto; font: 700 20px/1 var(--loud); }
+    .award { display: flex; gap: 8px; padding: 5px 0; border-top: 1px solid var(--soft); font-size: 14px; }
+    #replay { display: block; margin: 10px auto 0; border: 1px solid var(--line); border-radius: 3px; }
+    #chart { display: block; width: 100%; touch-action: none; cursor: ew-resize; margin-top: 8px; --line: var(--soft); }
+    #chart text { font-family: var(--body); font-size: 12px; fill: var(--muted); }
     .rlegend { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; }
-    .sdot { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; }
+    .sdot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; }
+    #s-win .cta { margin: 6px -14px -14px; }
     #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
     #confetti i { position: absolute; top: -20px; width: 11px; height: 11px; animation: fall linear forwards; }
     @keyframes fall { to { transform: translate(var(--dx), 108vh) rotate(900deg); } }
 
-    /* ---- koparılmış sayfa: pencereler ---- */
-    .overlay { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(8, 12, 26, .6); align-items: center; justify-content: center; padding: 16px; }
+    /* ---- pencereler ---- */
+    .overlay { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(4, 10, 12, .72); align-items: center; justify-content: center; padding: 16px; }
     .overlay.show { display: flex; }
-    .modal { background-color: var(--paper); background-image: var(--wire-h), var(--squares); background-size: 22px 26px, 20px 20px, 20px 20px; background-repeat: repeat-x, repeat, repeat; background-position: center -10px, 0 0, 0 0; border-radius: 4px 4px 10px 10px; padding: 32px 18px 18px; width: min(460px, 100%); max-height: 88vh; max-height: 88dvh; overflow: auto; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .modal { padding: 18px 16px; width: min(460px, 100%); max-height: 88vh; max-height: 88dvh; overflow: auto; }
     .modal h2 { margin-bottom: 10px; }
-    .modal .bigbtn { margin-top: 8px; }
-    .rules { list-style: none; font-size: 14.5px; line-height: 1.42; }
-    .rules li { position: relative; padding: 0 0 10px 34px; }
+    .modal .bigbtn { margin-top: 9px; }
+    .rules { list-style: none; font-size: 15px; line-height: 1.38; font-weight: 500; }
+    .rules b { font-weight: 800; }
+    .rules li { position: relative; padding: 0 0 9px 34px; }
     .rules li > .ic { position: absolute; left: 0; top: 0; font-size: 19px; }
-    #toast { position: fixed; bottom: 128px; left: 50%; translate: -50% 0; rotate: -1deg; background: #ffe66b; color: #1c2a4a; padding: 10px 16px; border-radius: 2px 2px 12px 2px; font-size: 14.5px; font-weight: 700; opacity: 0; pointer-events: none; z-index: 99; transition: opacity .2s; width: max-content; max-width: 88vw; text-align: center; box-shadow: 0 5px 12px rgba(0,0,0,.3); }
+    #toast { position: fixed; bottom: 128px; left: 50%; translate: -50% 0; background: #e6c274; color: #0b1719; border: 1px solid #0b1719; padding: 8px 16px; border-radius: 4px; font-size: 15px; font-weight: 800; opacity: 0; pointer-events: none; z-index: 99; transition: opacity .2s; width: max-content; max-width: 88vw; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
     #toast.show { opacity: 1; }
-
-    /* Yeni sürüm notu */
-    #updnote { position: fixed; left: 50%; bottom: 100px; translate: -50% 0; z-index: 45; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; background: #ffe66b; color: #1c2a4a; border-radius: 2px 2px 12px 2px; font-size: 14.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 5px 12px rgba(0,0,0,.3); }
+    #updnote { position: fixed; left: 50%; bottom: 100px; translate: -50% 0; z-index: 45; display: flex; align-items: center; gap: 12px; padding: 7px 7px 7px 16px; background: #e6c274; color: #0b1719; border: 1px solid #0b1719; border-radius: 4px; font-weight: 800; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
     #updnote[hidden] { display: none; }
-    #updbtn { min-height: 42px; padding: 0 14px; border: 0; border-radius: 7px; background: #1c2a4a; color: #fff; font-weight: 700; }
+    #updbtn { min-height: 42px; padding: 0 14px; border: 0; border-radius: 3px; background: #0b1719; color: #fff; font-weight: 800; }
 
-    @media (max-width: 379px) { .legend { font-size: 11px; } .rollbtn, .endbtn, .skipbtn { padding: 0 7px; font-size: 13px; } }
+    @media (max-width: 379px) { .legend { font-size: 11.500px; padding: 1px 5px; } .rollbtn, .endbtn, .skipbtn { padding: 0 7px; font-size: 13px; } .btog { min-width: 106px; } }
     @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
-      .book { flex-direction: row; max-width: 1000px; min-height: min(620px, 100%); }
-      .cover, .page.top { border-radius: 12px 4px 4px 12px; flex: 1 1 0; }
-      .page { border-radius: 4px 12px 12px 4px; padding: 22px 24px 18px 28px; flex: 1 1 0; display: flex; flex-direction: column; }
-      .page.top { padding: 22px 28px 18px 24px; }
-      .spine { height: auto; width: 26px; margin: 8px -13px; background: var(--wire-v) 0 0 / 26px 22px no-repeat round; }
-      .cta { margin: auto -24px -18px -28px; padding: 12px 24px 16px 28px; border-radius: 0 0 12px 0; }
-      #s-game .content { max-width: 1500px; max-height: calc(min(100vw, 1500px) * .42 + 70px); margin: auto; height: 100%; }
-      .schip { display: flex; align-items: baseline; gap: 8px; padding-top: 8px; }
-      .schip.on { padding-top: 13px; }
-      .schip span { font-size: 14px; flex: 1; }
-      .sheet { display: grid; grid-template: "bar bar bar" 9px "side . map" minmax(0, 1fr) "key . map" auto / clamp(250px, 28%, 330px) 26px minmax(0, 1fr); gap: 0; }
-      .sheet::before { content: ''; grid-area: 2 / 2 / 4 / 3; background: var(--wire-v) 0 0 / 26px 22px no-repeat round; }
-      .prog { grid-area: bar; }
-      #gw { grid-area: map; margin: 8px 0 0 6px; }
-      .legend { grid-area: key; flex-wrap: wrap; gap: 3px 14px; justify-content: flex-start; padding: 8px 6px 0; border-top: 2px solid var(--edge); }
-      .legend .lgit:last-child { flex-basis: 100%; }
-      .darea { grid-area: side; min-height: 0; padding: 12px 6px 8px; gap: 8px; }
-      .who { height: auto; flex-direction: column; gap: 0; }
-      .cname { font-size: 21px; }
-      .drow { height: auto; flex-wrap: wrap; min-height: 48px; }
-      .acts { flex: 1 1 100%; flex-wrap: wrap; justify-content: stretch; min-height: 44px; }
-      .acts button { flex: 1 1 auto; }
-      .mvtxt { width: auto; padding: 0 6px; }
-      .feed { flex: 1; height: auto; min-height: 0; order: 9; border-top: 2px solid var(--edge); padding-top: 6px; }
-      .feed span { white-space: normal; line-height: 1.3; padding: 3px 0; }
+      .start { max-width: none; flex-direction: row; align-items: center; gap: 24px; min-height: min-content; margin: 0; }
+      .hero { flex: 1; height: auto; align-self: flex-start; padding-top: 3vh; position: sticky; top: 0; }
+      .logo { width: min(520px, 90%); }
+      .start > .panel { width: min(440px, 52%); margin: auto 0; flex-shrink: 0; }
+      .book { flex-direction: row; max-width: 980px; }
+      #s-win .page:last-child { display: flex; flex-direction: column; }
+      #s-win .cta { margin-top: auto; }
+      #s-game .content { max-width: 1700px; max-height: calc(min(100vw, 1700px) * .41 + 232px); margin: auto; height: 100%; }
+      .schip b { font-size: 19px; } .schip span { font-size: 13.500px; }
+      .sheet { display: grid; grid-template: "bar" auto "map" minmax(0, 1fr) "key" auto "side" auto / minmax(0, 1fr); gap: 7px; }
+      .prog { grid-area: bar; } #gw { grid-area: map; }
+      .legend { grid-area: key; justify-content: center; gap: 0 22px; justify-self: center; padding: 2px 14px; }
+      .darea { grid-area: side; display: grid; grid-template: "face who dice" auto "face feed dice" minmax(0, 1fr) / 96px minmax(0, 1fr) auto; gap: 0 16px; padding: 0 14px 0 0; height: 96px; justify-self: center; width: min(100%, 1040px); }
+      #bigface { display: block; grid-area: face; height: 94px; overflow: hidden; border-right: 1px solid var(--line); }
+      .who { grid-area: who; height: auto; padding-top: 9px; } .cname { font-size: 20px; }
+      .feed { grid-area: feed; height: 44px; } .feed span { line-height: 22px; }
+      .drow { grid-area: dice; height: auto; min-width: min(46vw, 470px); align-self: center; gap: 12px; }
+      .mvtxt { width: 58px; }
       #toast { bottom: 26px; }
     }
-    @media (min-width: 700px) and (max-height: 480px) {
-      .book { min-height: 0; }
-      .cover { align-items: flex-start; padding-top: 60px; }
-      .label { position: sticky; top: 60px; }
-      .darea { padding-top: 6px; gap: 5px; }
-      .who { flex-direction: row; gap: 8px; }
-      .cname { font-size: 17px; }
-      .legend { font-size: 11px; gap: 1px 10px; padding-top: 5px; }
+    @media (min-width: 700px) and (max-height: 560px) {
+      .sheet { gap: 4px; } .legend { display: none; }
+      .darea { height: 56px; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 0 10px; padding-right: 8px; } #bigface { height: 54px; }
+      .who { padding-top: 5px; } .cname { font-size: 16px; } .feed { height: 22px; }
+      .hud { height: 40px; } .schip { height: 34px; } .schip.on { height: 40px; } .hud .iconbtn { height: 40px; }
+      .logo { width: min(330px, 92%); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .rollbtn.ready, .rolling, .feed span:first-child { animation: none; }
+      .rollbtn.ready, .rolling, .feed span:first-child, #banner.go .cutface { animation: none; }
       .prog > i { transition: none; }
-      @keyframes banner { 0%, 100% { opacity: 0; } 16%, 80% { opacity: 1; } }
+      #banner.go { animation: cutfade 1.350s ease both; }
+      @keyframes cutfade { 0%, 100% { opacity: 0; } 16%, 80% { opacity: 1; } }
     }
   </style>
 </head>
-<body>
+<body class="t-bahar">
+  <div id="bg" aria-hidden="true"></div>
   <div id="s-setup" class="screen active">
-    <div class="book">
-      <header class="cover">
-        <canvas id="cover" aria-hidden="true"></canvas>
-        <div class="label">
-          <h1>Defter Fetih</h1>
-          <p><span>Dersi</span><span>Fetih</span></p>
-          <p><span>Konusu</span><span>Kareleri al, ülke gibi büyü</span></p>
-          <div class="ver" data-ver></div>
-        </div>
-      </header>
-      <div class="spine"></div>
-      <main class="page">
+    <div class="start">
+      <div class="hero">
+        <h1 aria-label="Alamut Kalesi">
+          <svg class="logo" viewBox="0 0 360 104" aria-hidden="true">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c9"/><stop offset=".45" stop-color="#e6c274"/><stop offset=".55" stop-color="#b98a3a"/><stop offset="1" stop-color="#f0d79a"/></linearGradient></defs>
+            <text x="180" y="59" font-size="66" textLength="330" fill="url(#lg)">ALAMUT</text>
+            <path d="M22 83H104M256 83H338" stroke="url(#lg)" stroke-width="1.600"/><path d="M104 83l5-4 5 4-5 4zM246 83l5-4 5 4-5 4z" fill="#e6c274"/>
+            <text x="180" y="93" font-size="29" textLength="112" fill="#fff7e3">KALESİ</text>
+          </svg>
+        </h1>
+      </div>
+      <main class="panel">
         <div class="opts">
-          <section class="sec">
-            <span class="lead" data-ic="flag"></span>
-            <div class="clbl">Kaç ülke savaşacak?</div>
-            <div class="rbts">
-              <button class="tbtn sel" data-n="2">2</button>
-              <button class="tbtn" data-n="3">3</button>
-              <button class="tbtn" data-n="4">4</button>
-            </div>
-          </section>
-          <section class="sec">
-            <div class="clbl">Kalemler</div>
-            <div class="nrows" id="nrows"></div>
-          </section>
-          <section class="sec">
-            <span class="lead" data-ic="bot"></span>
-            <div class="clbl">Botlar ne kadar çetin?</div>
-            <div class="rbts">
-              <button class="dbtn" data-d="easy">Kolay</button>
-              <button class="dbtn sel" data-d="normal">Normal</button>
-              <button class="dbtn" data-d="hard">Zor</button>
-            </div>
-          </section>
-          <section class="sec">
-            <div class="clbl">Defterini seç</div>
+          <div class="two">
+            <section>
+              <div class="clbl">Komutan</div>
+              <div class="rbts">
+                <button class="tbtn sel" data-n="2">2</button>
+                <button class="tbtn" data-n="3">3</button>
+                <button class="tbtn" data-n="4">4</button>
+              </div>
+            </section>
+            <section>
+              <div class="clbl">Zorluk</div>
+              <div class="rbts">
+                <button class="dbtn" data-d="easy">Kolay</button>
+                <button class="dbtn sel" data-d="normal">Normal</button>
+                <button class="dbtn" data-d="hard">Zor</button>
+              </div>
+            </section>
+          </div>
+          <div class="nrows" id="nrows"></div>
+          <section>
+            <div class="clbl">Savaş diyarı</div>
             <div class="thbts">
-              <button class="thbtn sel" data-t="default"><i style="--c:#24508f;--p:#f8faf7"></i>Defter</button>
-              <button class="thbtn" data-t="night"><i style="--c:#0f1426;--p:#1b2138"></i>Gece</button>
-              <button class="thbtn" data-t="forest"><i style="--c:#2b5c3f;--p:#f5f9ef"></i>Orman</button>
-              <button class="thbtn" data-t="ocean"><i style="--c:#0f6474;--p:#f1f9f9"></i>Okyanus</button>
+              <button class="thbtn" data-t="bahar"><i style="background-image:url(img/diyar/bahar-kucuk.webp)"></i>Bahar</button>
+              <button class="thbtn" data-t="col"><i style="background-image:url(img/diyar/col-kucuk.webp)"></i>Çöl</button>
+              <button class="thbtn" data-t="kis"><i style="background-image:url(img/diyar/kis-kucuk.webp)"></i>Kış</button>
+              <button class="thbtn" data-t="gece"><i style="background-image:url(img/diyar/gece-kucuk.webp)"></i>Gece</button>
             </div>
           </section>
           <div class="links">
@@ -282,7 +282,7 @@
           <div class="hint" id="installhint" style="display:none">iPhone: Paylaş → Ana Ekrana Ekle</div>
         </div>
         <div class="cta">
-          <button class="bigbtn" id="startbtn">Oyunu başlat</button>
+          <button class="bigbtn" id="startbtn">Savaşı başlat</button>
           <button class="bigbtn ghost" id="watchbtn"><span data-ic="eye"></span> Botları izle</button>
         </div>
       </main>
@@ -298,21 +298,23 @@
       <div class="sheet">
         <div class="prog" id="prog" title="Toprak payı"></div>
         <div class="legend">
-          <div class="lgit"><span data-ic="star"></span> +3 hamle</div>
-          <div class="lgit"><span data-ic="swords"></span> gasp</div>
-          <div class="lgit"><span data-ic="peak"></span> 2 hak</div>
-          <div class="lgit"><span data-ic="castle"></span> kuşat: 2</div>
+          <div class="lgit"><span data-ic="star"></span> +3</div>
+          <div class="lgit"><span data-ic="swords"></span> Gasp</div>
+          <div class="lgit"><span data-ic="peak"></span> Dağ 2</div>
+          <div class="lgit"><span data-ic="lake"></span> Göl 2</div>
+          <div class="lgit"><span data-ic="castle"></span> Alamut 3</div>
           <div class="lgit"><b id="emptyhint"></b></div>
         </div>
         <div id="gw"><canvas id="gc"></canvas><div id="banner"></div></div>
-        <div class="darea">
+        <div class="darea panel">
+          <div id="bigface"></div>
           <div class="who">
             <div class="cname" id="cname"></div>
             <div id="turnhint"></div>
           </div>
           <div class="feed" id="feed" aria-live="polite"></div>
           <div class="drow">
-            <svg id="dsvg" viewBox="0 0 52 52" role="img" aria-label="Zar"><rect x="2" y="2" width="48" height="48" rx="9" stroke-width="3"/><g id="pips"></g></svg>
+            <svg id="dsvg" viewBox="0 0 52 52" role="img" aria-label="Zar"><rect x="2" y="2" width="48" height="48" rx="11" stroke-width="3.500"/><g id="pips"></g></svg>
             <div class="mvtxt" id="mvtxt"></div>
             <div class="acts">
               <button class="rollbtn" id="rollbtn"></button>
@@ -330,19 +332,17 @@
 
   <div id="s-win" class="screen">
     <div class="book">
-      <div class="page top">
-        <h2>Savaş karnesi</h2>
-        <div class="champ"><div id="wname"></div><div class="stamp" id="stamp"></div></div>
-        <table class="karne"><thead><tr><th>Ülke</th><th>Puan</th><th>Not</th></tr></thead><tbody id="fscores"></tbody></table>
-        <div id="awards" style="margin-top:10px"></div>
+      <div class="page panel">
+        <div class="champ" id="champ"><div id="wface"></div><div><div id="stamp"></div><div id="wname"></div></div></div>
+        <div id="fscores"></div>
+        <div id="awards" style="margin-top:8px"></div>
       </div>
-      <div class="spine"></div>
-      <div class="page">
+      <div class="page panel">
         <h2>Savaşın öyküsü</h2>
         <canvas id="replay"></canvas>
         <svg id="chart" viewBox="0 0 440 130" role="img" aria-label="Turlara göre puan grafiği"></svg>
         <div class="rlegend" id="rlegend"></div>
-        <div class="links" style="align-items:center;margin-bottom:4px">
+        <div class="links" style="align-items:center;justify-content:flex-start">
           <button id="replaybtn"><span data-ic="play"></span> Baştan oynat</button>
           <span class="hint">Grafikte gezin, harita o ana dönsün.</span>
         </div>
@@ -355,38 +355,55 @@
   </div>
 
   <div class="overlay" id="helpov">
-    <div class="modal">
+    <div class="modal panel">
       <h2>Nasıl oynanır</h2>
       <ul class="rules">
-        <li><span data-ic="flag"></span>Her oyuncu bayraklı 3×3 üssüyle başlar; ilk başlayan kurayla seçilir.</li>
-        <li><span data-ic="die"></span>Sıran gelince zar at: <b>1–9 hamle</b> kazanırsın. Zarı beğenmezsen oyun boyunca <b>2 kez</b> yeniden atabilirsin. Çok geride kalan <b>+1/+2 destek</b> alır.</li>
-        <li><span data-ic="pen"></span>Kareleri tek tek seç ya da <b>parmağını sürükleyerek</b> boya. Yalnız kendi bölgene <b>kenardan komşu</b> ve en az <b>2 kendi karene yaslanan</b> boş kareleri alabilirsin.</li>
-        <li><span data-ic="undo"></span>Ülke gibi büyürsün: üsse daha yakın alınabilir boşlar dururken aşırı ileri atlayamazsın (bir önceki halkada birkaç boşluk bırakabilirsin). İnce ip/yılan uzatılamaz.</li>
-        <li><span data-ic="ring"></span><b>Kuşatma:</b> En fazla 6 karelik bir boşluğun çevresini tek başına kapatırsan içi (dağlar dahil) <b>bedava</b> senin olur. İçinde joker veya gasp varsa onu elle alırsın.</li>
-        <li><span data-ic="star"></span><b>Joker</b> +3 hamle verir.</li>
-        <li><span data-ic="swords"></span><b>Gasp</b> komşu bir rakip kareyi çalmanı sağlar; <b>kale gasp edilemez</b>.</li>
+        <li><span data-ic="flag"></span>Komutanının merkez yapısının durduğu 3×3 üsten başla, toprak al, ülkeni büyüt. İlk başlayan kurayla seçilir.</li>
+        <li><span data-ic="die"></span>Sıran gelince zar at: <b>1–9 hamle</b> kazanırsın. Beğenmezsen oyun boyunca <b>2 kez</b> yeniden atabilirsin. Çok geride kalan <b>+1/+2 destek</b> alır.</li>
+        <li><span data-ic="hand"></span>Kareleri tek tek seç ya da <b>parmağını sürükleyerek</b> fethet. Yalnız bölgene <b>kenardan komşu</b> ve en az <b>2 kendi karene yaslanan</b> boş kareler alınır.</li>
+        <li><span data-ic="undo"></span>Üssüne daha yakın alınabilir boşlar dururken aşırı ileri atlayamazsın (bir önceki halkada birkaç boşluk bırakabilirsin). İnce ip/yılan uzatılamaz.</li>
+        <li><span data-ic="castle"></span><b>Alamut Kalesi</b> haritanın ortasındadır. <b>3 hak</b> ister, <b>5 puan</b> verir. Gasp edilemez, ancak kuşatılarak geri alınır.</li>
         <li><span data-ic="peak"></span><b>Dağ</b> almak <b>2 hak</b> ister, 2 puan sayılır.</li>
-        <li><span data-ic="castle"></span><b>Kale</b> kendi karene <b>3 hak</b>la kurulur, +2 puandır. Düşürmek için onu en az <b>3 kareyle kuşatıp 2 hak</b> harcaman gerekir; kale sana geçer.</li>
-        <li><span data-ic="crown"></span>Tahta dolunca (veya kimse genişleyemeyince) en çok <b>puanı</b> olan kazanır.</li>
+        <li><span data-ic="lake"></span><b>Göl</b> <b>2 hak</b> ister ama kıyısına ayak basınca <b>gölün boş kalan bütün kareleri</b> senin olur. Üstüne kale kurulmaz.</li>
+        <li><span data-ic="ring"></span><b>Kuşatma:</b> En fazla 6 karelik bir boşluğun çevresini tek başına kapatırsan içi <b>bedava</b> senin olur. İçinde joker, gasp ya da Alamut varsa onu elle alırsın.</li>
+        <li><span data-ic="star"></span><b>Joker</b> +3 hamle verir.</li>
+        <li><span data-ic="swords"></span><b>Gasp</b> komşu bir rakip kareyi çalmanı sağlar. Kale gasp edilemez.</li>
+        <li><span data-ic="castle"></span><b>Kale</b> kendi karene <b>3 hak</b>la kurulur, +2 puandır. Düşürmek için onu en az <b>3 kareyle kuşatıp 2 hak</b> harcaman gerekir. Kale sana geçer.</li>
+        <li><span data-ic="crown"></span>Harita dolunca (veya kimse genişleyemeyince) en çok <b>puanı</b> olan kazanır.</li>
       </ul>
       <button class="bigbtn" id="helpok">Anladım</button>
     </div>
   </div>
 
+  <div class="overlay" id="castov">
+    <div class="modal panel">
+      <h2>Komutanını seç</h2>
+      <div id="roster"></div>
+      <button class="bigbtn ghost" id="castclose">Vazgeç</button>
+    </div>
+  </div>
+
   <div class="overlay" id="menuov">
-    <div class="modal">
+    <div class="modal panel">
       <h2>Mola</h2>
+      <div class="clbl">Savaş diyarı</div>
+      <div class="thbts">
+        <button class="thbtn" data-t="bahar"><i style="background-image:url(img/diyar/bahar-kucuk.webp)"></i>Bahar</button>
+        <button class="thbtn" data-t="col"><i style="background-image:url(img/diyar/col-kucuk.webp)"></i>Çöl</button>
+        <button class="thbtn" data-t="kis"><i style="background-image:url(img/diyar/kis-kucuk.webp)"></i>Kış</button>
+        <button class="thbtn" data-t="gece"><i style="background-image:url(img/diyar/gece-kucuk.webp)"></i>Gece</button>
+      </div>
       <button class="bigbtn" id="mclose">Devam et</button>
       <button class="bigbtn ghost" id="mhelp">Nasıl oynanır</button>
       <button class="bigbtn ghost" id="msound"></button>
       <button class="bigbtn ghost" id="minstall">Uygulamayı yükle</button>
       <button class="bigbtn ghost" id="mresign">Bu oyunu bitir</button>
-      <div class="hint" data-ver style="margin-top:10px"></div>
+      <div class="hint" data-ver style="margin-top:12px"></div>
     </div>
   </div>
 
   <div class="overlay" id="installov">
-    <div class="modal">
+    <div class="modal panel">
       <h2>Uygulamayı yükle</h2>
       <p style="margin-bottom:10px">Ana ekrana eklersen çevrimdışı da açılır.</p>
       <ul class="rules">
@@ -399,73 +416,100 @@
     </div>
   </div>
 
+  <canvas id="fx" aria-hidden="true"></canvas>
   <div id="confetti" aria-hidden="true"></div>
   <div id="updnote" role="status" hidden><span>Yeni sürüm hazır</span><button id="updbtn">Güncelle</button></div>
   <div id="toast" role="status"></div>
 
   <script>
-    const VERSION = '2.2.0';
+    const VERSION = '3.0.0';
     const TARGET_CELLS = 200;
     // How many claimable holes may remain on the previous ring while pushing outward.
     const RING_SLACK = 3;
     const POCKET_MAX = 6;  // kuşatılınca bedava dolan en büyük boşluk
     const REROLLS = 2;     // oyuncu başına yeniden zar hakkı
     const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Dört kalem: her birinin rengi (f), koyusu (s), vurgusu (l) ve tarama yönü (h) ayrıdır
+    // Dört komutan: rengi (f), koyusu (s), açığı (b) ve vurgusu (l)
     const PCOLS = [
-      { f: '#dc5424', s: '#93300d', l: 'rgba(220,84,36,0.24)', h: '/' },
-      { f: '#2a6fd6', s: '#123f88', l: 'rgba(42,111,214,0.24)', h: '\\' },
-      { f: '#23904a', s: '#0d5426', l: 'rgba(35,144,74,0.24)', h: '-' },
-      { f: '#9a3cc9', s: '#5a1480', l: 'rgba(154,60,201,0.24)', h: 'x' }
+      { f: '#c4302b', s: '#5e1210', b: '#f0a596', l: 'rgba(196,48,43,0.3)' },
+      { f: '#2a62c8', s: '#122e63', b: '#a3c0f2', l: 'rgba(42,98,200,0.3)' },
+      { f: '#0c8a78', s: '#06423a', b: '#8fdccd', l: 'rgba(12,138,120,0.3)' },
+      { f: '#8a3fb8', s: '#401a59', b: '#d7b0ee', l: 'rgba(138,63,184,0.3)' }
     ];
-    const PNAMES = ['Sen', 'Mavi', 'Yeşil', 'Mor'];
+    PCOLS.forEach(c => { c.rgb = [1, 3, 5].map(n => parseInt(c.f.slice(n, n + 2), 16)); });
     const PERS = ['Agresif', 'Savunmacı', 'Fırsatçı', 'Kaotik'];
     const T_WALL = 100, T_PEAK = 100, T_JOKER = 101, T_RAID = 102;
     const DIRS = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
     const ORTHO = [[-1,0],[1,0],[0,-1],[0,1]];
     const PIP_POS = [[-12,-12],[0,-12],[12,-12],[-12,0],[0,0],[12,0],[-12,12],[0,12],[12,12]];
     const PIP_LAY = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8], 7:[0,2,3,4,5,6,8], 8:[0,1,2,3,5,6,7,8], 9:[0,1,2,3,4,5,6,7,8] };
-    const TPAPER = { default: '#f8faf7', night: '#1b2138', forest: '#f5f9ef', ocean: '#f1f9f9' };
-    const TLINE = { default: 'rgba(62,104,172,.3)', night: 'rgba(150,170,240,.2)', forest: 'rgba(50,120,70,.3)', ocean: 'rgba(20,120,140,.3)' };
-    const TINK = { default: '#1c2a4a', night: '#c3cbea', forest: '#1a3324', ocean: '#0f3340' };
-    const TCOVER = { default: '#24508f', night: '#0f1426', forest: '#2b5c3f', ocean: '#0f6474' };
-    const FRAME = 8; // haritanın kenar cetveli
-    // Tek mürekkep simge takımı; arayüz ve harita aynı çizimleri kullanır (24×24)
+    const FRAME = 10; // harita çerçevesi
+    const INK = '#0b1719';
+    // Dört diyar. Görselleri img/diyar içindedir; buradaki renkler küçük tekrar haritası, sınır boyası ve havada uçuşanlar içindir.
+    // line: kare çizgisi, dye: sahibinin renginin toprağa sinme gücü [renk, çarpım, örtü], woods: ağaç sıklığı
+    const THEMES = {
+      bahar: { ground: [[112, 128, 52]], rock: [[178, 168, 150], [112, 104, 96]], water: [[96, 160, 160], [28, 88, 116]], line: '10,20,0,.27', dye: [0.7, 0.22, 0.1], woods: 1, fx: null },
+      col: { ground: [[206, 176, 132]], rock: [[204, 138, 92], [138, 80, 56]], water: [[84, 178, 164], [18, 104, 116]], line: '60,30,0,.22', dye: [0.5, 0.62, 0.06], woods: 0.5, fx: '246,214,160' },
+      kis: { ground: [[214, 220, 226]], rock: [[142, 146, 158], [84, 90, 106]], water: [[168, 206, 220], [92, 146, 176]], line: '20,40,70,.17', dye: [0.45, 0.62, 0.08], woods: 1, fx: '255,255,255' },
+      gece: { ground: [[52, 70, 56]], rock: [[166, 166, 172], [100, 102, 116]], water: [[84, 124, 160], [28, 56, 100]], line: '0,0,0,.3', dye: [0.8, 0, 0.27], woods: 1, fx: '255,196,110', dark: 1 }
+    };
+    const TH = () => THEMES[theme] || THEMES.bahar;
+    // Düğme ve günlük simgeleri (24×24)
     const ICONS = {
       star: 'M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.7L12 17.4l-5.9 3.4 1.3-6.7-4.9-4.6 6.6-.8z',
       swords: 'M4 3l11 12M20 3L9 15M12.5 17.5l5-5M11.5 17.5l-5-5M16 16l4 4M8 16l-4 4',
       peak: 'M2 20L9 5l4.5 8L16 9.5 22 20zM6.6 10L9 12l2.6-2',
-      castle: 'M4 21V4h3.5v3h2.7V4h3.6v3h2.7V4H20v17zM10 21v-5h4v5',
-      die: 'M4 4h16v16H4zM8.5 8.5h.01M12 12h.01M15.5 15.5h.01',
-      redo: 'M20 4v6h-6M19.6 10A8 8 0 1 0 20 14',
-      undo: 'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4',
-      crown: 'M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z',
-      ring: 'M3 3h18v18H3zM9 9h6v6H9z',
-      flag: 'M6 21V3l13 5-13 5',
-      bot: 'M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 16.5h6',
+      lake: 'M12 3c4 5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.400 2-6 6-11zM9 14a3 3 0 0 0 3 3',
+      castle: 'M4 21V4h3.500v3h2.700V4h3.600v3h2.700V4H20v17zM10 21v-5h4v5',
+      die: 'M4 4h16v16H4zM8.500 8.500h.01M12 12h.01M15.500 15.500h.01',
+      redo: 'M20 4v6h-6M19.600 10A8 8 0 1 0 20 14', undo: 'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4',
+      crown: 'M3 7l4.500 4L12 4l4.500 7L21 7l-2 12H5z', ring: 'M3 3h18v18H3zM9 9h6v6H9z', flag: 'M6 21V3l13 5-13 5',
+      bot: 'M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 16.500h6',
       user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-6 8-6s7 1 8 6',
       eye: 'M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
       play: 'M7 4l13 8-13 8z', pause: 'M8 5v14M16 5v14', menu: 'M4 6h16M4 12h16M4 18h16',
-      sound: 'M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',
+      sound: 'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11',
       mute: 'M4 9v6h4l5 4V5L8 9zM17 10l4 4M21 10l-4 4',
-      pen: 'M3 21l1.6-5.4L16.5 3.7l3.8 3.8L8.4 19.4zM13.8 6.4l3.8 3.8M4.6 15.6l3.8 3.8',
+      hand: 'M8 13V5a1.500 1.500 0 0 1 3 0v6V4a1.500 1.500 0 0 1 3 0v7V6a1.500 1.500 0 0 1 3 0v8c0 5-2 7-6 7-3 0-4-1-6-5l-1.500-3a1.500 1.500 0 0 1 2.500-1.500z',
       down: 'M12 3v12M7 10l5 5 5-5M4 20h16',
-      help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6M12 16.6h.01'
+      help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.600 9.600a2.500 2.500 0 1 1 3.400 2.300c-.7.3-1 .8-1 1.600M12 16.600h.01'
     };
     const PATHS = {};
     const SOLID = { star: 1, crown: 1, play: 1 };
-    const EMOJI = { '⭐': 'star', '⚔️': 'swords', '⛰': 'peak', '🏰': 'castle', '🎲': 'die', '🔁': 'redo', '👑': 'crown', '🌀': 'ring', '🥁': 'flag', '🚀': 'flag' };
+    const EMOJI = { '⭐': 'star', '⚔️': 'swords', '⛰': 'peak', '🌊': 'lake', '🏰': 'castle', '🎲': 'die', '🔁': 'redo', '👑': 'crown', '🌀': 'ring', '🥁': 'flag', '🚀': 'flag' };
     const icon = (n) => `<svg class="ic${SOLID[n] ? ' solid' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
-    const inked = (html) => html.replace(/⭐|⚔️|⛰|🏰|🎲|🔁|👑|🌀|🥁|🚀/gu, (m) => icon(EMOJI[m]));
+    const inked = (html) => html.replace(/⭐|⚔️|⛰|🌊|🏰|🎲|🔁|👑|🌀|🥁|🚀/gu, (m) => icon(EMOJI[m]));
 
-    let pc = 2, difficulty = 'normal', theme = 'default', soundOn = true;
+
+    /* ---------- komutanlar: portreler kamu malı müze eserlerinden, kaynakları img/KAYNAKLAR.md içinde ---------- */
+    const ROSTER = [
+      ['fatih', 'Fatih', '1432–1481', 'Topkapı Sarayı'], ['napolyon', 'Napolyon', '1769–1821', 'Tuileries Sarayı'], ['cengiz', 'Cengiz Han', '1162–1227', 'Kağan otağı'], ['selahaddin', 'Selahaddin', '1137–1193', 'Kahire Kalesi'],
+      ['kanuni', 'Kanuni', '1494–1566', 'Süleymaniye'], ['iskender', 'İskender', 'MÖ 356–323', 'Pella Sarayı'], ['yavuz', 'Yavuz', '1470–1520', 'Otağ-ı Hümayun'], ['jeanne', "Jeanne d'Arc", '1412–1431', 'Reims Katedrali'],
+      ['barbaros', 'Barbaros', '1478–1546', 'Cezayir Limanı'], ['hannibal', 'Hannibal', 'MÖ 247–183', 'Kartaca Limanı'], ['timur', 'Timur', '1336–1405', 'Ak Saray'], ['sezar', 'Sezar', 'MÖ 100–44', 'Roma Forumu']
+    ];
+    let cast = [0, 1, 2, 3]; // koltuk → kadrodaki komutan; aynı komutan iki koltukta olamaz
+    const nameOf = (i) => ROSTER[cast[i]][1];
+    const portrait = (n, cls = '') => `<img class="face ${cls}" src="./img/${ROSTER[n][0]}.webp" alt="${ROSTER[n][1]}" decoding="sync" draggable="false">`;
+    const face = (i, mood = 'calm') => portrait(cast[i], 'm-' + mood);
+
+    // Görsel tabakalarındaki yerler: [x, y, en, boy, zemin noktası x, y] (kare başına 160 piksel). Çizim aracının çıktısıdır.
+    const ATLAS = {
+      bahar: { 'alamut': [0, 0, 591, 448, 192, 296], 'pkale': [593, 0, 413, 319, 152, 197], 'peak-0': [1008, 0, 415, 288, 152, 173], 'peak-1': [0, 450, 415, 288, 152, 173], 'peak-3': [417, 450, 415, 288, 152, 173], 'peak-4': [834, 450, 415, 288, 152, 173], 'peak-2': [1251, 450, 414, 287, 152, 172], 'lake-11': [0, 740, 365, 283, 187, 144], 'lake-10': [367, 740, 366, 282, 186, 142], 'lake-01': [735, 740, 363, 281, 187, 138], 'lake-00': [1100, 740, 356, 279, 176, 136], 'lake-yok': [1458, 740, 296, 230, 148, 121], 'kale': [0, 1025, 274, 226, 120, 122], 'tree-0': [276, 1025, 176, 127, 56, 79], 'tree-1': [454, 1025, 173, 127, 56, 79], 'tree-2': [629, 1025, 173, 127, 56, 79], 'tree-3': [804, 1025, 173, 127, 56, 79], 'tree-5': [979, 1025, 172, 127, 55, 79], 'koy-0': [1153, 1025, 172, 127, 71, 79], 'koy-1': [1327, 1025, 172, 127, 71, 79], 'tree-4': [1501, 1025, 172, 125, 55, 79], 'rock-1': [0, 1253, 128, 112, 64, 64], 'rock-2': [130, 1253, 122, 111, 61, 63] },
+      col: { 'alamut': [0, 0, 591, 448, 192, 296], 'pkale': [593, 0, 413, 318, 152, 196], 'peak-4': [1008, 0, 415, 288, 152, 173], 'lake-11': [1425, 0, 365, 283, 187, 144], 'lake-01': [0, 450, 363, 282, 187, 138], 'lake-10': [365, 450, 366, 282, 186, 142], 'lake-00': [733, 450, 356, 280, 176, 136], 'peak-3': [1091, 450, 327, 258, 152, 143], 'peak-2': [1420, 450, 305, 254, 152, 139], 'peak-0': [0, 734, 354, 248, 152, 133], 'peak-1': [356, 734, 306, 241, 152, 126], 'lake-yok': [664, 734, 295, 230, 147, 121], 'kale': [961, 734, 270, 224, 120, 120], 'tree-4': [1233, 734, 176, 128, 56, 80], 'tree-5': [1411, 734, 176, 128, 56, 80], 'rock-1': [1589, 734, 128, 112, 64, 64], 'tree-1': [0, 984, 175, 100, 55, 52], 'tree-2': [177, 984, 123, 100, 55, 54], 'tree-3': [302, 984, 175, 97, 55, 49], 'tree-0': [479, 984, 127, 94, 56, 46], 'koy-0': [608, 984, 133, 90, 72, 44], 'rock-2': [743, 984, 125, 86, 64, 64], 'koy-1': [870, 984, 128, 82, 71, 34] },
+      kis: { 'alamut': [0, 0, 592, 448, 192, 296], 'pkale': [594, 0, 413, 320, 152, 198], 'peak-0': [1009, 0, 414, 288, 152, 173], 'peak-1': [0, 450, 413, 288, 152, 173], 'peak-2': [415, 450, 413, 288, 152, 173], 'peak-3': [830, 450, 415, 288, 152, 173], 'peak-4': [1247, 450, 415, 288, 152, 173], 'lake-10': [0, 740, 367, 280, 187, 140], 'lake-11': [369, 740, 365, 279, 187, 140], 'lake-00': [736, 740, 356, 276, 176, 132], 'lake-01': [1094, 740, 363, 276, 187, 132], 'kale': [0, 1022, 349, 256, 120, 152], 'lake-yok': [351, 1022, 293, 220, 146, 111], 'tree-0': [646, 1022, 175, 128, 56, 80], 'tree-2': [823, 1022, 175, 128, 56, 80], 'koy-0': [1000, 1022, 174, 128, 71, 80], 'koy-1': [1176, 1022, 174, 128, 71, 80], 'tree-1': [1352, 1022, 172, 125, 55, 79], 'tree-3': [1526, 1022, 172, 125, 55, 79], 'rock-1': [0, 1280, 128, 112, 64, 64], 'tree-4': [130, 1280, 108, 83, 55, 37], 'tree-5': [240, 1280, 101, 77, 55, 31], 'rock-2': [343, 1280, 58, 44, 29, 21] },
+      gece: { 'alamut': [0, 0, 591, 448, 192, 296], 'pkale': [593, 0, 413, 319, 152, 197], 'peak-4': [1008, 0, 415, 288, 152, 173], 'peak-0': [0, 450, 413, 287, 152, 172], 'peak-1': [415, 450, 413, 287, 152, 172], 'peak-2': [830, 450, 413, 287, 152, 172], 'peak-3': [1245, 450, 413, 287, 152, 172], 'lake-11': [0, 739, 365, 283, 187, 144], 'lake-01': [367, 739, 363, 282, 187, 138], 'lake-10': [732, 739, 366, 282, 186, 142], 'lake-00': [1100, 739, 356, 280, 176, 136], 'kale': [0, 1024, 351, 256, 120, 152], 'lake-yok': [353, 1024, 295, 230, 146, 121], 'tree-0': [650, 1024, 176, 127, 56, 79], 'tree-1': [828, 1024, 173, 127, 56, 79], 'tree-2': [1003, 1024, 176, 127, 56, 79], 'tree-3': [1181, 1024, 173, 127, 56, 79], 'koy-0': [1356, 1024, 174, 127, 70, 80], 'tree-4': [1532, 1024, 172, 125, 55, 79], 'tree-5': [0, 1282, 172, 125, 55, 79], 'rock-1': [174, 1282, 128, 112, 64, 64], 'koy-1': [304, 1282, 128, 111, 70, 80], 'rock-2': [434, 1282, 125, 87, 64, 64] }
+    };
+    const HALLBOX = { 'bahar-fatih': [0, 0, 450, 464, 216, 259], 'bahar-kanuni': [0, 0, 484, 370, 216, 165], 'bahar-yavuz': [0, 0, 591, 351, 215, 146], 'bahar-barbaros': [0, 0, 592, 463, 216, 258], 'bahar-selahaddin': [0, 0, 482, 377, 216, 172], 'bahar-cengiz': [0, 0, 588, 461, 215, 258], 'bahar-timur': [0, 0, 591, 464, 216, 259], 'bahar-iskender': [0, 0, 461, 391, 216, 186], 'bahar-sezar': [0, 0, 446, 369, 216, 166], 'bahar-hannibal': [0, 0, 589, 463, 216, 258], 'bahar-napolyon': [0, 0, 468, 385, 216, 180], 'bahar-jeanne': [0, 0, 472, 383, 216, 178], 'col-fatih': [0, 0, 448, 389, 216, 184], 'col-kanuni': [0, 0, 508, 367, 216, 164], 'col-yavuz': [0, 0, 591, 463, 215, 258], 'col-barbaros': [0, 0, 589, 463, 213, 258], 'col-selahaddin': [0, 0, 474, 372, 216, 167], 'col-cengiz': [0, 0, 592, 464, 216, 259], 'col-timur': [0, 0, 591, 464, 216, 259], 'col-iskender': [0, 0, 450, 382, 215, 177], 'col-sezar': [0, 0, 589, 369, 213, 164], 'col-hannibal': [0, 0, 592, 463, 216, 258], 'col-napolyon': [0, 0, 463, 380, 216, 175], 'col-jeanne': [0, 0, 466, 380, 216, 175], 'kis-fatih': [0, 0, 591, 464, 216, 259], 'kis-kanuni': [0, 0, 537, 386, 216, 181], 'kis-yavuz': [0, 0, 591, 353, 215, 148], 'kis-barbaros': [0, 0, 592, 462, 216, 257], 'kis-selahaddin': [0, 0, 500, 390, 216, 185], 'kis-cengiz': [0, 0, 591, 461, 215, 258], 'kis-timur': [0, 0, 591, 464, 216, 259], 'kis-iskender': [0, 0, 463, 397, 216, 192], 'kis-sezar': [0, 0, 451, 373, 216, 170], 'kis-hannibal': [0, 0, 592, 462, 216, 257], 'kis-napolyon': [0, 0, 591, 464, 216, 259], 'kis-jeanne': [0, 0, 590, 388, 216, 183], 'gece-fatih': [0, 0, 591, 462, 216, 259], 'gece-kanuni': [0, 0, 589, 397, 214, 259], 'gece-yavuz': [0, 0, 592, 464, 216, 259], 'gece-barbaros': [0, 0, 410, 352, 215, 149], 'gece-selahaddin': [0, 0, 471, 436, 216, 259], 'gece-cengiz': [0, 0, 588, 461, 215, 258], 'gece-timur': [0, 0, 590, 464, 215, 259], 'gece-iskender': [0, 0, 451, 382, 216, 177], 'gece-sezar': [0, 0, 416, 403, 214, 259], 'gece-hannibal': [0, 0, 442, 376, 216, 171], 'gece-napolyon': [0, 0, 431, 397, 214, 259], 'gece-jeanne': [0, 0, 382, 311, 184, 173] };
+    const MASTS = { 'alamut': [0.101, -0.157, 1.496], 'pkale': [0.074, -0.115, 1.016], 'kale': [0.101, -0.157, 0.616] };
+
+    let pc = 2, difficulty = 'normal', theme = 'bahar', soundOn = true;
     let players = [], grid = [], specials = {};
     let COLS, ROWS, curP = 0, mvLeft = 0, rolled = false, gameActive = false, raidMode = false;
     let botFlags = [];
     let highlighted = new Set(), raidHL = new Set(), siegeHL = new Set(), castleHL = new Set();
     let terrain = {}, castles = {}, castleMode = false;
     let hoverCell = null, flashes = [], particles = [];
-    let cs = 12, raf = 0, dirty = true;
+    let cs = 12, raf = 0, dirty = true, lastDraw = 0, mapSeed = 1, alamut = '', lakes = [];
     let tasks = [], taskSeq = 0, autoEnd = 0, speed = 1, userPaused = false, watchMode = false;
     let rolling = false, fresh = false, combo = 0, turnStartScore = 0;
     let anims = new Map(), floats = [], shake = 0, lastCell = null, feedLog = [];
@@ -477,30 +521,30 @@
     function loadPrefs() {
       try {
         const p = JSON.parse(localStorage.getItem('defter-fetih') || '{}');
-        if (p.theme) theme = p.theme;
+        theme = THEMES[p.theme] ? p.theme : { night: 'gece', ocean: 'kis' }[p.theme] || 'bahar'; // eski sürümün temaları
+        if (Array.isArray(p.cast) && p.cast.length === 4 && new Set(p.cast).size === 4 && p.cast.every(n => ROSTER[n])) cast = p.cast;
         if (p.pc) pc = p.pc;
         if (p.difficulty) difficulty = p.difficulty;
         if ([1, 2, 4].includes(p.speed)) speed = p.speed;
         if (typeof p.soundOn === 'boolean') soundOn = p.soundOn;
         applyTheme();
-        document.querySelectorAll('.thbtn').forEach(b => b.classList.toggle('sel', b.dataset.t === theme));
         document.querySelectorAll('.tbtn').forEach(b => b.classList.toggle('sel', parseInt(b.dataset.n, 10) === pc));
         document.querySelectorAll('.dbtn').forEach(b => b.classList.toggle('sel', b.dataset.d === difficulty));
         updateSoundBtn();
       } catch (_) {}
     }
     function savePrefs() {
-      try { localStorage.setItem('defter-fetih', JSON.stringify({ theme, pc, difficulty, soundOn, speed })); } catch (_) {}
+      try { localStorage.setItem('defter-fetih', JSON.stringify({ theme, pc, difficulty, soundOn, speed, cast })); } catch (_) {}
     }
     function applyTheme() {
-      document.body.className = theme === 'default' ? '' : theme;
-      dirty = true;
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', TCOVER[theme] || TCOVER.default);
+      document.body.className = 't-' + theme;
+      document.querySelectorAll('.thbtn').forEach(b => b.classList.toggle('sel', b.dataset.t === theme));
+      dirty = true; paintBg(); warmArt();
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#10262b');
     }
 
     document.querySelectorAll('.thbtn').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('.thbtn').forEach(x => x.classList.remove('sel'));
-      b.classList.add('sel'); theme = b.dataset.t; applyTheme(); savePrefs(); beep(520, 0.04);
+      theme = b.dataset.t; applyTheme(); savePrefs(); beep(520, 0.04);
     }));
     document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('.tbtn').forEach(x => x.classList.remove('sel'));
@@ -517,11 +561,12 @@
         botFlags.push(i > 0);
         const row = document.createElement('div');
         row.className = 'nrow';
-        row.innerHTML = `<span class="pen" style="color:${PCOLS[i].f}">${icon('pen')}</span>
-          <input class="ninp" id="ni${i}" maxlength="18" aria-label="${i + 1}. oyuncunun adı" value="${PNAMES[i]}">
+        row.innerHTML = `<button class="pface" data-seat="${i}" title="Komutanı değiştir" aria-label="${i + 1}. oyuncunun komutanını değiştir">${face(i)}</button>
+          <input class="ninp" id="ni${i}" style="--c:${PCOLS[i].f}" maxlength="18" aria-label="${i + 1}. oyuncunun adı" value="${nameOf(i)}">
           <button class="btog" id="bt${i}" data-i="${i}" title="İnsan / bot değiştir"></button>`;
         c.appendChild(row);
       }
+      document.querySelectorAll('#nrows .pface').forEach(b => b.addEventListener('click', () => openRoster(Number(b.dataset.seat))));
       const kind = (b, i) => { b.innerHTML = botFlags[i] ? icon('bot') + ' ' + PERS[i] : icon('user') + ' İnsan'; };
       document.querySelectorAll('.btog').forEach((b, i) => kind(b, i));
       document.querySelectorAll('.btog').forEach(b => b.addEventListener('click', () => {
@@ -530,6 +575,26 @@
         kind(b, i);
       }));
     }
+
+    // Komutan seçimi: seçilen komutan başka koltuktaysa iki koltuk yer değiştirir
+    let rosterSeat = 0;
+    function openRoster(seat) {
+      rosterSeat = seat;
+      $('roster').innerHTML = ROSTER.map((q, n) => `<button data-n="${n}" class="${cast[seat] === n ? 'sel' : ''}">${portrait(n)}<b>${q[1]}</b><span>${q[3]}</span><span>${q[2]}</span></button>`).join('');
+      $('castov').classList.add('show');
+    }
+    $('roster').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const n = Number(b.dataset.n), was = cast.map((_, i) => nameOf(i)), other = cast.indexOf(n);
+      if (other >= 0) cast[other] = cast[rosterSeat];
+      cast[rosterSeat] = n;
+      for (let i = 0; i < pc; i++) { // elle yazılmış ad korunur
+        const inp = $('ni' + i); if (!inp.value.trim() || inp.value.trim() === was[i]) inp.value = nameOf(i);
+        document.querySelector(`#nrows .pface[data-seat="${i}"]`).innerHTML = face(i);
+      }
+      savePrefs(); beep(560, 0.05); $('castov').classList.remove('show');
+    });
+    $('castclose').addEventListener('click', () => $('castov').classList.remove('show'));
 
     function updateSoundBtn() {
       const label = soundOn ? icon('sound') + ' Ses açık' : icon('mute') + ' Ses kapalı';
@@ -589,7 +654,7 @@
         deferredInstall = null;
         if (choice && choice.outcome === 'accepted') {
           hideInstallUI();
-          showToast('Defter Fetih yüklendi');
+          showToast('Alamut Kalesi yüklendi');
         }
         return true;
       }
@@ -658,7 +723,7 @@
       for (let cols = 8; cols <= TARGET_CELLS / 8; cols++) {
         if (TARGET_CELLS % cols !== 0) continue;
         const rows = TARGET_CELLS / cols;
-        const diff = Math.abs(Math.log(cols / rows / aspect));
+        const diff = Math.abs(Math.log(cols / (rows * KY + PAD) / aspect));
         if (diff < bestDiff) { bestDiff = diff; best = [cols, rows]; }
       }
       [COLS, ROWS] = best;
@@ -681,17 +746,16 @@
       players = [];
       for (let i = 0; i < pc; i++) {
         const isBot = watchMode || !!botFlags[i];
-        let nm = $('ni' + i)?.value.trim() || PNAMES[i];
-        if (isBot && nm === 'Sen') nm = 'Turuncu';
+        let nm = $('ni' + i)?.value.trim() || nameOf(i);
         players.push({
-          name: nm.replace(/\s*\(.*$/, '') || PNAMES[i], col: PCOLS[i], score: 9, isBot, raidPower: false, pers: i % 4, rerolls: REROLLS,
+          name: nm.replace(/\s*\(.*$/, '') || nameOf(i), col: PCOLS[i], score: 9, isBot, raidPower: false, pers: i % 4, rerolls: REROLLS,
           stats: { raids: 0, castles: 0, jokers: 0, pockets: 0, best: 0 }
         });
       }
       showScreen('s-game');
       chooseBoard();
       grid = Array.from({ length: ROWS }, () => new Int16Array(COLS).fill(-1));
-      specials = {}; terrain = {}; castles = {}; castleMode = false;
+      specials = {}; terrain = {}; castles = {}; castleMode = false; mapSeed = 1 + Math.floor(Math.random() * 9999);
       bases().forEach(([r0, c0], p) => {
         if (p < pc) for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) grid[r0 + dr][c0 + dc] = p;
       });
@@ -715,15 +779,35 @@
       bases().forEach(([r0, c0]) => {
         for (let dr = -1; dr < 5; dr++) for (let dc = -1; dc < 5; dc++) mask.add((r0 + dr) + '_' + (c0 + dc));
       });
+      // Alamut ortada durur; üç oyuncuda tek kalan üsse biraz yaklaşır
+      const long = Math.max(ROWS, COLS), short = Math.min(ROWS, COLS);
+      const a = pc === 3 ? Math.round(long * 0.5) : long / 2 - Math.floor(Math.random() * 2), b = short / 2 - Math.floor(Math.random() * 2);
+      const [ar, ac] = ROWS >= COLS ? [a, b] : [b, a];
+      alamut = ar + '_' + ac; terrain[alamut] = 'alamut';
+      for (let dr = -2; dr < 2; dr++) for (let dc = -1; dc < 2; dc++) mask.add((ar + dr) + '_' + (ac + dc));
       function rndE() {
         for (let t = 0; t < 400; t++) {
           const r = Math.floor(Math.random() * ROWS), c = Math.floor(Math.random() * COLS), k = r + '_' + c;
-          if (grid[r][c] < 0 && !specials[k] && !mask.has(k)) return [r, c];
+          if (grid[r][c] < 0 && !specials[k] && !terrain[k] && !mask.has(k)) return [r, c];
         }
         return null;
       }
       const tot = ROWS * COLS;
-      for (let i = 0; i < Math.floor(tot * 0.055); i++) { const rc = rndE(); if (rc) { const k = rc[0] + '_' + rc[1]; specials[k] = T_PEAK; terrain[k] = 'peak'; } }
+      lakes = [];
+      for (let i = 0; i < 3; i++) { // göller 3-4 karelik, birbirine değmez
+        let cells = [];
+        for (let t = 0; t < 60 && cells.length < 3; t++) { // 2×2 kümeden, bazen bir köşesi eksik
+          const at = rndE(); if (!at) break;
+          const skip = Math.floor(Math.random() * 8);
+          cells = [[0, 0], [0, 1], [1, 0], [1, 1]].filter((_, n) => n !== skip).map(([a, b]) => [at[0] + a, at[1] + b])
+            .filter(([r, c]) => r < ROWS && c < COLS && grid[r][c] < 0 && !terrain[r + '_' + c] && !mask.has(r + '_' + c));
+        }
+        if (cells.length < 3) continue;
+        lakes.push(cells);
+        for (const [r, c] of cells) terrain[r + '_' + c] = 'lake';
+        for (const [r, c] of cells) for (const [dr, dc] of DIRS) mask.add((r + dr) + '_' + (c + dc));
+      }
+      for (let i = 0; i < Math.floor(tot * 0.055); i++) { const rc = rndE(); if (rc && rc[0]) { const k = rc[0] + '_' + rc[1]; specials[k] = T_PEAK; terrain[k] = 'peak'; mask.add((rc[0] - 1) + '_' + rc[1]); /* arkası görünür kalsın */ } }
       for (let i = 0; i < Math.floor(tot * 0.022); i++) { const rc = rndE(); if (rc) specials[rc[0] + '_' + rc[1]] = T_JOKER; }
       for (let i = 0; i < Math.floor(tot * 0.018); i++) { const rc = rndE(); if (rc) specials[rc[0] + '_' + rc[1]] = T_RAID; }
     }
@@ -796,9 +880,18 @@
 
     function captureCostAt(r, c) {
       const k = r + '_' + c;
-      if (grid[r][c] < 0 && specials[k] === T_PEAK) return 2;
-      if (grid[r][c] >= 0 && castles[k]) return 2;
+      if (grid[r][c] < 0) return { peak: 2, lake: 2, alamut: 3 }[terrain[k]] || 1;
+      if (castles[k]) return 2;
       return 1;
+    }
+    // Bir göl karesine bağlı, hâlâ sahipsiz göl kareleri (kendisi dahil)
+    function lakeCells(r, c) {
+      const out = [[r, c]], seen = new Set([r + '_' + c]);
+      for (let i = 0; i < out.length; i++) for (const [dr, dc] of ORTHO) {
+        const nr = out[i][0] + dr, nc = out[i][1] + dc, k = nr + '_' + nc;
+        if (terrain[k] === 'lake' && !seen.has(k) && grid[nr][nc] < 0) { seen.add(k); out.push([nr, nc]); }
+      }
+      return out;
     }
     function getSiegeTargets(p) {
       const res = [];
@@ -811,7 +904,7 @@
     function fortifiableCells(p) {
       const res = [];
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        if (grid[r][c] === p && !castles[r + '_' + c]) res.push([r, c]);
+        if (grid[r][c] === p && !castles[r + '_' + c] && terrain[r + '_' + c] !== 'lake') res.push([r, c]);
       }
       return res;
     }
@@ -888,7 +981,7 @@
 
     function updateHUD() {
       const p = players[curP];
-      $('cname').innerHTML = icon('pen') + ' ' + esc(p.name);
+      $('cname').innerHTML = '<i></i>' + esc(p.name);
       $('s-game').style.setProperty('--me', p.col.f);
       let hint;
       if (p.isBot) hint = userPaused ? 'duraklatıldı' : PERS[p.pers];
@@ -922,7 +1015,7 @@
       players.forEach(p => { p.score = 0; p.cells = 0; });
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] >= 0) {
         const k = r + '_' + c, p = players[grid[r][c]];
-        p.score += 1 + (terrain[k] === 'peak' ? 1 : 0) + (castles[k] ? 2 : 0);
+        p.score += 1 + (terrain[k] === 'peak' ? 1 : terrain[k] === 'alamut' ? 2 : 0) + (castles[k] ? 2 : 0);
         p.cells++;
       }
       const top = Math.max(...players.map(p => p.score));
@@ -934,9 +1027,7 @@
           leader = now;
         }
       }
-      $('sbar').innerHTML = players.map((p, i) =>
-        `<div class="schip ${i === curP ? 'on' : ''}" style="background:${p.col.f}"><span>${esc(p.name)}</span><b>${p.score}</b>${i === leader ? icon('crown') : ''}</div>`
-      ).join('');
+      renderChips();
       const bar = $('prog');
       if (bar.children.length !== pc) bar.innerHTML = '<i></i>'.repeat(pc);
       players.forEach((p, i) => {
@@ -944,9 +1035,9 @@
         bar.children[i].style.width = p.cells / (ROWS * COLS) * 100 + '%';
       });
       const empty = countEmpty();
-      $('emptyhint').textContent = empty + ' kare boş';
+      $('emptyhint').textContent = empty + ' boş';
       if (gameActive && !finalShown && empty > 0 && empty <= 25) {
-        finalShown = true; banner('Son düzlük! ' + empty + ' kare kaldı');
+        finalShown = true; banner('Son düzlük! ' + empty + ' kare kaldı', Math.max(0, leader), 'happy');
       }
     }
 
@@ -955,12 +1046,7 @@
       feedLog = [msg, ...feedLog].slice(0, 12);
       $('feed').innerHTML = feedLog.map(m => `<span>${inked(esc(m))}</span>`).join('');
     }
-    function banner(msg, color) {
-      const b = $('banner');
-      b.textContent = msg; b.style.background = color || '';
-      b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
-    }
-    function floatText(r, c, text) { floats.push({ x: (c + 0.5) * cs, y: (r + 0.4) * cs, text, t: 1 }); }
+    function floatText(r, c, text) { floats.push({ x: (c + 0.5) * cs, y: (r + 0.4) * ch, text, t: 1 }); }
 
     function renderPips(n) {
       $('pips').innerHTML = (PIP_LAY[n] || []).map(i => {
@@ -975,7 +1061,7 @@
     function burst(r, c, color) {
       flashes.push({ r, c, t: 1 });
       if (REDUCED) return;
-      const x = (c + 0.5) * cs, y = (r + 0.5) * cs;
+      const x = (c + 0.5) * cs, y = (r + 0.5) * ch;
       for (let i = 0; i < 8; i++) {
         const a = Math.random() * Math.PI * 2, sp = 0.6 + Math.random() * 1.4;
         particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 1, color });
@@ -998,7 +1084,7 @@
           particles = particles.filter(p => { p.x += p.vx * f; p.y += p.vy * f; return (p.t -= 0.045 * f) > 0; });
           floats = floats.filter(x => { x.y -= 0.35 * f; return (x.t -= dt / 1300) > 0; });
           shake = Math.max(0, shake - dt);
-          if (!REDUCED && highlighted.size && !players[curP].isBot) dirty = true;
+          if (!REDUCED && (now - lastDraw > 90 || (highlighted.size && !players[curP].isBot))) dirty = true;
         }
         if (dirty) drawGrid(now);
         raf = requestAnimationFrame(tick);
@@ -1006,193 +1092,350 @@
       raf = requestAnimationFrame(tick);
     }
 
-    function stamp(ctx, name, r, c, size, color, lw = 2) {
-      ctx.save();
-      ctx.translate((c + 0.5) * cs - size / 2, (r + 0.5) * cs - size / 2); ctx.scale(size / 24, size / 24);
-      ctx.lineWidth = lw; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = ctx.fillStyle = color;
-      const p = PATHS[name] || (PATHS[name] = new Path2D(ICONS[name]));
-      if (SOLID[name]) ctx.fill(p);
-      ctx.stroke(p); ctx.restore();
-    }
-    // Atlas çizimi dağ: gölge yamacı koyu
-    function drawPeak(ctx, c, r, cs, owned) {
-      const ink = owned ? '#fff' : (TINK[theme] || TINK.default);
-      const RIDGE = [[0.1, 0.84], [0.42, 0.18], [0.6, 0.5], [0.7, 0.38], [0.92, 0.84]];
-      const shape = (pts) => {
-        ctx.beginPath(); pts.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo']((c + x) * cs, (r + y) * cs)); ctx.closePath();
-      };
-      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.2, cs * 0.055);
-      shape(RIDGE); ctx.fillStyle = owned ? 'rgba(255,255,255,.2)' : (TPAPER[theme] || TPAPER.default); ctx.fill();
-      shape([...RIDGE.slice(1), [0.5, 0.84], [0.44, 0.5]]); ctx.fillStyle = ink; ctx.globalAlpha = 0.42; ctx.fill(); ctx.globalAlpha = 1;
-      shape(RIDGE); ctx.strokeStyle = ink; ctx.stroke();
-      ctx.restore();
-    }
-    function drawCastle(ctx, c, r, cs, col) {
-      const x = (c + 0.17) * cs, y = (r + 0.14) * cs, w = cs * 0.66, h = cs * 0.7, m = w / 5, cut = h * 0.2;
-      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.2, cs * 0.055);
-      ctx.beginPath(); ctx.moveTo(x, y + h);
-      for (let i = 0; i < 5; i++) { const top = y + (i % 2 ? cut : 0); ctx.lineTo(x + i * m, top); ctx.lineTo(x + (i + 1) * m, top); }
-      ctx.lineTo(x + w, y + h); ctx.closePath();
-      ctx.fillStyle = '#fffbe6'; ctx.fill(); ctx.strokeStyle = col.s; ctx.stroke();
-      ctx.fillStyle = col.s; ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.7, w * 0.15, Math.PI, 0);
-      ctx.lineTo(x + w * 0.65, y + h); ctx.lineTo(x + w * 0.35, y + h); ctx.fill();
-      ctx.restore();
-    }
-    // Fosforlu kalemle işaretlenmiş kare
-    function marker(ctx, r, c, color) {
-      ctx.fillStyle = color; ctx.beginPath();
-      [[0.05, 0.16], [0.97, 0.07], [0.94, 0.86], [0.03, 0.94]].forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo']((c + x) * cs, (r + y) * cs));
-      ctx.fill();
-    }
-    // Atlas çerçevesi: her kareye bir bölme düşen koyu-açık cetvel
-    function drawFrame(ctx, w, h) {
-      const ink = TINK[theme] || TINK.default, paper = TPAPER[theme] || TPAPER.default;
-      const box = (m, color) => { ctx.fillStyle = color; ctx.fillRect(-m, -m, w + m * 2, h + m * 2); };
-      box(7, ink); box(6, paper); box(2, ink);
-      for (let c = 0; c < COLS; c += 2) { ctx.fillRect(c * cs, -6, cs, 4); ctx.fillRect((COLS - 1 - c) * cs, h + 2, cs, 4); }
-      for (let r = 0; r < ROWS; r += 2) { ctx.fillRect(-6, r * cs, 4, cs); ctx.fillRect(w + 2, (ROWS - 1 - r) * cs, 4, cs); }
-      box(0, paper);
-    }
-
-    function drawCapital(ctx, r, c, cs, col) {
-      const x = c * cs + cs * 0.3, y = r * cs + cs * 0.14;
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.4, cs * 0.08);
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + cs * 0.74); ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.beginPath();
-      ctx.moveTo(x, y); ctx.lineTo(x + cs * 0.5, y + cs * 0.18); ctx.lineTo(x, y + cs * 0.38); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = col.s; ctx.beginPath(); ctx.arc(x + cs * 0.15, y + cs * 0.19, cs * 0.06, 0, Math.PI * 2); ctx.fill();
-    }
-    // Mürekkeple doldurulmuş kare; komşularıyla birleşip tek ülke gibi görünür.
-    function drawLand(ctx, r, c, col) {
-      const x = c * cs, y = r * cs;
-      ctx.fillStyle = col.f; ctx.fillRect(x, y, cs, cs);
-      ctx.save(); ctx.beginPath(); ctx.rect(x, y, cs, cs); ctx.clip();
-      ctx.strokeStyle = col.s; ctx.lineWidth = 0.8; ctx.globalAlpha = 0.28;
-      ctx.beginPath();
-      const n = Math.max(3, Math.round(cs / 6)), step = cs / n;
-      if (col.h === '-') for (let i = 0; i < n; i++) { ctx.moveTo(x, y + (i + 0.5) * step); ctx.lineTo(x + cs, y + (i + 0.5) * step); }
-      else for (let i = 1; i < n * 2; i++) {
-        if (col.h !== '\\') { ctx.moveTo(x + i * step, y); ctx.lineTo(x, y + i * step); }
-        if (col.h !== '/') { ctx.moveTo(x + cs - i * step, y); ctx.lineTo(x + cs, y + i * step); }
+    /* ---------- harita çizimi ----------
+       Dağ, göl, kale, ağaç ve merkez yapılar üç boyutlu modellerden önceden render edilmiş görsellerdir (img/).
+       Hepsi aynı açıdan (40° eğik) ve aynı ışıkta: zemin derinliği KY, yükseklik KZ oranında kısalır. */
+    const KY = 0.766, KZ = 0.643, PPU = 160, PAD = 0.5;
+    const rnd = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+    let ch = 10, TOP = 5; // karenin ekrandaki boyu ve en arka sıranın üstünde bırakılan pay
+    let SPR = new Map(), sprKey = '';
+    const dprNow = () => Math.min(window.devicePixelRatio || 1, 2);
+    const canvas = (w, h) => { const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.ceil(w)); cv.height = Math.max(1, Math.ceil(h)); return cv; };
+    function sprite(ctx, key, x, y, w, h, draw) { // pahalı çizim bir kez yapılır, sonra kopyalanır
+      const now = theme + cs + '|' + dprNow();
+      if (now !== sprKey) { SPR = new Map(); sprKey = now; }
+      let cv = SPR.get(key);
+      if (!cv) {
+        cv = canvas(w * dprNow(), h * dprNow());
+        const g = cv.getContext('2d'); g.scale(cv.width / w, cv.height / h); g.imageSmoothingQuality = 'high'; draw(g, cv); SPR.set(key, cv);
       }
-      ctx.rect(x, y, cs, cs);
-      ctx.stroke(); ctx.restore();
+      ctx.drawImage(cv, x, y, w, h);
     }
-    function dashBox(ctx, r, c, color, lw, fill) {
-      if (fill) { ctx.fillStyle = fill; ctx.fillRect(c * cs + 1, r * cs + 1, cs - 1, cs - 1); }
-      ctx.setLineDash([3, 2]); ctx.strokeStyle = color; ctx.lineWidth = lw;
-      ctx.strokeRect(c * cs + 2, r * cs + 2, cs - 4, cs - 4); ctx.setLineDash([]);
+    // Görseller gerektikçe iner; gelene kadar harita düz zeminle oynanabilir kalır
+    const imgUrl = (name) => 'img/' + name + '.webp?v=' + VERSION; // yeni sürümde eski görsel gelmesin
+    const ART = new Map(); let artSeq = 0;
+    function art(name) {
+      let im = ART.get(name);
+      if (!im) {
+        im = new Image(); ART.set(name, im);
+        im.onload = () => { artSeq++; dirty = true; };
+        im.onerror = () => setTimeout(() => { ART.delete(name); dirty = true; }, 4000); // bağlantı gelince yeniden dener
+        im.src = imgUrl(name);
+      }
+      return im.complete && im.naturalWidth ? im : null;
+    }
+    // Parçayı (x, y) zemin noktasına oturtur; tint verilirse yüzeyine sahibinin rengi siner, gölgesi siyah kalır
+    function place(ctx, name, x, y, k = 1, tint = null, deep = 0.42) {
+      const hall = name.startsWith('yapi/'), im = art(hall ? name : 'diyar/' + theme), b = hall ? HALLBOX[name.slice(5)] : ATLAS[theme][name];
+      if (!im) return;
+      const z = cs / PPU * k, [sx, sy, sw, sh, ax, ay] = b;
+      sprite(ctx, name + '|' + k + '|' + (tint ? tint.f : ''), x - ax * z, y - ay * z, sw * z, sh * z, (g, cv) => {
+        g.drawImage(im, sx, sy, sw, sh, 0, 0, sw * z, sh * z);
+        if (!tint) return;
+        const d = g.getImageData(0, 0, cv.width, cv.height), p = d.data, C = tint.rgb;
+        for (let i = 0; i < p.length; i += 4) if (p[i + 3]) {
+          const l = (p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11) / 255 * 1.7;
+          for (let q = 0; q < 3; q++) p[i + q] += (Math.min(255, C[q] * l + (l > 1 ? (l - 1) * 90 : 0)) - p[i + q]) * deep;
+        }
+        g.putImageData(d, 0, 0);
+      });
+    }
+    const RIM = 0.24; // ülke sınırının köşe yuvarlaklığı
+    // Verilen karelerin tek parça, köşeleri yuvarlak alanı (kare birimiyle)
+    function regionPath(cells, own) {
+      const p = new Path2D(), e = 0.012, q = RIM;
+      for (const [r, c] of cells) {
+        const n = own(r - 1, c), s = own(r + 1, c), l = own(r, c - 1), t = own(r, c + 1);
+        const x0 = c - (l ? e : 0), x1 = c + 1 + (t ? e : 0), y0 = r - (n ? e : 0), y1 = r + 1 + (s ? e : 0);
+        p.roundRect(x0, y0, x1 - x0, y1 - y0, [n || l ? 0 : q, n || t ? 0 : q, s || t ? 0 : q, s || l ? 0 : q]);
+      }
+      return p;
+    }
+    // Sınır çizgisi: kenardan i kadar içeride, dış köşede yay, iç köşede küçük dönüş
+    function edgePath(cells, own, i) {
+      const p = new Path2D(), q = RIM - i;
+      for (const [r, c] of cells) for (const sy of [-1, 1]) for (const sx of [-1, 1]) {
+        const A = own(r + sy, c), D = own(r, c + sx), X = own(r + sy, c + sx), kx = c + 0.5 + sx * 0.5, ky = r + 0.5 + sy * 0.5, mx = c + 0.5, my = r + 0.5;
+        const ix = kx - sx * i, iy = ky - sy * i;
+        if (!A && !D) { p.moveTo(mx, iy); p.lineTo(ix - sx * q, iy); p.quadraticCurveTo(ix, iy, ix, iy - sy * q); p.lineTo(ix, my); }
+        else if (!A) { p.moveTo(mx, iy); p.lineTo(kx, iy); if (X) p.quadraticCurveTo(kx + sx * i, iy, kx + sx * i, ky); }
+        else if (!D) { p.moveTo(ix, my); p.lineTo(ix, ky); }
+      }
+      return p;
+    }
+    // Zemin: diyarın dokusu ve kare çizgileri. Harita boyu değişmedikçe bir kez çizilir.
+    let BASE = null, LAND = null, OBJ = null;
+    function ensureBase(w, h, dpr) {
+      const im = art('diyar/' + theme + '-zemin'), key = [theme, mapSeed, cs, dpr, COLS, ROWS, !!im].join();
+      if (BASE && BASE.key === key) return;
+      BASE = canvas(w * dpr, (h + TOP) * dpr); BASE.key = key; LAND = null;
+      const g = BASE.getContext('2d'), T = TH(); g.setTransform(dpr, 0, 0, dpr, 0, TOP * dpr); g.imageSmoothingQuality = 'high';
+      g.fillStyle = `rgb(${T.ground[0]})`; g.fillRect(0, -TOP, w, h + TOP);
+      if (im) {
+        const tw = cs * 8, th = tw * im.naturalHeight / im.naturalWidth, ox = -Math.floor(rnd(mapSeed) * 8) * cs, oy = -Math.floor(rnd(mapSeed + 1) * 8) * ch - TOP;
+        for (let y = oy; y < h; y += th) for (let x = ox; x < w; x += tw) g.drawImage(im, x, y, tw + 0.5, th + 0.5);
+      }
+      const px = 1 / dpr;
+      for (const [d, col] of [[0, `rgba(${T.line})`], [px, 'rgba(255,255,255,.1)']]) {
+        g.fillStyle = col;
+        for (let c = 1; c < COLS; c++) g.fillRect(c * cs + d, 0, px, h);
+        for (let r = 0; r < ROWS; r++) g.fillRect(0, r * ch + d, w, px);
+      }
+      const far = g.createLinearGradient(0, -TOP, 0, ch * 0.3); far.addColorStop(0, 'rgba(6,10,14,.5)'); far.addColorStop(1, 'rgba(6,10,14,0)'); g.fillStyle = far; g.fillRect(0, -TOP, w, TOP + ch);
+    }
+    // Üst boyama: toprağın dokusu kalır, rengi sahibinin rengine döner
+    function dye(g, path, col, T) {
+      g.fillStyle = col.f;
+      g.globalCompositeOperation = 'color'; g.globalAlpha = T.dye[0]; g.fill(path);
+      g.globalCompositeOperation = 'multiply'; g.globalAlpha = T.dye[1]; g.fill(path);
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = T.dye[2]; g.fill(path); g.globalAlpha = 1;
+    }
+    const seated = () => players.map((_, p) => [bases()[p][0] + 1, bases()[p][1] + 1]);
+    function ensureLand(w, h, dpr) {
+      ensureBase(w, h, dpr);
+      let key = curP + '|' + gameActive + '|' + artSeq + '|' + Object.keys(castles).sort().join();
+      for (const row of grid) key += row.join();
+      for (const [k, a] of anims) key += k + a.t.toFixed(2);
+      if (LAND && LAND.key === key) return;
+      if (!LAND) { LAND = canvas(BASE.width, BASE.height); OBJ = canvas(BASE.width, BASE.height); }
+      LAND.key = key;
+      const g = LAND.getContext('2d'), o = OBJ.getContext('2d'), T = TH();
+      g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(BASE, 0, 0); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, OBJ.width, OBJ.height);
+      const unit = () => g.setTransform(cs * dpr, 0, 0, ch * dpr, 0, TOP * dpr), flat = () => g.setTransform(dpr, 0, 0, dpr, 0, TOP * dpr);
+      o.setTransform(dpr, 0, 0, dpr, 0, TOP * dpr);
+      const moving = new Map([...anims].filter(([, a]) => a.t < 1)), was = (r, c) => { const a = moving.get(r + '_' + c); return a ? a.prev : (grid[r] || [])[c]; };
+      const lakeTops = () => { flat(); lakes.forEach(q => { // göl 2×2 bloğa oturur, eksik köşesi ayrı görseldir
+        const r = Math.min(...q.map(k => k[0])), c = Math.min(...q.map(k => k[1])), has = (a, b) => q.some(k => k[0] === r + a && k[1] === c + b);
+        const miss = [[0, 0], [0, 1], [1, 0], [1, 1]].find(([a, b]) => !has(a, b)); place(g, 'lake-' + (miss ? miss.join('') : 'yok'), (c + 1) * cs, (r + 1) * ch);
+      }); };
+      const lands = players.map((pl, p) => {
+        const cells = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (was(r, c) === p) cells.push([r, c]);
+        const own = (r, c) => was(r, c) === p; return { pl, p, cells, own, area: regionPath(cells, own) };
+      });
+      unit(); for (const l of lands) dye(g, l.area, l.pl.col, T);
+      for (const [k, a] of moving) { // merkezden yayılan fetih
+        const [r, c] = k.split('_').map(Number), p = grid[r][c], d = new Path2D(); if (p < 0 || a.t <= 0) continue;
+        g.save(); g.beginPath(); g.rect(c, r, 1, 1); g.clip(); d.arc(c + 0.5, r + 0.5, a.t * 0.75, 0, 7); dye(g, d, players[p].col, T); g.restore();
+      }
+      lakeTops();
+      for (const l of lands) { // göl kareleri hafif boyanır, sınır suyun üstünden geçer
+        const wet = l.cells.filter(([r, c]) => terrain[r + '_' + c] === 'lake'), on = gameActive && l.p === curP, C = l.pl.col;
+        unit(); if (wet.length) { g.save(); g.clip(l.area); g.globalAlpha = 0.2; g.fillStyle = C.f; g.fill(regionPath(wet, (r, c) => l.own(r, c) && terrain[r + '_' + c] === 'lake')); g.restore(); }
+        const line = (i, lw, col, al) => { unit(); const p = new Path2D(); p.addPath(edgePath(l.cells, l.own, i), new DOMMatrix([cs, 0, 0, ch, 0, 0])); flat(); g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = Math.max(1, cs * lw); g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(p); };
+        g.save(); unit(); g.clip(l.area); line(0, 0.9, C.f, 0.1); line(0, 0.64, C.f, 0.13); line(0, 0.42, C.f, 0.17); line(0, 0.22, C.f, 0.24); g.restore();
+        line(0.035, 0.075, '#120c08', 0.62); line(0.055, on ? 0.05 : 0.038, on ? '#fff0c0' : C.b, on ? 1 : 0.85);
+      }
+      g.globalAlpha = 1;
+      // Ayakta duran her şey arkadan öne dizilir
+      const list = [], add = (y, name, x, k, tint, deep) => list.push([y, name, x * cs, y * ch, k, tint, deep]);
+      const near = (r, c) => { const x = c * 0.42 + mapSeed, y = r * 0.42, i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, v = (p, q) => rnd(p * 7 + q * 131 + 5); return (v(i, j) * (1 - a) + v(i + 1, j) * a) * (1 - b) + (v(i, j + 1) * (1 - a) + v(i + 1, j + 1) * a) * b; };
+      const camps = seated();
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const k = r + '_' + c, s = mapSeed * 3 + r * 57 + c * 13, p = was(r, c), col = p >= 0 ? players[p].col : null;
+        if (terrain[k] === 'alamut') add(r + 0.42, 'alamut', c + 0.5, 0.86, col, 0.2);
+        else if (castles[k]) add(r + 0.54, terrain[k] === 'peak' ? 'pkale' : 'kale', c + 0.5, terrain[k] === 'peak' ? 0.94 : 0.9, terrain[k] === 'peak' ? col : null, 0.26);
+        else if (terrain[k] === 'peak') add(r + 0.52, 'peak-' + Math.floor(rnd(s) * 5), c + 0.5, 0.82 + rnd(s + 1) * 0.08, col, 0.4);
+        else if (!terrain[k] && !specials[k] && !camps.some(([a, b]) => Math.abs(a - r) < 2 && Math.abs(b - c) < 2)) {
+          const wood = near(r, c), n = wood > 0.68 ? 5 : wood > 0.56 ? 3 : wood > 0.44 ? 1 : 0;
+          if (n < 2 && rnd(s + 4) > 0.955) { add(r + 0.5, 'koy-' + (s % 2), c + 0.5, 1.1); continue; }
+          if (!n && rnd(s + 6) > 0.86) { add(r + 0.3 + rnd(s + 7) * 0.4, 'rock-' + (1 + s % 2), c + 0.3 + rnd(s + 8) * 0.4, 1); continue; }
+          for (let t = 0; t < n * T.woods; t++) add(r + 0.14 + rnd(s + t * 3 + 2) * 0.8, 'tree-' + Math.floor(rnd(s + t * 3 + 3) * 6), c + 0.1 + rnd(s + t * 3 + 1) * 0.8, 0.95 + rnd(s + t) * 0.35);
+        }
+      }
+      camps.forEach(([r, c], p) => { if (!castles[r + '_' + c]) list.push([r + 1.1, 'yapi/' + theme + '-' + ROSTER[cast[p]][0], (c + 0.5) * cs, (r + 0.5) * ch, 1]); });
+      list.sort((a, b) => a[0] - b[0]).forEach(([, name, x, y, k, tint, deep]) => place(o, name, x, y, k == null ? 1 : k, tint, deep));
+      // Gri perde arkasındaki uçlar da haritanın içinde kalır
+      o.globalCompositeOperation = 'destination-out'; const fade = o.createLinearGradient(0, -TOP, 0, -TOP * 0.55); fade.addColorStop(0, '#000'); fade.addColorStop(1, 'rgba(0,0,0,0)'); o.fillStyle = fade; o.fillRect(0, -TOP, w, TOP * 0.5); o.globalCompositeOperation = 'source-over';
+    }
+    // Dokunulan noktanın üstünde yükselen dağ ya da kale: [boy, yarı genişlik] kare birimiyle
+    const TALL = { peak: [0.62, 0.42], kale: [0.46, 0.42], pkale: [0.86, 0.48], alamut: [1.3, 0.7] };
+    const tallAt = (k) => terrain[k] === 'alamut' ? 'alamut' : castles[k] ? (terrain[k] === 'peak' ? 'pkale' : 'kale') : terrain[k] === 'peak' ? 'peak' : null;
+    function standingAt(X, Y) {
+      const c0 = Math.floor(X), r0 = Math.floor(Y);
+      for (let r = r0 + 2; r > r0; r--) for (let c = c0 - 1; c <= c0 + 1; c++) {
+        const t = TALL[tallAt(r + '_' + c)]; if (!t || r >= ROWS) continue;
+        const v = (r + 0.5 - Y) * KY, u = Math.abs(X - c - 0.5);
+        if (v < t[0] && u < t[1] * (1 - 0.6 * v / t[0])) return { r, c };
+      }
+      return null;
+    }
+    // Seçilebilir karelerin ışığı: 1 hamle, 2 kuşatma, 3 gasp, 4 kale yeri
+    const GLOW = { 1: ['255,246,214', 0.3], 2: ['255,205,70', 0.4], 3: ['255,84,64', 0.45], 4: ['255,243,205', 0.14] };
+    const cellBox = (ctx, r, c, i) => { ctx.beginPath(); ctx.roundRect((c + i) * cs, (r + i) * ch, cs * (1 - i * 2), ch * (1 - i * 2), cs * 0.15); };
+    function drawGlow(ctx, r, c, kind, top) {
+      const [soft, a] = GLOW[kind], rgb = kind === 1 && theme === 'kis' ? '255,204,84' : soft; cellBox(ctx, r, c, 0.07);
+      if (!top) { ctx.fillStyle = `rgba(${rgb},${a})`; ctx.fill(); }
+      ctx.lineWidth = Math.max(2.4, cs * 0.075); ctx.strokeStyle = 'rgba(16,12,8,.55)'; ctx.stroke();
+      ctx.lineWidth = Math.max(1.2, cs * 0.04); ctx.strokeStyle = `rgb(${rgb})`; ctx.stroke();
+    }
+    // Kumaş dilim dilim çizilir, dalganın eğimi ışığını verir
+    function cloth(ctx, x, y, w, h, col, wave, hang) {
+      const n = 14;
+      for (let i = 0; i < n; i++) {
+        const a = i / n, z = wave(a), tail = hang || i < n - 4 ? 0 : h * 0.1 * (i - n + 5);
+        const X = hang ? x + z : x + a * w, Y = hang ? y + a * h : y + z, W = hang ? w : w / n + 0.6, H2 = hang ? h / n + 0.6 : h - tail * 2;
+        ctx.fillStyle = col.f; ctx.fillRect(X, Y + tail, W, H2);
+        const lit = wave(a + 0.12) - z; ctx.fillStyle = lit > 0 ? 'rgba(0,0,0,.42)' : 'rgba(255,244,214,.36)'; ctx.globalAlpha = Math.min(1, Math.abs(lit) / cs * 26); ctx.fillRect(X, Y + tail, W, H2); ctx.globalAlpha = 1;
+      }
+    }
+    // Bayrak burcunun tepesi: karenin ortasından [sağa, yukarı] (kare birimi)
+    const MAST = { kale: [0.9, MASTS.kale], pkale: [0.94, MASTS.pkale], alamut: [0.86, MASTS.alamut] }, FOOT = { kale: 0.54, pkale: 0.54, alamut: 0.42 };
+    function drawFlag(ctx, r, c, col, now) {
+      const t0 = tallAt(r + '_' + c), [k, [mx, mf, mz]] = MAST[t0], big = t0 === 'alamut' ? 1.35 : 1;
+      const x = (c + 0.5 + mx * k) * cs, y = (r + FOOT[t0]) * ch + (mf * KY - mz * KZ) * k * cs, h = cs * 0.32 * big, t = REDUCED ? 0 : now / 260 + c * 2;
+      ctx.lineCap = 'butt'; ctx.strokeStyle = '#2a2018'; ctx.lineWidth = Math.max(1.1, cs * 0.026); ctx.beginPath(); ctx.moveTo(x, y + cs * 0.03); ctx.lineTo(x, y - h); ctx.stroke();
+      const rim = Math.max(1, cs * 0.018), fw = (a) => Math.sin(t - a * 5) * cs * 0.03 * a + a * cs * 0.02;
+      cloth(ctx, x, y - h + cs * 0.01 - rim, cs * 0.36 * big + rim, cs * 0.18 * big + rim * 2, { f: '#f3dfb0' }, fw);
+      cloth(ctx, x, y - h + cs * 0.01, cs * 0.36 * big, cs * 0.18 * big, col, (a) => Math.sin(t - a * 5) * cs * 0.03 * a + a * cs * 0.02);
+      ctx.fillStyle = '#e6c274'; ctx.beginPath(); ctx.arc(x, y - h, Math.max(1, cs * 0.024), 0, 7); ctx.fill();
+    }
+    // Merkez yapının önünde kırlangıç kuyruklu, altın saçaklı sancak
+    function drawStandard(ctx, r, c, col, now) {
+      const x = (c - 0.72) * cs, y = (r + 1.78) * ch, h = cs * 0.92, w = cs * 0.32, l = cs * 0.52, t = REDUCED ? 0 : now / 700 + c, top = y - h, wave = (a) => Math.sin(t + a * 4) * cs * 0.018 * a;
+      const sh = ctx.createLinearGradient(x, y, x + cs * 0.6, y - cs * 0.3); sh.addColorStop(0, 'rgba(8,8,8,.42)'); sh.addColorStop(1, 'rgba(8,8,8,0)');
+      ctx.lineCap = 'butt'; ctx.strokeStyle = sh; ctx.lineWidth = cs * 0.13; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + cs * 0.6, y - cs * 0.3); ctx.stroke();
+      const pole = ctx.createLinearGradient(x - cs * 0.02, 0, x + cs * 0.02, 0); pole.addColorStop(0, '#8a6540'); pole.addColorStop(1, '#2c1c10'); ctx.strokeStyle = pole; ctx.lineWidth = Math.max(1.4, cs * 0.036); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, top - cs * 0.05); ctx.stroke();
+      const rim = Math.max(1, cs * 0.022); cloth(ctx, x - w / 2 - rim, top, w + rim * 2, l, { f: '#f3dfb0' }, wave, true);
+      cloth(ctx, x - w / 2, top, w, l, col, wave, true);
+      const L = x - w / 2 + wave(1), B = top + l; // kuyruk
+      ctx.fillStyle = col.f; ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(L, B + cs * 0.1); ctx.lineTo(L + w / 2, B); ctx.lineTo(L + w, B + cs * 0.1); ctx.lineTo(L + w, B); ctx.fill();
+      ctx.strokeStyle = '#f3dfb0'; ctx.lineWidth = Math.max(1, cs * 0.03); ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(L, B + cs * 0.1); ctx.lineTo(L + w / 2, B); ctx.lineTo(L + w, B + cs * 0.1); ctx.lineTo(L + w, B); ctx.stroke();
+      ctx.lineWidth = Math.max(1.2, cs * 0.032); ctx.beginPath(); ctx.moveTo(x - w * 0.62, top); ctx.lineTo(x + w * 0.62, top); ctx.stroke();
+      ctx.fillStyle = '#e6c274'; ctx.beginPath(); ctx.arc(x, top - cs * 0.06, Math.max(1.2, cs * 0.03), 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,240,205,.85)'; ctx.lineWidth = Math.max(0.8, cs * 0.02); const m = wave(0.45); ctx.beginPath(); ctx.arc(x + m, top + l * 0.45, w * 0.24, 0, 7); ctx.stroke();
+    }
+    // Joker: altın sikke. Gasp: kılıçlı kalkan. Kendi gölgesinin üstünde hafifçe süzülür.
+    function drawToken(ctx, r, c, joker, now) {
+      const im = art(joker ? 'tok-joker' : 'tok-raid'), bob = REDUCED ? 0 : Math.sin(now / 420 + r + c * 2) * cs * 0.035, x = (c + 0.5) * cs, y = (r + 0.42) * ch, s = cs * 1.06;
+      softSpot(ctx, 'sh', x + cs * 0.06, (r + 0.8) * ch, cs * 0.34, '4,6,10', 0.6, 0.45);
+      if (im) sprite(ctx, 'tok' + joker, x - s / 2, y - s / 2 + bob, s, s, (g) => g.drawImage(im, 0, 0, s, s));
+    }
+    // Yumuşak ışık ya da gölge lekesi
+    function softSpot(ctx, key, x, y, rad, rgb, a, sy = 1) {
+      ctx.globalAlpha = a;
+      sprite(ctx, key + Math.round(rad) + sy, x - rad, y - rad * sy, rad * 2, rad * 2 * sy, (g) => {
+        const l = g.createRadialGradient(rad, rad, 0, rad, rad, rad); g.scale(1, sy);
+        l.addColorStop(0, `rgba(${rgb},1)`); l.addColorStop(0.5, `rgba(${rgb},.42)`); l.addColorStop(1, `rgba(${rgb},0)`);
+        g.fillStyle = l; g.fillRect(0, 0, rad * 2, rad * 2);
+      });
+      ctx.globalAlpha = 1;
+    }
+    function box(ctx, k, stroke, lw) {
+      const [r, c] = k.split('_').map(Number); cellBox(ctx, r, c, 0.06); ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke();
     }
 
     function drawGrid(now = performance.now()) {
-      dirty = false;
-      const gc = $('gc'), wrap = $('gw');
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cs = Math.max(6, Math.min(Math.floor(((wrap.clientWidth || 360) - FRAME * 2) / COLS), Math.floor(((wrap.clientHeight || 360) - FRAME * 2) / ROWS)));
-      const cssW = cs * COLS, cssH = cs * ROWS, outW = cssW + FRAME * 2, outH = cssH + FRAME * 2;
-      if (gc.style.width !== outW + 'px' || gc.style.height !== outH + 'px' || gc.width !== Math.floor(outW * dpr)) {
+      dirty = false; lastDraw = now;
+      const gc = $('gc'), wrap = $('gw'), dpr = dprNow();
+      // Kare kenarı tam ekran pikseline denk gelsin ki çizgiler net kalsın
+      const fit = (v) => Math.max(6, Math.floor(v * dpr) / dpr);
+      cs = fit(Math.min(((wrap.clientWidth || 360) - FRAME * 2) / COLS, ((wrap.clientHeight || 360) - FRAME * 2) / (ROWS * KY + PAD)));
+      ch = Math.round(cs * KY * dpr) / dpr; TOP = Math.round(cs * PAD * dpr) / dpr;
+      const cssW = cs * COLS, cssH = ch * ROWS, outW = cssW + FRAME * 2, outH = cssH + TOP + FRAME * 2;
+      if (gc.dataset.size !== outW + 'x' + outH + '@' + dpr) {
+        gc.dataset.size = outW + 'x' + outH + '@' + dpr;
         gc.style.width = outW + 'px'; gc.style.height = outH + 'px';
         gc.width = Math.floor(outW * dpr); gc.height = Math.floor(outH * dpr);
       }
-      const ctx = gc.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, FRAME * dpr, FRAME * dpr);
-      ctx.clearRect(-FRAME, -FRAME, outW, outH);
-      drawFrame(ctx, cssW, cssH);
+      const ctx = gc.getContext('2d'), T = TH(), me = players[curP].col;
+      ensureLand(cssW, cssH, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, Math.round(FRAME * dpr), Math.round((FRAME + TOP) * dpr));
+      ctx.fillStyle = INK; ctx.fillRect(-FRAME, -FRAME - TOP, outW, outH);
+      const brass = ctx.createLinearGradient(0, 0, cssW, cssH); ['#f0d79a', '#9a7434', '#e6c67e', '#7d5c26'].forEach((q, i) => brass.addColorStop(i / 3, q));
+      ctx.strokeStyle = brass; ctx.lineWidth = 2; ctx.strokeRect(1 - FRAME, 1 - FRAME - TOP, outW - 2, outH - 2);
+      ctx.strokeStyle = me.f; ctx.lineWidth = 3; ctx.strokeRect(5 - FRAME, 5 - FRAME - TOP, outW - 10, outH - 10);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, -TOP, cssW, cssH + TOP); ctx.clip();
       if (shake > 0 && !REDUCED) ctx.translate(Math.sin(now / 17) * shake / 70, Math.cos(now / 13) * shake / 90);
-      ctx.strokeStyle = TLINE[theme] || TLINE.default; ctx.lineWidth = 0.6;
-      ctx.beginPath();
-      for (let c = 0; c <= COLS; c++) { ctx.moveTo(c * cs, 0); ctx.lineTo(c * cs, cssH); }
-      for (let r = 0; r <= ROWS; r++) { ctx.moveTo(0, r * cs); ctx.lineTo(cssW, r * cs); }
-      ctx.stroke();
-      const pulse = REDUCED ? 0.8 : 0.65 + 0.35 * Math.sin(now / 260);
-
+      const layer = (cv) => ctx.drawImage(cv, 0, -TOP, cv.width / dpr, cv.height / dpr);
+      layer(LAND);
+      if (!REDUCED && theme !== 'kis') { // su parıltısı
+        ctx.strokeStyle = '#fff'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(0.7, cs * 0.018);
+        for (const [r, c] of lakes.flat()) for (let i = 0; i < 3; i++) {
+          const f = Math.sin(now / 900 + i * 2.4 + r * 1.7 + c * 2.3), x = (c + 0.24 + i * 0.22 + f * 0.04) * cs, y = (r + 0.3 + (i * 0.37 % 0.5)) * ch, l = cs * (0.07 + 0.05 * i);
+          ctx.globalAlpha = 0.42 * Math.max(0, f); ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + l / 2, y - cs * 0.015, x + l, y); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      const lit = [[highlighted, 1], [siegeHL, 2], [raidHL, 3], [castleHL, 4]], beat = REDUCED ? 0.9 : 0.72 + 0.28 * Math.sin(now / 260);
+      const glow = (top) => { ctx.globalAlpha = beat; for (const [set, kind] of lit) for (const k of set) { if (top && kind === 4) continue; const [r, c] = k.split('_').map(Number); drawGlow(ctx, r, c, kind, top); } ctx.globalAlpha = 1; };
+      glow(false); layer(OBJ); glow(true);
+      if (!REDUCED) for (let i = 0; i < 3; i++) { // bulut gölgeleri
+        const rad = cs * (2.6 + i * 0.7), span = cssW + rad * 2, x = (now * 0.006 * (1 + i * 0.3) + i * 0.41 * span + mapSeed * 31) % span - rad, y = cssH * (0.18 + i * 0.33);
+        softSpot(ctx, 'cloud', x, y, rad, '8,14,24', 0.24, 0.7); softSpot(ctx, 'cloud', x + rad * 0.7, y + rad * 0.2, rad * 0.8, '8,14,24', 0.2, 0.7);
+      }
+      const camps = new Set(seated().map(q => q.join('_')));
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        const k = r + '_' + c, p = grid[r][c], sp = specials[k], x = c * cs, y = r * cs;
-        const peak = sp === T_PEAK || terrain[k] === 'peak';
-        if (p >= 0) {
-          const a = anims.get(k);
-          if (a) {
-            // Kalemle köşeden köşeye boyama
-            if (a.prev >= 0) drawLand(ctx, r, c, players[a.prev].col);
-            const e = 2 * cs * (1 - (1 - Math.max(0, a.t)) ** 2);
-            ctx.save();
-            ctx.beginPath(); ctx.rect(x, y, cs, cs); ctx.clip();
-            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + e, y); ctx.lineTo(x, y + e); ctx.closePath(); ctx.clip();
-            drawLand(ctx, r, c, players[p].col);
-            ctx.restore();
-          } else drawLand(ctx, r, c, players[p].col);
-          if (peak) drawPeak(ctx, c, r, cs, true);
-          if (castles[k]) drawCastle(ctx, c, r, cs, players[p].col);
-        } else if (peak) {
-          drawPeak(ctx, c, r, cs, false);
-        } else if (sp === T_JOKER || sp === T_RAID) {
-          const joker = sp === T_JOKER;
-          marker(ctx, r, c, joker ? (theme === 'night' ? 'rgba(255,214,60,.2)' : 'rgba(255,221,51,.6)') : (theme === 'night' ? 'rgba(255,110,170,.22)' : 'rgba(255,120,175,.42)'));
-          stamp(ctx, joker ? 'star' : 'swords', r, c, cs * 0.6, joker ? (theme === 'night' ? '#ffd94a' : '#a86c00') : (theme === 'night' ? '#ff8dbd' : '#a80f55'), joker ? 1 : 2.4);
+        const k = r + '_' + c, p = grid[r][c], fort = castles[k] || terrain[k] === 'alamut';
+        if (T.dark && (fort || camps.has(k))) { // gece ateşleri
+          ctx.globalCompositeOperation = 'lighter';
+          softSpot(ctx, 'fire', (c + 0.5) * cs, (r + (fort ? 0.1 : 0.7)) * ch, cs * (fort ? 0.8 : 1.5), '255,140,50', 0.2 + (REDUCED ? 0 : 0.04 * Math.sin(now / 130 + c)));
+          ctx.globalCompositeOperation = 'source-over';
         }
-        if (highlighted.has(k) && p < 0) {
-          ctx.globalAlpha = pulse;
-          dashBox(ctx, r, c, players[curP].col.f, 1.4, peak ? null : players[curP].col.l);
-          ctx.globalAlpha = 1;
-        }
+        if (fort) drawFlag(ctx, r, c, p >= 0 ? players[p].col : { f: '#17130f' }, now);
+        else if (camps.has(k) && p >= 0) drawStandard(ctx, r, c, players[p].col, now);
+        if (p < 0 && (specials[k] === T_JOKER || specials[k] === T_RAID)) drawToken(ctx, r, c, specials[k] === T_JOKER, now);
       }
-
-      // Ülke sınırları
-      ctx.lineCap = 'round';
-      players.forEach((pl, p) => {
-        ctx.strokeStyle = pl.col.s; ctx.lineWidth = gameActive && p === curP ? 3 : 2;
-        ctx.beginPath();
-        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-          if (grid[r][c] !== p || anims.has(r + '_' + c)) continue;
-          const x = c * cs, y = r * cs;
-          if (r === 0 || grid[r - 1][c] !== p) { ctx.moveTo(x, y); ctx.lineTo(x + cs, y); }
-          if (r === ROWS - 1 || grid[r + 1][c] !== p) { ctx.moveTo(x, y + cs); ctx.lineTo(x + cs, y + cs); }
-          if (c === 0 || grid[r][c - 1] !== p) { ctx.moveTo(x, y); ctx.lineTo(x, y + cs); }
-          if (c === COLS - 1 || grid[r][c + 1] !== p) { ctx.moveTo(x + cs, y); ctx.lineTo(x + cs, y + cs); }
-        }
-        ctx.stroke();
-        const b = bases()[p], br = b[0] + 1, bc = b[1] + 1;
-        if (grid[br][bc] === p && !castles[br + '_' + bc]) drawCapital(ctx, br, bc, cs, pl.col);
-      });
-
-      for (const [set, color, fill] of [[siegeHL, '#ffe28a', 'rgba(200,160,40,.32)'], [castleHL, '#fff3c4', null], [raidHL, '#fff', 'rgba(255,40,40,.34)']]) {
-        for (const k of set) { const [r, c] = k.split('_').map(Number); dashBox(ctx, r, c, color, 1.8, fill); }
-      }
-      if (lastCell && gameActive && players[curP].isBot) {
-        ctx.strokeStyle = '#fff8c0'; ctx.lineWidth = 2;
-        ctx.strokeRect(lastCell.c * cs + 2, lastCell.r * cs + 2, cs - 4, cs - 4);
-      }
+      if (lastCell && gameActive && players[curP].isBot) box(ctx, lastCell.r + '_' + lastCell.c, '#fff3cd', 2);
       if (hoverCell && gameActive && rolled && !players[curP].isBot) {
-        const { r, c } = hoverCell, k = r + '_' + c;
-        if (highlighted.has(k) || raidHL.has(k) || siegeHL.has(k) || castleHL.has(k)) {
-          ctx.strokeStyle = TINK[theme] || TINK.default; ctx.lineWidth = 2;
-          ctx.strokeRect(c * cs + 1, r * cs + 1, cs - 2, cs - 2);
-        }
+        const k = hoverCell.r + '_' + hoverCell.c;
+        if (highlighted.has(k) || raidHL.has(k) || siegeHL.has(k) || castleHL.has(k)) box(ctx, k, '#ffffff', 3);
       }
-      for (const f of flashes) {
-        ctx.globalAlpha = Math.min(1, f.t) * 0.45; ctx.fillStyle = '#fff8d0';
-        ctx.fillRect(f.c * cs, f.r * cs, cs, cs);
-      }
-      for (const p of particles) {
-        ctx.globalAlpha = p.t; ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+      for (const f of flashes) softSpot(ctx, 'flash', (f.c + 0.5) * cs, (f.r + 0.45) * ch, cs * 0.9, '255,238,190', Math.min(1, f.t) * 0.8);
+      for (const p of particles) { // kıvılcım
+        ctx.globalAlpha = p.t; ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 4, p.y - p.vy * 4); ctx.stroke();
       }
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-      ctx.font = `700 ${Math.max(18, cs * 0.72)}px 'Playpen Sans', sans-serif`;
+      ctx.font = `700 ${Math.max(17, cs * 0.5)}px Philosopher, Georgia, serif`;
       for (const f of floats) {
         const half = ctx.measureText(f.text).width / 2 + 4;
         const x = Math.min(Math.max(f.x, half), cssW - half), y = Math.max(f.y, 14);
         ctx.globalAlpha = Math.min(1, f.t * 2);
-        ctx.strokeStyle = '#1c2a4a'; ctx.lineWidth = 5; ctx.strokeText(f.text, x, y);
-        ctx.fillStyle = '#ffe66b'; ctx.fillText(f.text, x, y);
+        ctx.strokeStyle = 'rgba(12,16,16,.9)'; ctx.lineWidth = 5; ctx.strokeText(f.text, x, y);
+        ctx.fillStyle = '#ffe9b0'; ctx.fillText(f.text, x, y);
       }
-      ctx.globalAlpha = 1;
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+
+    /* ---------- portreler ve ara sahne ---------- */
+    function moodOf(i) { const p = players[i]; return p.mood && Date.now() < p.moodEnd ? p.mood : 'calm'; }
+    function setMood(i, mood) {
+      players[i].mood = mood; players[i].moodEnd = Date.now() + 2200; renderChips();
+      setTimeout(renderChips, 2300);
+    }
+    function renderChips() {
+      if (!players.length) return;
+      const bar = $('sbar'), big = $('bigface'), key = players.map(p => p.name).join('|') + cast;
+      if (bar.dataset.key !== key) { // portreler her puanda yeniden yüklenmesin
+        bar.dataset.key = key; bar.classList.toggle('four', players.length > 3);
+        bar.innerHTML = players.map((p, i) => `<div class="schip" style="--c:${p.col.f}">${face(i)}<div><span>${esc(p.name)}</span><b></b>${icon('crown')}</div></div>`).join('');
+        big.innerHTML = players.map((p, i) => face(i)).join('');
+      }
+      players.forEach((p, i) => {
+        const el = bar.children[i], mood = 'face m-' + moodOf(i);
+        el.classList.toggle('on', i === curP); el.classList.toggle('lead', i === leader);
+        el.querySelector('b').textContent = p.score;
+        if (el.firstChild.className !== mood) { el.firstChild.className = mood; big.children[i].className = mood; }
+        big.children[i].hidden = i !== curP;
+      });
+    }
+    let lastCut = 0;
+    // Ara sahne: komutanın portresi sancağının renginde bir şeritle gelir
+    function banner(msg, who = curP, mood = 'grin', minor = false) {
+      if (minor && Date.now() - lastCut < 2600) return;
+      lastCut = Date.now();
+      const b = $('banner');
+      b.style.setProperty('--c', PCOLS[who].f); b.style.setProperty('--d', PCOLS[who].s);
+      b.innerHTML = `<div class="cutface">${face(who, mood)}</div><div><b>${esc(msg)}</b>${msg.includes(players[who].name) ? '' : `<span>${esc(players[who].name)}</span>`}</div>`;
+      b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
     }
 
     function cellFromEvent(e) {
       const rect = $('gc').getBoundingClientRect();
-      const r = Math.floor((e.clientY - rect.top - FRAME) / cs), c = Math.floor((e.clientX - rect.left - FRAME) / cs);
-      return r >= 0 && r < ROWS && c >= 0 && c < COLS ? { r, c } : null;
+      const X = (e.clientX - rect.left - FRAME) / cs, Y = (e.clientY - rect.top - FRAME - TOP) / ch, r = Math.floor(Y), c = Math.floor(X);
+      // Dağın görünen doruğuna dokunan, arkadaki kareyi değil dağı seçer
+      const top = standingAt(X, Y), live = (q) => [highlighted, siegeHL, raidHL, castleHL].some(h => h.has(q.r + '_' + q.c));
+      const flat = r >= 0 && r < ROWS && c >= 0 && c < COLS ? { r, c } : null;
+      return top && (live(top) || !flat || !live(flat)) ? top : flat; // dağ alınamıyorsa dokunuş arkadaki kareye sayılır
     }
 
     const gc = $('gc');
@@ -1232,8 +1475,8 @@
       const p = players[curP];
       turnStartScore = p.score; combo = 0;
       hlClear(); resetDice(); updateScores(); updateHUD();
-      if (first) banner(p.isBot ? p.name + ' başlıyor' : 'İlk hamle sende!', p.col.s);
-      else if (!p.isBot) banner(players.filter(x => !x.isBot).length > 1 ? 'Sıra: ' + p.name : 'Sıra sende!', p.col.s);
+      if (first) banner(p.isBot ? p.name + ' başlıyor' : 'İlk hamle sende!');
+      else if (!p.isBot) banner(players.filter(x => !x.isBot).length > 1 ? 'Sıra: ' + p.name : 'Sıra sende!');
       if (p.isBot) later(botTurn, first ? 1300 : 500);
     }
 
@@ -1255,7 +1498,8 @@
         const aid = aidFor(curP), p = players[curP];
         mvLeft = v + aid;
         if (aid) say(`🥁 ${p.name} geride: +${aid} destek`);
-        else if (v === 9) say(`🎲 ${p.name} dokuz attı!`);
+        else if (v === 9) { say(`🎲 ${p.name} dokuz attı!`); setMood(curP, 'happy'); }
+        else if (v <= 2) setMood(curP, 'sad');
         beep(v >= 7 ? 780 : 520, 0.09, 'triangle', 0.05);
         updateMovesUI(); done(v);
       };
@@ -1315,7 +1559,7 @@
         seen[r0 * COLS + c0] = 1;
         for (let i = 0; i < cells.length; i++) {
           const [r, c] = cells[i], sp = specials[r + '_' + c];
-          if (sp === T_JOKER || sp === T_RAID) ok = false;
+          if (sp === T_JOKER || sp === T_RAID || terrain[r + '_' + c] === 'alamut') ok = false;
           for (const [dr, dc] of ORTHO) {
             const nr = r + dr, nc = c + dc;
             if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) continue;
@@ -1335,7 +1579,7 @@
         p.stats.pockets += cells.length;
         floatText(cells[0][0], cells[0][1], 'Kuşatma +' + cells.length);
         say(`🌀 ${p.name} ${cells.length} kareyi bedava kuşattı`);
-        sfx('pocket');
+        sfx('pocket'); setMood(curP, 'happy');
       }
       updateMovesUI(); updateScores(); dirty = true;
     }
@@ -1343,25 +1587,34 @@
       const k = r + '_' + c, p = players[curP], sp = specials[k];
       mvLeft -= captureCostAt(r, c);
       setOwner(r, c, curP); burst(r, c, p.col.f);
-      if (sp === T_PEAK) { sfx('raid'); floatText(r, c, 'Zirve!'); say(`⛰ ${p.name} zirveyi fethetti`); }
+      if (terrain[k] === 'lake') {
+        const rest = lakeCells(r, c).slice(1);
+        rest.forEach(([a, b], i) => { setOwner(a, b, curP, 0.3 + i * 0.3); flashes.push({ r: a, c: b, t: 1.3 }); });
+        sfx('pocket'); floatText(r, c, 'Göl +' + (rest.length + 1)); setMood(curP, 'happy'); say(`🌊 ${p.name} gölü aldı: ${rest.length + 1} kare`);
+      } else if (k === alamut) {
+        castles[k] = true; burst(r, c, '#e0b862'); burst(r, c, '#ffffff'); shake = 420; sfx('win'); buzz(80);
+        floatText(r, c, 'Alamut +5'); say(`🏰 ${p.name} Alamut Kalesi'ni aldı!`); banner('Alamut ' + (p.isBot ? p.name + ' elinde!' : 'senin!'), curP, 'grin');
+      } else if (sp === T_PEAK) { sfx('raid'); floatText(r, c, 'Zirve!'); say(`⛰ ${p.name} zirveyi fethetti`); }
       else sfx('paint');
-      if (sp === T_JOKER) { mvLeft += 3; p.stats.jokers++; sfx('joker'); floatText(r, c, '+3 hamle'); say(`⭐ ${p.name} joker buldu: +3 hamle`); }
+      if (sp === T_JOKER) { mvLeft += 3; p.stats.jokers++; sfx('joker'); setMood(curP, 'happy'); floatText(r, c, '+3 hamle'); say(`⭐ ${p.name} joker buldu: +3 hamle`); }
       if (sp === T_RAID) { p.raidPower = true; floatText(r, c, 'Gasp!'); }
       afterAction(r, c);
     }
     function raidCell(r, c) {
-      const p = players[curP], victim = players[grid[r][c]];
+      const p = players[curP], v = grid[r][c], victim = players[v];
+      setMood(v, 'shock'); setMood(curP, 'grin');
       setOwner(r, c, curP); burst(r, c, victim.col.f);
       p.raidPower = false; raidMode = false; p.stats.raids++;
-      shake = 260; sfx('raid'); buzz(30); say(`⚔️ ${p.name} gasp etti: ${victim.name} −1`);
+      shake = 260; sfx('raid'); buzz(30); say(`⚔️ ${p.name} gasp etti: ${victim.name} −1`); banner('Gasp!', curP, 'grin', true);
       afterAction(r, c);
     }
     function siegeCell(r, c) {
-      const p = players[curP], victim = players[grid[r][c]];
-      mvLeft -= 2;
+      const p = players[curP], v = grid[r][c], victim = players[v], big = r + '_' + c === alamut;
+      mvLeft -= 2; setMood(v, 'shock'); setMood(curP, 'grin');
       setOwner(r, c, curP); burst(r, c, victim.col.f); burst(r, c, '#ffd700');
       p.stats.raids++; shake = 480; sfx('raid'); buzz(60);
-      floatText(r, c, 'Kale düştü!'); say(`🏰 ${p.name} kale düşürdü: ${victim.name} −3`);
+      floatText(r, c, 'Kale düştü!'); say(`🏰 ${p.name} ${big ? "Alamut'u" : 'kale'} düşürdü: ${victim.name} −${big ? 5 : 3}`);
+      banner(big ? 'Alamut el değiştirdi!' : 'Kale düştü!', curP, 'grin', !big);
       afterAction(r, c);
     }
     function buildCastle(r, c) {
@@ -1464,6 +1717,9 @@
       } else {
         if (sp === T_JOKER) s += 5; if (sp === T_RAID) s += 5; if (sp === T_PEAK) s += 5; s += Math.random() * 10 + rand;
       }
+      const t = terrain[r + '_' + c];
+      if (t === 'lake') s += lakeCells(r, c).length * 4;
+      if (t === 'alamut') s += difficulty === 'easy' ? 10 : 26;
       if (difficulty === 'hard') s += newFrontierGain(r, c, curP) * 0.4;
       return s;
     }
@@ -1488,7 +1744,7 @@
         const targets = getRaidTargets(curP);
         if (targets.length && (difficulty !== 'easy' || Math.random() > 0.45)) {
           const pick = pers === 0 || difficulty === 'hard'
-            ? bestOf(targets, (r, c) => players[grid[r][c]].score + (terrain[r + '_' + c] ? 20 : 0) + newFrontierGain(r, c, curP))
+            ? bestOf(targets, (r, c) => players[grid[r][c]].score + (terrain[r + '_' + c] === 'peak' ? 20 : 0) + newFrontierGain(r, c, curP))
             : targets[Math.floor(Math.random() * targets.length)];
           raidCell(pick[0], pick[1]);
         }
@@ -1528,10 +1784,11 @@
       const sorted = [...players].sort((a, b) => b.score - a.score);
       const tie = sorted[0].score === sorted[1].score;
       $('wname').textContent = tie ? 'Berabere!' : sorted[0].name;
-      $('stamp').textContent = tie ? 'Yenişemedi' : 'Kazandı';
-      const mark = (p) => ['Pekiyi', 'İyi', 'Orta', 'Geçer'][players.filter(x => x.score > p.score).length];
-      $('fscores').innerHTML = sorted.map(p =>
-        `<tr><td><span class="sdot" style="background:${p.col.f}"></span>${esc(p.name)}</td><td>${p.score}</td><td>${mark(p)}</td></tr>`
+      $('stamp').textContent = tie ? 'Kimse geri adım atmadı' : 'Zafer';
+      const win = players.indexOf(sorted[0]);
+      $('wface').innerHTML = face(win, 'happy'); $('champ').style.setProperty('--c', sorted[0].col.f);
+      $('fscores').innerHTML = sorted.map((p, i) =>
+        `<div class="rank"><div class="pface">${face(players.indexOf(p), i ? 'sad' : 'happy')}</div><span>${esc(p.name)}</span><b>${p.score}</b></div>`
       ).join('');
       const line = (t) => `<div class="award">${inked(t).replace('</svg> ', '</svg><span>')}</span></div>`;
       const award = (key, text) => {
@@ -1539,7 +1796,9 @@
         const who = players.filter(p => p.stats[key] === best);
         return best > 0 && who.length === 1 ? line(text(esc(who[0].name), best)) : '';
       };
+      const [ar, ac] = alamut.split('_').map(Number), lord = players[grid[ar][ac]];
       $('awards').innerHTML =
+        (lord ? line(`🏰 Alamut'un efendisi: <b>${esc(lord.name)}</b>`) : '') +
         award('best', (n, v) => `🚀 En büyük tur: <b>${n}</b>, +${v} puan`) +
         award('pockets', (n, v) => `🌀 Kuşatma ustası: <b>${n}</b>, ${v} bedava kare`) +
         award('raids', (n, v) => `⚔️ En çok gasp: <b>${n}</b>, ${v} kez`) +
@@ -1556,7 +1815,7 @@
     }
 
     function confetti(col) {
-      const cols = [col.f, col.s, '#ffe66b', '#f8faf7'];
+      const cols = [col.f, col.s, '#e0b862', '#f2e8d2'];
       $('confetti').innerHTML = Array.from({ length: 60 }, (_, i) =>
         `<i style="left:${Math.random() * 100}%;background:${cols[i % 4]};--dx:${Math.random() * 120 - 60}px;animation-duration:${2 + Math.random() * 2.5}s;animation-delay:${Math.random() * 0.8}s"></i>`).join('');
     }
@@ -1583,11 +1842,11 @@
       }
       const ctx = cv.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = TPAPER[theme] || TPAPER.default; ctx.fillRect(0, 0, COLS * s, ROWS * s);
+      ctx.fillStyle = `rgb(${TH().ground[0]})`; ctx.fillRect(0, 0, COLS * s, ROWS * s);
       map.forEach((o, n) => {
         const x = n % COLS, yy = Math.floor(n / COLS);
         if (o >= 0) { ctx.fillStyle = players[o].col.f; ctx.fillRect(x * s, yy * s, s, s); }
-        else if (terrain[yy + '_' + x]) { ctx.fillStyle = TINK[theme] || TINK.default; ctx.fillRect(x * s, yy * s, s, s); }
+        else if (terrain[yy + '_' + x]) { ctx.fillStyle = { peak: `rgb(${TH().rock[1]})`, lake: `rgb(${TH().water[1]})`, alamut: '#e0b862' }[terrain[yy + '_' + x]]; ctx.fillRect(x * s, yy * s, s, s); }
       });
       const cur = $('ccur'); cur.setAttribute('x1', chartX(pos)); cur.setAttribute('x2', chartX(pos));
       $('rlegend').innerHTML = `<span>Tur ${i}</span>` + players.map((p, n) => `<span><span class="sdot" style="background:${p.col.f}"></span>${esc(p.name)} <b>${a.s[n]}</b></span>`).join('');
@@ -1628,7 +1887,7 @@
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       $(id).classList.add('active');
-      if (id === 's-setup') startCover();
+      paintBg();
       if (newVer) tryUpdate();
     }
     let toastTimer = 0;
@@ -1637,51 +1896,53 @@
       clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    /* ---------- kapak resmi: dört kalem kapağı usulca fetheder ---------- */
-    let coverTimer = 0;
-    function startCover() {
-      clearTimeout(coverTimer);
-      const cv = $('cover'), w = cv.clientWidth, h = cv.clientHeight, s = 22;
-      if (!w || !h) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2), ctx = cv.getContext('2d');
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const C = Math.ceil(w / s), R = Math.ceil(h / s), own = new Int8Array(C * R).fill(-1);
-      ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.beginPath();
-      for (let i = 1; i < C; i++) { ctx.moveTo(i * s, 0); ctx.lineTo(i * s, h); }
-      for (let i = 1; i < R; i++) { ctx.moveTo(0, i * s); ctx.lineTo(w, i * s); }
-      ctx.stroke();
-      const near = (n) => [n % C ? n - 1 : -1, n % C < C - 1 ? n + 1 : -1, n - C, n + C].filter(m => m >= 0 && m < own.length);
-      const paint = (n, p) => {
-        own[n] = p; ctx.fillStyle = PCOLS[p].f; ctx.globalAlpha = 0.85;
-        ctx.fillRect(n % C * s + 1, Math.floor(n / C) * s + 1, s - 1, s - 1); ctx.globalAlpha = 1;
-      };
-      [0, C * R - 1, C - 1, C * (R - 1)].forEach((n, p) => paint(n, p));
-      const grow = () => {
-        let grew = false;
-        for (let p = 0; p < 4; p++) {
-          let best = -1, bs = 0;
-          for (let n = 0; n < own.length; n++) if (own[n] < 0) {
-            const touch = near(n).filter(m => own[m] === p).length, v = touch && touch + Math.random() * 2.2;
-            if (v > bs) { bs = v; best = n; }
-          }
-          if (best >= 0) { paint(best, p); grew = true; }
-        }
-        return grew;
-      };
-      for (let i = 0; i < C * R / (REDUCED ? 7 : 24); i++) grow();
-      if (REDUCED) return;
-      const tick = () => {
-        if (!$('s-setup').classList.contains('active')) return;
-        coverTimer = document.hidden || grow() ? setTimeout(tick, 170) : setTimeout(startCover, 5000);
-      };
-      tick();
+    /* ---------- arka plan manzarası ve havada uçuşanlar ---------- */
+    let bgNow = '';
+    function paintBg() {
+      const name = imgUrl('diyar/' + theme + (window.innerWidth > window.innerHeight ? '-genis' : '-dik')), el = $('bg');
+      if (bgNow === name) return;
+      bgNow = name;
+      if (!el.style.backgroundImage) el.style.backgroundImage = `url(img/diyar/${theme}-kucuk.webp)`; // büyük resim inene kadar
+      const im = new Image(); im.onload = () => { if (bgNow === name) el.style.backgroundImage = `url(${name})`; }; im.onerror = () => { bgNow = ''; }; im.src = name;
+    }
+    // Oyun açılmadan önce haritanın görselleri hazırlanır
+    function warmArt() {
+      ['diyar/' + theme, 'diyar/' + theme + '-zemin', 'tok-joker', 'tok-raid', ...cast.slice(0, pc).map(n => 'yapi/' + theme + '-' + ROSTER[n][0])].forEach(art);
+    }
+    // Ana ekrana kurulu oyunda bütün diyarlar sessizce iner, bağlantısızken de tam görünür
+    async function stockArt() {
+      if (!matchMedia('(display-mode: standalone)').matches || navigator.connection?.saveData) return;
+      const all = Object.keys(ATLAS).flatMap(t => ['', '-zemin', '-genis', '-dik'].map(s => 'diyar/' + t + s)).concat(Object.keys(HALLBOX).map(k => 'yapi/' + k));
+      for (const n of all) { try { await (await fetch(imgUrl(n))).arrayBuffer(); } catch { return; } await new Promise(r => setTimeout(r, 150)); }
+    }
+    let bits = [], bitsAt = 0;
+    function driftBits(now) { // toz, kar ve köz
+      requestAnimationFrame(driftBits);
+      if (document.hidden || now - bitsAt < 33) return;
+      const dt = Math.min(100, now - bitsAt); bitsAt = now;
+      const cv = $('fx'), w = window.innerWidth, h = window.innerHeight, T = TH(), g = cv.getContext('2d'), snow = theme === 'kis';
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      while (bits.length < 26) bits.push({ x: Math.random() * w, y: Math.random() * h, s: 0.8 + Math.random() * 1.6, v: 0.4 + Math.random() * 0.7, a: Math.random() * 7 });
+      g.clearRect(0, 0, w, h);
+      if (!T.fx) return;
+      g.fillStyle = `rgb(${T.fx})`;
+      for (const b of bits) {
+        b.a += dt * 0.0016;
+        b.y += b.v * (snow ? 1 : theme === 'gece' ? -0.4 : 0.15) * dt * 0.05; b.x += (Math.sin(b.a) * 0.4 + (theme === 'col' ? 1.6 : 0.3)) * dt * 0.04;
+        if (b.y > h + 10) b.y = -10; if (b.y < -10) b.y = h + 10; if (b.x > w + 10) b.x = -10;
+        g.globalAlpha = snow ? 0.8 : 0.25 + 0.5 * Math.abs(Math.sin(b.a * 1.7)); g.beginPath(); g.arc(b.x, b.y, b.s, 0, 7); g.fill();
+      }
+      g.globalAlpha = 1;
     }
 
-    let viewW = window.innerWidth;
+    let viewW = 0, viewH = 0;
     function onViewport() {
       dirty = true;
-      if (viewW !== window.innerWidth) { viewW = window.innerWidth; if ($('s-setup').classList.contains('active')) startCover(); }
+      // Telefonda klavye açılınca manzara yeniden çizilmesin
+      if (viewW === window.innerWidth && Math.abs(viewH - window.innerHeight) < 120) return;
+      viewW = window.innerWidth; viewH = window.innerHeight; paintBg();
     }
+
     window.addEventListener('resize', onViewport);
     if (window.visualViewport) window.visualViewport.addEventListener('resize', onViewport);
     window.addEventListener('keydown', (e) => {
@@ -1707,9 +1968,10 @@
     updateSoundBtn();
     loadPrefs();
     renderNames();
-    startCover();
+    warmArt(); setTimeout(stockArt, 6000);
+    if (!REDUCED) requestAnimationFrame(driftBits);
     document.querySelectorAll('[data-ver]').forEach(el => { el.textContent = 'sürüm ' + VERSION; });
-    document.title = 'Defter Fetih ' + VERSION;
+    document.title = 'Alamut Kalesi ' + VERSION;
     if (!localStorage.getItem('defter-fetih-seen')) {
       localStorage.setItem('defter-fetih-seen', '1');
       $('helpov').classList.add('show');
@@ -1740,7 +2002,7 @@
     window.addEventListener('appinstalled', () => {
       deferredInstall = null;
       hideInstallUI();
-      showToast('Defter Fetih yüklendi');
+      showToast('Alamut Kalesi yüklendi');
     });
 
     /* ---------- otomatik güncelleme ----------
@@ -1787,7 +2049,8 @@
     const from = session('df-from');
     if (from) {
       session('df-from', null);
-      (from.names || []).forEach((n, i) => { if ($('ni' + i)) $('ni' + i).value = n; });
+      const OLD = ['Sen', 'Mavi', 'Yeşil', 'Mor']; // eski sürümün varsayılan adları
+      (from.names || []).forEach((n, i) => { if ($('ni' + i) && !OLD.includes(n)) $('ni' + i).value = n; });
       (from.bots || []).forEach((b, i) => { if ($('bt' + i) && botFlags[i] !== b) $('bt' + i).click(); });
       if (from.v !== VERSION) setTimeout(() => showToast('Oyun güncellendi: ' + VERSION), 800);
     }

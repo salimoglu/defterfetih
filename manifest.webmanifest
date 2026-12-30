@@ -1,18 +1,25 @@
 {
   "id": "/defterfetih/",
-  "name": "Defter Fetih",
-  "short_name": "Defter Fetih",
-  "description": "Kareleri fethet, ülke gibi büyü. Telefona ve PC'ye yüklenebilir.",
+  "name": "Alamut Kalesi",
+  "short_name": "Alamut Kalesi",
+  "description": "Dağları, gölleri ve Alamut Kalesi'ni fethet. Tarihin büyük komutanlarıyla strateji oyunu.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "any",
-  "background_color": "#24508f",
-  "theme_color": "#24508f",
+  "background_color": "#10262b",
+  "theme_color": "#10262b",
   "lang": "tr",
   "dir": "ltr",
-  "categories": ["games", "entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "prefer_related_applications": false,
   "icons": [
     {

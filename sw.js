@@ -1,5 +1,7 @@
-// index.html içindeki VERSION ile aynı olmalı: açık oyunlar yeni sürümü buradan anlar
-const CACHE = 'defter-fetih-2.2.0';
+// index.html içindeki VERSION ile aynı olmalı: açık oyunlar yeni sürümü buradan anlar.
+// Oyunun eski adı bilerek duruyor: yüklü eski sürümler güncellemeyi bu yazıyla bulur.
+const CACHE = 'defter-fetih-3.0.0';
+const ART = '?v=' + CACHE.split('-').pop(); // oyun görselleri sürümle çağrılır
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +9,27 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './img/barbaros.webp',
+  './img/cengiz.webp',
+  './img/fatih.webp',
+  './img/hannibal.webp',
+  './img/iskender.webp',
+  './img/jeanne.webp',
+  './img/kanuni.webp',
+  './img/napolyon.webp',
+  './img/selahaddin.webp',
+  './img/sezar.webp',
+  './img/timur.webp',
+  './img/yavuz.webp',
+  './img/diyar/bahar.webp' + ART,
+  './img/diyar/bahar-zemin.webp' + ART,
+  './img/tok-joker.webp' + ART,
+  './img/tok-raid.webp' + ART,
+  './img/diyar/bahar-kucuk.webp',
+  './img/diyar/col-kucuk.webp',
+  './img/diyar/kis-kucuk.webp',
+  './img/diyar/gece-kucuk.webp'
 ];
 
 async function precache() {
